@@ -40,6 +40,10 @@ Every material finding must trace to original source or artifact. Preserve raw J
 - The source-level review is not a deployed-contract check; no Foundry/Hardhat tests or live role audits have been run.
 - Initial CTS review: governance listener source loads the operator PNH ML-KEM key and reconstructs participant view keys in memory; CTS at-rest encryption supports plaintext/AWS/GCP modes; CTS gRPC uses mTLS but no per-RPC identity authorization is wired in the inspected server path. Production configuration remains unknown.
 - Bank Indonesia Project Garuda report pages were visually reviewed; original PDF binary is not yet archived here.
+- Current Rayls docs specify operator-wide cross-chain visibility, no separate/scoped auditor key in the standard Private Network release, and no login/roles in the Auditor Explorer; deployment perimeter controls remain unverified.
+- Rayls production setup docs require KMS-backed key services even though the CTS code supports a plaintext backend for local development; no live customer config has been checked.
+- Núclea's own IR materials support an EVM-compatible Parfin/Mobiup infrastructure partnership and its current Núclea Chain offering, but do not independently establish the Rayls production date or exact implementation.
+- Kaleido now claims a current BI industry sandbox with a dozen banks; BI independently confirms the 2024 PoC and explicitly says its tested technology choices do not commit it to reuse. The new sandbox's provider/stack remains unverified.
 - No live RPC query, deployed contract/bytecode match, testnet transaction, or current Oumla pilot status verification has been completed.
 - Initial cross-provider governance/access-control matrix is populated in `analysis/COMPARISON_MATRIX.csv`; it separates consortium/portal identity, validator control, transaction authorization, transaction privacy, and auditor access.
 - Kaleido Paladin privacy architecture is documented in a pinned LFDT-Paladin source run; Oumla's August 2025 Islamic repo exercise is independently catalogued by ICMA as a POC with simulated cash and collateral legs.
