@@ -171,3 +171,18 @@ For the separate UTXO `enygma_retail_payments` package:
 This Retail path demonstrates a per-user selection boundary (which users' view keys are escrowed to the auditor), not a time-limited or individual-transaction key. The source repository itself says the package is demo-only.
 
 **Adjudication:** the Enygma Institutional product page's account/time/transaction-scoped regulator view claim is not mapped to an implementation in the inspected public source snapshot. The account-based package says auditing is unimplemented; the Retail escrow is a separate demo-only variant. This is a material source/product mapping gap, not proof the product feature is absent from a different private, later or customer-specific implementation. Obtain the exact deployed product build and scoped-view key architecture before treating the product claim as independently verified.
+
+
+## Enygma Institutional browser demo adds a pairwise disclosure prototype — not production evidence
+
+The public `enygma_demo` has a Bank/Hub/Regulator/Operator perspective selector. Its README states it is a single-file browser walkthrough with no server or network access. It documents the cryptographic substitutions: Poseidon→SHA-256, BN254→secp256k1, ML-KEM-768→a consistent pairwise secret, and Groth16→placeholder digest.
+
+The Institutional `aud-test.cjs` test explicitly models Bank 1 disclosing its B1-B2 pairwise channel key to the Regulator. The Regulator decapsulates with the delegated view key, recomputes `SHA256(0x01 || ss)`, checks it against the channel ID, and marks that pair audited only on equality. A mismatched ID is not audited, and a bank opening its own channel is not considered an audit. The Bridge test further models the network seeing no leaf attribution, Bank 1 seeing its own leaves, and Regulator seeing all seeded leaves via delegated view keys.
+
+This clarifies that the public demo contains an account-based **per-pair delegated channel-key disclosure prototype**, even though `enygma_payments` Section 7 remains explicitly design-only/not implemented. The demo is not connected to a network and uses substitute cryptography; it cannot establish that production uses this mechanism. It also does not demonstrate the product page's account/time/individual-transaction scoped key lifecycle.
+
+The correct current classification is:
+- formal account-based public package: audit Section 7 marked design-only/not implemented;
+- separate Institutional browser demo: per-pair channel key disclosure prototype with substitutions and no network;
+- Retail UTXO package: per-user full view-key escrow in a demo-only package;
+- product page: claims account/time/individual-transaction scoped regulator access, not yet matched to a named production build.
