@@ -17,7 +17,7 @@
     "method": "read-only source file retrieval through connected GitHub integration",
     "tool_or_script": "GitHub fetch integration",
     "script_version_or_commit": "upstream commit ed8863885c8ed5d5d317d47a34c063907192687a",
-    "command_or_request": "Fetch repository tree and four source files at pinned commit",
+    "command_or_request": "Fetch repository tree and nine source/test files at pinned commit",
     "runtime_versions": {},
     "endpoint": null,
     "parameters": {
@@ -53,14 +53,50 @@
       "sha256": null,
       "bytes": 11864,
       "notes": "Upstream Git blob 4008b400d34d4b95e35ea2a2c0550b3661731b09"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T-access-manager-source-review/RaylsAccessManaged.sol",
+      "role": "raw",
+      "sha256": null,
+      "bytes": 5517,
+      "notes": "Upstream Git blob 92cac7c0d66e14605e4bd8d451721aabef570bd4"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T-access-manager-source-review/AccessManagerAuthLib.sol",
+      "role": "raw",
+      "sha256": null,
+      "bytes": 5196,
+      "notes": "Upstream Git blob 7162ea6c8a3341a870c4f683ba9b75d2441d3c8f"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T-access-manager-source-review/AccessManagerRoleConfigLib.sol",
+      "role": "raw",
+      "sha256": null,
+      "bytes": 13933,
+      "notes": "Upstream Git blob 59947fa45dacdc66aa276830cf01d883c906a5b5"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T-access-manager-source-review/AccessManagerContractScopedLib.sol",
+      "role": "raw",
+      "sha256": null,
+      "bytes": 8679,
+      "notes": "Upstream Git blob 4a21bcb06487d206c018c1cb55b383d854acd64e"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T-access-manager-source-review/RaylsAccessManagerV1.t.sol",
+      "role": "raw",
+      "sha256": null,
+      "bytes": 26385,
+      "notes": "Upstream Git blob bdac563b73cf78ce348bb1556d8854c403b0b32a"
     }
   ],
   "status": "COLLECTED",
   "errors": [],
   "limitations": [
-    "No SHA-256 file hashes computed in this run; Git blob IDs recorded separately.",
+    "No SHA-256 file hashes computed; upstream Git blob IDs recorded separately.",
     "No tests executed.",
-    "No deployment address or bytecode correspondence established."
+    "No deployed address or bytecode correspondence established.",
+    "No deployment configuration queried."
   ],
-  "notes": "Read-only static source inspection only."
+  "notes": "Read-only source snapshot and static inspection only. Foundry test source included but not executed."
 }
