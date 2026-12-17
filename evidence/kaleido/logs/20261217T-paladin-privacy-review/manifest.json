@@ -36,6 +36,26 @@
   "limitations": [
     "Documentation/source review only; no code execution or live customer deployment inspected.",
     "No specific bank privacy-group membership or node/key custody configuration verified.",
-    "No universal regulator/auditor access model established."
+    "No universal regulator/auditor access model established.",
+    "Pente implementation at pinned main commit describes 100% group endorsement; do not generalize to other Paladin domains or releases without checking their implementation."
+  ],
+  "release": {
+    "tag": "v1.0.0",
+    "published_at": "2026-06-25T14:32:59Z",
+    "url": "https://github.com/LFDT-Paladin/paladin/releases/tag/v1.0.0"
+  },
+  "implementation_files": [
+    {
+      "path": "domains/pente/src/main/java/io/kaleido/paladin/pente/domain/PenteDomain.java",
+      "blob_sha": "2fc967b11c67ad66bf6f05c8b0bc63a29ea003d5"
+    },
+    {
+      "path": "domains/pente/src/main/java/io/kaleido/paladin/pente/domain/PenteConfiguration.java",
+      "blob_sha": "bf4b7f19a8da7ed5d8fc806e12e6cbfd29f1a2b8"
+    },
+    {
+      "path": "domains/pente/src/test/java/io/kaleido/paladin/pente/domain/PentePrivacyGroupTest.java",
+      "blob_sha": "45989f58e7e41c042de2cf24beec9188c0f89411"
+    }
   ]
 }
