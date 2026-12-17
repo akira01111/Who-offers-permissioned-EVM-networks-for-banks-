@@ -2,7 +2,7 @@
 
 ## Purpose and status
 
-This is the first source-screening pass for Week 3. It is not the final provider adjudication and not an article draft. Sources were reviewed on 2026-12-17. Claims below remain provisional until collection artifacts and deployment-specific checks are complete.
+This is the first source-screening pass for Week 3. It is not the final provider adjudication and not an article draft. Claims remain provisional until deployment-specific checks and raw source captures are complete.
 
 ## Current shortlist
 
@@ -10,13 +10,13 @@ This is the first source-screening pass for Week 3. It is not the final provider
 2. Kaleido — Permissioned Chains / managed Hyperledger Besu infrastructure.
 3. Ava Labs / AvaCloud — Avalanche L1 and managed infrastructure.
 
-Do not expand the primary shortlist unless a candidate fails an eligibility gate or new evidence changes the comparison materially.
+Do not expand the primary shortlist unless a candidate fails an eligibility gate or new evidence materially changes the comparison.
 
-## Rayls — first findings
+## Rayls — initial findings
 
 ### Architecture
 
-Rayls documentation describes a Private Network as multiple institution-operated Rayls Sovereign chains connected through a central Hyperledger Besu Private Network Hub. The Hub is run by a separately identified Private Network operator. Each institution also runs its private relayer and Cryptographic Trust Suite (CTS). Sources: RAYLS-001 and RAYLS-002.
+Rayls documentation describes a Private Network as multiple institution-operated Rayls Sovereign chains connected through a central Hyperledger Besu Private Network Hub. The Hub is run by a separately identified Private Network operator. Each institution also runs a private relayer and Cryptographic Trust Suite (CTS). Sources: RAYLS-001 and RAYLS-002.
 
 An important current-version distinction: Rayls documentation says Sovereign moved to Axyl in July 2026, with the execution client moving from Geth to Reth; the Private Network Hub remains a Besu chain using proof of authority. Therefore, do not describe the entire Rayls Private Network as a Besu-based EVM network. The architecture is mixed: Axyl/Reth for Sovereign and Besu for the Hub. Sources: RAYLS-002 and RAYLS-003.
 
@@ -34,25 +34,31 @@ Rayls' Enygma Institutional product page separately claims production use in Ray
 
 ### Initial code inspection
 
-The upstream public repository raylsnetwork/rayls-sovereign-contracts was inspected at commit:
+The upstream public repository `raylsnetwork/rayls-sovereign-contracts` was inspected at pinned commit:
 
 `ed8863885c8ed5d5d317d47a34c063907192687a`
 
-The following exact source files were copied into this repository under `evidence/rayls/raw/20261217T-access-manager-source-review/`:
-- `RaylsAccessManagerV1.sol`
-- `AccessManagerTypes.sol`
-- `ParticipantStorageV1.sol`
-- `AuditManagerV1.sol`
+Nine source/test files were copied into this repository under `evidence/rayls/raw/20261217T-access-manager-source-review/`. The exact upstream paths, blob identifiers, and byte sizes are recorded in the folder's `INDEX.md`; the collection method is recorded in its manifest and log.
 
-Initial static inspection indicates:
-- RaylsAccessManagerV1 exposes role grant/revoke, role hierarchy, selector-to-role mapping, contract-scoped grants, and contract pause controls.
-- AccessManagerTypes defines global and contract-scoped grants, role administrators/guardians, execution delays, and managed-contract selector permissions.
-- ParticipantStorageV1 marks governance functions such as participant management and audit/key data setters as restricted.
-- AuditManagerV1 stores audit/view public-key metadata and encrypted view private-key material passed through the participant storage layer.
+Static inspection of the pinned source indicates:
+- `RaylsAccessManagerV1` exposes global role grants/revocations, per-function selector-to-role mappings, contract-scoped grants, role-admin/guardian configuration, delays, scheduling, and pause controls.
+- `AccessManagerTypes` represents global and contract-scoped grants, role hierarchy, execution delay, managed-contract authority, and emergency pause state.
+- `RaylsAccessManaged.restricted` calls an access-manager authorization check for the caller and function selector.
+- `AccessManagerAuthLib.canCall` checks ADMIN, PUBLIC access for explicitly mapped selectors, global grants, and contract-scoped grants. A selector without an allowed-role mapping is denied to a non-admin caller (the source comment describes this as ADMIN-only).
+- `AccessManagerRoleConfigLib` checks role-admin authority for role grants/revocations and selector permission configuration.
+- `AccessManagerContractScopedLib` checks the configured managed-contract authority for contract-scoped role operations.
+- `ParticipantStorageV1` marks participant/module management, participant status/role updates, audit-info setters, and key-agreement initiation as restricted.
+- The upgrade authorization paths inspected in `RaylsAccessManagerV1` and `ParticipantCoreV1` require the corresponding access-manager/admin check.
+- `AuditManagerV1` stores view-key public metadata and encrypted private-key material through the parent ParticipantStorage path.
+- The preserved Foundry test source includes cases for initial admin setup, unauthorized callers, PUBLIC selectors, unmapped selector denial, role-specific access, execution/grant delays, and role-grant authorization. The test definitions have **not** been executed.
 
-This is a read-only source inspection only. No Foundry/Hardhat tests were executed. No deployed contract address or bytecode was matched to this commit. It is not a complete security audit and does not establish live production configuration. Finding: RAYLS-CODE-F001.
+This establishes behavior represented in the pinned public source revision only. It does not prove deployed bytecode, live role configuration, actual production control ownership, CTS process isolation, or operational key custody. No Foundry/Hardhat tests were run. No deployed address was matched to this source commit. This is not a complete security audit. Finding: RAYLS-CODE-F001.
 
-## Kaleido — first findings
+### Key open distinction
+
+The code shows that ParticipantStorage governance and audit-key setter functions are restricted through the access-manager authority, while AuditManager module functions are additionally gated to ParticipantStorage. It does not by itself show which people, service identities, or workloads can invoke the authorized paths in an actual deployment. This is where source review must be followed by deployment/address/configuration and operational key-custody evidence.
+
+## Kaleido — initial findings
 
 Kaleido's product documentation explicitly offers Permissioned Chains and says it manages node lifecycle including provisioning and patching, with cloud and on-premises options. Its Besu page positions Besu for enterprise permissioned networks and explains the integration with Kaleido services. Sources: KAL-001 and KAL-002.
 
@@ -62,22 +68,22 @@ Bank Indonesia's December 2024 Project Garuda PoC report is the strongest instit
 - encryption-based confidentiality and access-management functions;
 - a four-entity model: Bank Indonesia plus Bank 1, Bank 2 and Bank 3, separated by Kubernetes namespaces in one cluster.
 
-Relevant report pages inspected visually: page 17 (PDF screenshot index 25), page 27 (PDF screenshot index 35), and page 32 (PDF screenshot index 40). Source: KAL-003.
+Relevant report pages inspected visually: report page 17 (PDF screenshot index 25), page 27 (PDF screenshot index 35), and page 32 (PDF screenshot index 40). Source: KAL-003.
 
 Do not describe Project Garuda as production deployment or say Bank Indonesia adopted Kaleido for a live wholesale CBDC.
 
-## AvaCloud — first findings
+## AvaCloud — initial findings
 
 Avalanche Builder Hub documents an EVM-compatible L1 compliance model with protocol-level controls for approved contract deployers, approved transaction senders, and an optional permissioned validator set. AvaCloud describes itself as a managed infrastructure and operations service for Avalanche L1s. Its Private L1 documentation distinguishes network-level restriction (approved-node synchronization and authenticated explorer access) from transaction-level privacy protocols. Sources: AVA-001, AVA-002 and AVA-003.
 
 AvaCloud's case study identifies Oumla's private permissioned Avalanche L1 for five banks and two regulators. Oumla's own website says its Financial Chain facilitated nine repo trades and SAR 110M+ with five Saudi banks, and refers to Edaa and Muqassa integration. However, a June 8, 2026 Global Finance interview with Saudi Awwal Bank's chief innovation officer states that the August 2025 Islamic repo exercise was a PoC and that SAB was progressing toward a structured pilot. Sources: AVA-004, AVA-005 and AVA-006.
 
-Therefore, current classification is POC with a structured-pilot transition reported as of 2026-06-08. Do not call Oumla production unless a later independent source confirms the pilot's completion. Also verify the exact VM/EVM configuration of the Oumla network specifically; the generic Avalanche L1 platform supports EVM-compatible deployments, but one must not infer every custom L1's configuration from platform capability alone.
+Therefore, the defensible status supported by the independent interview is **PoC, with a structured pilot being progressed as of June 8, 2026**. We have not verified whether that pilot subsequently completed. Do not call Oumla production unless a later independent source confirms it. Also verify the exact VM/EVM configuration of the Oumla network specifically; generic Avalanche L1 EVM capability does not prove a specific custom L1 configuration.
 
 ## Cross-provider observations
 
-- Rayls: a multi-ledger institutional design with Sovereign spokes and an operator-run Besu Hub.
-- Kaleido: a managed infrastructure/provider model for permissioned Besu networks; Bank Indonesia provides a documented PoC reference.
+- Rayls: multi-ledger institutional design with Sovereign spokes and an operator-run Besu Hub; current docs state Axyl/Reth for Sovereign.
+- Kaleido: managed infrastructure/provider model for permissioned Besu networks; Bank Indonesia provides a documented PoC reference.
 - AvaCloud: managed/custom Avalanche L1 infrastructure with protocol-level permissioning; Oumla supplies a bank-facing network/use case on a private Avalanche L1.
 
 These are different commercial and technical roles. The eventual article must compare like with like and state where the comparison is not symmetrical.
@@ -86,14 +92,15 @@ These are different commercial and technical roles. The eventual article must co
 
 1. Rayls: verify current deployed Access Manager address/source correspondence and actual role configuration.
 2. Rayls: reconcile Enygma Institutional product-page scoped auditor access with Private Network docs' network-wide operator view key.
-3. Rayls: inspect the CTS/view-key custody boundary and governance listener access controls; distinguish public docs from source/code evidence.
-4. Kaleido: establish which functions in Project Garuda were provided by Kaleido versus configured specifically for the BI PoC, and what current Permissioned Chains product supports.
-5. AvaCloud: verify Oumla's exact EVM/VM configuration, operator responsibilities, node topology and present pilot status after June 2026.
-6. All providers: identify deployment-specific bank evidence separately from generic provider capabilities.
+3. Rayls: inspect CTS/view-key custody boundary, governance listener access controls, and service identity permissions.
+4. Rayls: establish whether any public contract addresses can be tied to the pinned source revision and which chain/role they serve.
+5. Kaleido: establish which Project Garuda functions were provided by Kaleido versus configured specifically for BI PoC, and what the current Permissioned Chains product supports.
+6. AvaCloud: verify Oumla's exact EVM/VM configuration, operator responsibilities, node topology, and present pilot status after June 2026.
+7. All providers: identify deployment-specific bank evidence separately from generic provider capabilities.
 
 ## Collection limitations
 
 - Some Rayls documentation pages were accessible through search-indexed content but direct page opening was unavailable in the web reader. Source URLs are recorded; full-page byte-for-byte archives are not yet in the repository.
-- The Bank Indonesia PDF pages were visually inspected using the web PDF screenshot tool, but the original PDF binary has not yet been committed to this repository.
+- The Bank Indonesia PDF pages were visually inspected using the PDF screenshot tool, but the original PDF binary has not yet been committed to this repository.
 - The AvaCloud Oumla case-study page was surfaced by the official case-study index and search, but the direct page open was unavailable.
-- No code tests, RPC queries, testnet transactions, or live deployment inspections were performed during this initial pass.
+- No live RPC queries, testnet transactions, deployed contract inspections, or code tests were performed in this initial pass.
