@@ -76,3 +76,5 @@ Every material finding must trace to original source or artifact. Preserve raw J
 
 - Rayls public docs state the CLI's Private Network stack is local development/demo only (all services bind to 127.0.0.1); public repos contain component source but no production install package or sizing/HA/DR tooling. Production deployments are customer-specific and arranged with Rayls. Public Rayls Mainnet RPC/Explorer (chain ID 72957) is the separate Public Chain, not bank Private Network evidence.
 - Customer-side Núclea attribution is strengthened by its Aug 5 2024 launch post (Núclea Chain is a private blockchain for regulated finance) and Oct 16 2024 post (Rayls/Parfin is a crucial infrastructure partner). Exact chain configuration and live volume remain unverified.
+
+- Núclea-side attribution improved: its own 2024 articles call Núclea Chain a private blockchain for regulated finance and name Rayls/Parfin as a crucial infrastructure partner; a named Núclea technology executive also attributes EVM smart-contract and asset-management infrastructure to Rayls. The exact deployed product/version and full Hub/Sovereign topology remain unverified.
