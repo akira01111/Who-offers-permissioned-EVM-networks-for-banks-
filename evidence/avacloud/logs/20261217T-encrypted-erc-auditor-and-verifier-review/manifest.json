@@ -1,0 +1,78 @@
+{
+  "run_id": "20261217T-encrypted-erc-auditor-and-verifier-review",
+  "date": "2026-12-17",
+  "provider": "AvaCloud / Encrypted ERC",
+  "scope": "Designated auditor key architecture and verifier/trusted-setup assurance in public source",
+  "method": "Review of official AvaCloud Encrypted ERC documentation and static inspection of pinned ava-labs/EncryptedERC source commit",
+  "upstream_repository": "ava-labs/EncryptedERC",
+  "upstream_commit": "8dc98cd4d63ad3aa6d86b70b8f4bbcd70f1e8be1",
+  "commit_date": "2026-08-31",
+  "files": [
+    {
+      "path": "contracts/auditor/AuditorManager.sol",
+      "blob_sha": "9b7d74aeaf9bccff576e5f9c6f83209ebf020994"
+    },
+    {
+      "path": "contracts/EncryptedERC.sol",
+      "blob_sha": "6344e36a2bf46ee4e635532322e354e9c4f60267"
+    },
+    {
+      "path": "circom/transfer.circom",
+      "blob_sha": "b7d21bdec01f665327b28dff0ab7d8f4f284420d"
+    },
+    {
+      "path": "test/helpers.ts",
+      "blob_sha": "a1a69f97af0c140b650d8c18c4195e1037a35f93"
+    },
+    {
+      "path": "scripts/deploy-standalone.ts",
+      "blob_sha": "d8ecd48333f1e6400f90ea63981fc0389f23b586"
+    },
+    {
+      "path": "scripts/deploy-converter.ts",
+      "blob_sha": "267e6257d56da774be7c249bece940347fed9310"
+    },
+    {
+      "path": "hardhat.config.ts",
+      "blob_sha": "61f1892f9882e59804c2f516ed21344e4e3128f5"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "blob_sha": "67210f4aa0a185f5d6ed5ddb6a93f8648185d9d7"
+    }
+  ],
+  "sources": [
+    {
+      "id": "AVA-022",
+      "url": "https://docs.avacloud.io/encrypted-erc/getting-started/what-is-encrypted-erc",
+      "type": "official technical documentation"
+    },
+    {
+      "id": "AVA-023",
+      "url": "https://docs.avacloud.io/encrypted-erc/architecture/transfer-operation",
+      "type": "official technical documentation"
+    },
+    {
+      "id": "AVA-024",
+      "url": "https://github.com/ava-labs/EncryptedERC/tree/8dc98cd4d63ad3aa6d86b70b8f4bbcd70f1e8be1",
+      "type": "pinned source code repository"
+    },
+    {
+      "id": "AVA-025",
+      "url": "https://github.com/ava-labs/EncryptedERC/commit/8dc98cd4d63ad3aa6d86b70b8f4bbcd70f1e8be1",
+      "type": "source repository maintenance/security commit"
+    }
+  ],
+  "raw_web_payloads_archived": false,
+  "curated_source_extracts_archived": true,
+  "tests_executed": false,
+  "live_deployment_inspected": false,
+  "contract_bytecode_matched": false,
+  "audit_pdf_content_reviewed": false,
+  "limitations": [
+    "Public source commit is not proof of Oumla production contract version.",
+    "No Oumla token or verifier addresses available.",
+    "Production verifier-key consistency concern is based on source commit message and current repository files; no live deployment impact established.",
+    "One designated auditor per EncryptedERC instance in source does not prove how many instances are deployed on Oumla L1."
+  ]
+}
