@@ -14,7 +14,7 @@
 - Completed initial read-only static inspection of AccessManager, ParticipantStorage, AuditManager, Hub deployment, and role-audit source paths.
 - Recorded initial source classifications and findings for Rayls, Kaleido, and AvaCloud.
 - Completed initial cross-provider governance/access-control matrix covering consortium membership, portal identity, validator control, transaction authorization, transaction privacy and auditor/regulator access.
-- Added Kaleido EVM Gateway, consortium governance and Paladin privacy architecture review at a pinned LFDT-Paladin source commit.
+- Added Kaleido EVM Gateway, consortium governance and Paladin domain-specific oversight review: Noto full-visibility notary, Pente member visibility/100% endorsement in pinned code, and a specific Zeto non-repudiation variant with owner-set arbiter key.
 - Added AvaCloud portal/Validator Manager governance review and independent ICMA confirmation that the August 2025 Oumla repo activity was a POC using simulated cash and collateral legs.
 - Updated source register, provider register, findings register, comparison matrix, open questions, provider governance review, CTS review, manifests and collection logs.
 
