@@ -115,13 +115,27 @@ A valid client certificate trusted by the configured CA is required to establish
 - Which specific relayer, governance, or operator workloads possess certificates accepted by CTS.
 - Actual RPC authorization behavior in a running production deployment.
 
-## 5. Auditor Explorer and operator perimeter
+## 5. Governance API and Auditor Explorer application/perimeter boundary
+
+The pinned PNH governance API router source was also inspected. In `cmd/api/app/app.go`, the `/audit` route group (transactions, participants, tokens, header proofs) and `/flagged` are registered without the JWT `RequireAuth` middleware. The same router applies `RequireAuth` to selected resource/balance/status endpoints. The official Interacting with Rayls documentation matches this split: audit routes require no application authentication, while selected governance/balance routes require login. The docs state audit responses include decrypted details such as addresses and amounts and instruct operators to keep the API on the operator network or place it behind an authentication gateway.
+
+This confirms an **application-level** unauthenticated audit API in the reference source, but not public internet exposure. The intended control is the operator's network perimeter or an external gateway. No named production API ingress, firewall, gateway policy, user identity mapping, row-level filtering or audit log configuration was inspected.
+
+### Auditor Explorer and operator perimeter
 
 Current Private Network documentation states that there is no separate auditor key and no scoped view key in the standard production release. The operator's governance services decrypt all cross-chain traffic, and the Auditor Explorer reads those decrypted records from the governance API. The Auditor Explorer documentation says it has no login or roles; anyone able to reach the Explorer or governance API can see all decrypted cross-chain transactions. Access restriction is left to the operator's deployment network and external authentication.
 
 This is an important operational boundary, but it is not proof that a named deployment exposes the interface publicly. Obtain the actual network ACL, ingress/authentication policy, API gateway, operator access logs and regulator onboarding procedure. Also reconcile this standard design with the separate Enygma Institutional product page claim of scoped regulator view keys before describing scoped audit as generally available.
 
-## 6. Risk questions for deployment verification
+## 6. CTS API route and least-privilege deployment questions
+
+| Boundary | Source-level result | Deployment evidence still needed |
+|---|---|---|
+| Governance audit API | `/audit/*` and `/flagged` have no JWT middleware in reference router and docs say no app auth; audit response includes decrypted addresses/amounts. | Private ingress, VPN/source allowlist, gateway authentication, rate limits, logging, user-to-transaction scope; no proof of public exposure. |
+| CTS gRPC transport | mTLS TLS 1.3 client certificates are required. | Certificate inventory, issuer/CA separation, SAN identities, revocation and workload allowlist. |
+| CTS key RPC methods | `GetSignKeys` and `GetPaymentSpendKey` return private key bytes; no method-level authorization is visible in the inspected handler/server. | Which service identities can reach CTS and invoke these RPCs; network policies/service mesh/gateway. |
+
+## 7. Risk questions for deployment verification
 
 | Question | Source-level answer | Deployment evidence still needed |
 |---|---|---|
@@ -132,14 +146,14 @@ This is an important operational boundary, but it is not proof that a named depl
 | Is there method-level RPC authorization in the inspected CTS server? | No interceptor/peer-to-method ACL is wired in the inspected `NewServer`; handlers show no method-specific auth checks for the cited key methods. | Check gateways, service mesh, ACLs and production deployment configuration |
 | Can Hub validators independently decrypt by consensus alone? | Not shown by these source paths. | Prove process isolation, secret distribution boundaries and workload access |
 
-## 7. Findings registered
+## 8. Findings registered
 
 - `RAYLS-CODE-F007` — governance listener loads operator ML-KEM key and reconstructs participant view keys in process memory.
 - `RAYLS-CODE-F008` — CTS view-key at-rest encryption backend is configurable; plaintext, AWS KMS and GCP KMS modes exist.
 - `RAYLS-CODE-F009` — CTS gRPC enforces mTLS/TLS 1.3 but the inspected server does not wire per-RPC client identity authorization.
 - `RAYLS-CODE-F010` — CTS KeysService includes RPCs returning signing key material and payment-spend secret key bytes; authorization boundary needs deployment review.
 
-## 8. Next verification step
+## 9. Next verification step
 
 Do not run a live attack or request secret values. Collect only non-secret deployment metadata from the authorized test environment:
 - names of the service workloads and their namespaces;
@@ -149,7 +163,8 @@ Do not run a live attack or request secret values. Collect only non-secret deplo
 - client certificate subject/SAN and CA separation metadata, without private keys;
 - network policies/firewall rules showing which workloads can reach CTS gRPC;
 - whether a service mesh or API gateway enforces RPC-level authorization;
-- how the governance API and Auditor Explorer are protected, since the docs say the Explorer has no login/roles and all reachable users can see every decrypted cross-chain record;
-- whether a named deployment implements the separately marketed Enygma Institutional scoped regulator key model or the standard network-wide operator view.
+- how the governance API audit routes and Auditor Explorer are protected: reference `/audit/*` and `/flagged` routes have no app-level JWT auth, docs say audit responses include decrypted addresses/amounts, and all reachable users can query network-wide data;
+- whether a named deployment implements the separately marketed Enygma Institutional scoped regulator key model or the standard network-wide operator view;
+- a reproducible verification result for the current Enygma epoch 2 ceremony and a matching deployed verifier/source release ID. The public repository records two contributions and verifier releases, but this review did not execute ceremony verification or match deployed bytecode.
 
 Do not print `PNH_RAYLS_VIEW_SECRET_KEY`, `CTS_TLS_KEY_FILE` contents, KMS credentials, client private keys, database passwords, or any bearer token into terminal output or this repository.
