@@ -34,10 +34,11 @@ Every material finding must trace to original source or artifact. Preserve raw J
 ## Current status — 2026-12-17
 - Workspace structure is initialized.
 - Initial official/institutional source screening is recorded for all three providers.
-- Nine Rayls Solidity source/test files from a pinned upstream commit are preserved under `evidence/rayls/raw/20261217T-access-manager-source-review/`.
-- Initial Rayls access-control static source review is recorded; the Foundry test file was not executed.
+- Fourteen Rayls Solidity, TypeScript, and test source files from a pinned upstream commit are preserved under `evidence/rayls/raw/20261217T-access-manager-source-review/`.
+- Initial static inspection covers AccessManager roles, selector permissioning, ParticipantStorage governance gates, Hub deployment setup, and PNH/PN/PC role-audit tooling.
+- The source-level review is not a deployed-contract check; no Foundry/Hardhat tests or live role audits have been run.
 - Bank Indonesia Project Garuda report pages were visually reviewed; original PDF binary is not yet archived here.
-- No live RPC query, deployed contract/bytecode match, testnet transaction, Foundry/Hardhat run, or current Oumla pilot status verification has been completed.
+- No live RPC query, deployed contract/bytecode match, testnet transaction, or current Oumla pilot status verification has been completed.
 - No final provider adjudication or article draft exists.
 
 ## Integrity rules
