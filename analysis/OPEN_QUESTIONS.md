@@ -77,3 +77,13 @@ Unresolved questions are not findings. Close them only with evidence.
 - Does Oumla use the Encrypted ERC source/version pinned at ava-labs/EncryptedERC commit 8dc98cd4d63ad3aa6d86b70b8f4bbcd70f1e8be1, or a later/earlier fork?
 - The pinned public repository's 2026-08-31 commit message records five production verifier keys stale against updated circuits, a one-contribution generated setup that the author says is not sufficient for production, and reversion of the CI freshness check. What verifier contracts are deployed in Oumla, do their verification keys match the circuits, and is there a multi-party ceremony transcript/public beacon?
 - Do not state Oumla is affected by the repository-level key issue unless a deployed verifier/contract match is established.
+
+
+## Paladin domain-specific oversight blockers
+- For any target Kaleido/Paladin network, which privacy domain is actually selected for each regulated asset: Pente, Noto, Zeto standard, or a Zeto KYC/non-repudiation variant?
+- Noto: who is the designated notary, who controls its signing identity, how is front-running/conflict of interest prevented, and is it the issuer/custodian or an independent regulator? What happens if the notary is unavailable?
+- Pente: who are the privacy-group members and which legal entities control their node identities? The pinned implementation requires 100% endorsement. What are the timeout, outage, member-removal and recovery procedures?
+- Pente documentation distinction: verify whether product/deployment versions treat the submitting-node transaction signature and all-member state-transition endorsements as separate steps; do not collapse them into a single signer count.
+- Zeto: does the deployment use standard no-co-signer contracts, KYC variants, or Zeto_AnonEncNullifierNonRepudiation? If non-repudiation is used, who is the owner and which authority public key is set as arbiter?
+- Zeto arbiter: how is the private key held and rotated, who can decrypt historical authority envelopes, and is the arbiter a regulator or merely an owner-selected authority?
+- Can a customer or product architecture source confirm which of these mechanisms is actually deployed in a bank use case rather than merely supported by the Paladin/Zeto codebase?
