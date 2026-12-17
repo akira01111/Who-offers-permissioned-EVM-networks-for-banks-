@@ -78,3 +78,6 @@ Every material finding must trace to original source or artifact. Preserve raw J
 - Customer-side Núclea attribution is strengthened by its Aug 5 2024 launch post (Núclea Chain is a private blockchain for regulated finance) and Oct 16 2024 post (Rayls/Parfin is a crucial infrastructure partner). Exact chain configuration and live volume remain unverified.
 
 - Núclea-side attribution improved: its own 2024 articles call Núclea Chain a private blockchain for regulated finance and name Rayls/Parfin as a crucial infrastructure partner; a named Núclea technology executive also attributes EVM smart-contract and asset-management infrastructure to Rayls. The exact deployed product/version and full Hub/Sovereign topology remain unverified.
+
+
+- Enygma source reconciliation: the public account-based Institutional Payments package marks its audit subsystem design-only/not implemented and says its written design cannot provide scoped/revocable audit. The separate UTXO Retail Payments package implements per-user view-key escrow but is explicitly demo-only; its single-transaction and long-term audit sections remain TBD. The Enygma Institutional product page's scoped regulator claim is not mapped to a public implementation or named customer build.
