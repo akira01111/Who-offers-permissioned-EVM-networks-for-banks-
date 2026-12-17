@@ -46,10 +46,10 @@
 - No final adjudication or article draft.
 
 ## Next actions
-1. Verify whether any public deployment addresses or chain endpoints can be tied to the pinned Rayls source revision.
-2. Inspect actual Hub/Sovereign AccessManager state if a documented public test deployment is available; otherwise keep claims at source/documentation level.
-3. Investigate Enygma Institutional scoped regulator access versus Private Network docs' operator view-key model.
-4. Obtain deployment-level, non-secret metadata for CTS KMS backend, CA/certificate issuance, network ACLs and workload isolation; do not expose private keys or secret environment values.
-5. Verify Oumla's specific EVM/VM configuration, operator responsibilities, node topology, and current pilot status.
-6. Capture original primary sources and the BI PoC report in immutable evidence runs.
-7. Complete equivalent access-control and governance matrices for Kaleido and AvaCloud.
+1. **Rayls deployment evidence:** determine whether documented public Hub/Sovereign addresses or endpoints can be tied to the pinned contracts/client versions; if not, keep conclusions at documentation/source level.
+2. **Rayls operations:** seek non-secret production metadata for CTS KMS backend, workload identity, governance API/Explorer ingress authentication, network ACLs, CA/certificate issuance and process isolation. Never request key values or credentials.
+3. **Rayls auditor model:** identify the deployment/product scope behind Enygma Institutional's scoped-regulator claim and reconcile it with standard Private Network docs that state network-wide operator view and no separate/scoped auditor key.
+4. **Kaleido institutional proof:** seek Bank Indonesia confirmation of the current industry sandbox and the platform/technology used; do not assume the 2024 PoC stack was reused.
+5. **Paladin deployment proof:** identify the selected Paladin domain in a named bank use case and its live notary, Pente group membership/endorsement policy, or Zeto arbiter variant/key custody.
+6. **AvaCloud/Oumla deployment proof:** establish Oumla L1 VM, L1 Operator/Validator Manager ownership, deployed Encrypted ERC/verifier addresses and versions, per-token auditor assignment/key custody, trusted-setup provenance, and structured-pilot status.
+7. **Evidence/publication readiness:** archive the original Bank Indonesia report binary and remaining source captures where accessible; then run final adjudication, close or explicitly retain blockers, and draft the article only from supported claims.
