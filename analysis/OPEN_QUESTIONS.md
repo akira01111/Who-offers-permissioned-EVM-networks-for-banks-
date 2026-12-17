@@ -23,6 +23,8 @@ Unresolved questions are not findings. Close them only with evidence.
 - Who defines each Pente privacy group and its membership; who endorses transactions, and are all members required to approve every transition?
 - If notary/endorsement is used, who is trusted as notary, what does that party see, and what independent audit/regulator mechanism exists?
 - How are privacy-group membership changes and historical-data access governed over the lifecycle of a bank relationship?
+- Pente's pinned source says its current endorsement threshold is 100%. What transaction timeout, outage recovery, member replacement and continuity process applies when one group member cannot endorse?
+- Does any newer Paladin release or non-Pente domain offer M-of-N endorsement, and how does that differ from the Pente implementation inspected at the Dec 15, 2026 main commit?
 
 ## AvaCloud
 - For Oumla, which entity holds the L1 Operator control keys and Validator Manager owner wallet? Are these roles held by Oumla, AvaCloud or another custodian?
