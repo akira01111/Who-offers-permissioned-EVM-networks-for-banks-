@@ -1,2 +1,42 @@
-# Who-offers-permissioned-EVM-networks-for-banks-
-Independent research comparing Rayls, Kaleido, and AvaCloud as providers of permissioned EVM infrastructure for banks
+# Who offers permissioned EVM networks for banks?
+
+Independent, evidence-led research comparing **Rayls**, **Kaleido**, and **AvaCloud** as providers of permissioned EVM infrastructure relevant to banks.
+
+## Research question
+**Who offers permissioned EVM networks for banks?**
+
+## Research objective
+Identify what each provider actually offers; distinguish provider, underlying software/protocol, infrastructure host, and network operator; compare governance, permissioning, privacy, auditability, and institutional evidence; then explain where Rayls fits fairly.
+
+## Primary shortlist
+| Provider | Product / architecture under examination |
+|---|---|
+| Rayls | Rayls Private Network / Rayls Sovereign |
+| Kaleido | Permissioned Chains / managed Besu infrastructure |
+| Ava Labs / AvaCloud | Avalanche Evergreen L1 / managed custom L1 infrastructure |
+
+This is a research shortlist, not a claim that the providers are equivalent or that their institutional examples represent production deployment.
+
+## Evidence-first rule
+Every material finding must trace to its original source or artifact. Preserve raw JSON/API/RPC responses, original PDFs/source files, scripts, commands, logs, screenshots, derived CSV/JSON, and SHA-256 hashes. Never replace raw evidence with summaries. A re-fetch is a new run; do not overwrite an earlier capture.
+
+## Evidence classifications
+`VERIFIED_FACT`, `OFFICIAL_CLAIM`, `INDEPENDENT_EVIDENCE`, `POC_PILOT`, `INFERENCE`, `UNKNOWN`, `CONTRADICTED`.
+
+## Repository map
+- `research/` — brief, scope, methodology, provider register, findings, claim ledger.
+- `sources/` — source register.
+- `evidence/` — original and derived artifacts by provider and collection run.
+- `tools/` — collection, parsing, and verification scripts.
+- `analysis/` — comparison matrix and open questions.
+- `publication/` — article outline, self-check, and eventual draft.
+
+## Current status
+Workspace structure is being initialized. No Week 3 provider evidence has yet been collected or verified in this repository. The shortlist is a scope decision, not a research finding.
+
+## Integrity rules
+- Never describe a PoC or pilot as production deployment.
+- Never infer EVM compatibility from a generic "blockchain" or "enterprise" label.
+- Permissioned participation does not automatically mean confidential transaction data.
+- Record limitations and unknowns alongside positive findings.
+- Never commit API keys, private keys, credentials, or sensitive personal data.
