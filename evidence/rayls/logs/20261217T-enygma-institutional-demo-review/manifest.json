@@ -34,6 +34,11 @@
     "No production network/API/RPC access.",
     "No named customer build mapped to this demo.",
     "No real ML-KEM-768 or Groth16 in the static browser demo.",
-    "No proof of account/time/transaction-scoped key lifecycle or revocation."
-  ]
+    "No proof of account/time/transaction-scoped key lifecycle or revocation.",
+    "Institutional demo test files were inspected but not executed; their assertions describe intended demo behavior, not a test result produced by this research run."
+  ],
+  "test_execution": {
+    "playwright_or_chromium_run": false,
+    "reason": "Static source review only; no demo tests were executed during this research run."
+  }
 }
