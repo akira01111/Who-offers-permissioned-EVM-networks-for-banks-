@@ -86,6 +86,11 @@ python3 tools/verify/verify_epoch2_ssh_signatures.py evidence/rayls/raw/20261217
 ```
 Requires Python 3 and the `cryptography` package.
 
+A second reproducible helper, `tools/verify/verify_epoch2_manifest_pointers.py`, checks the manifest against the LFS pointer OIDs in a local checkout, or hashes the actual bytes when Git LFS has hydrated the files:
+```bash
+python3 tools/verify/verify_epoch2_manifest_pointers.py /path/to/rayls-sovereign-gnark-api
+```
+
 ### LFS pointer hash checks
 
 At pinned proving API commit `be20e7fb1fcbafccbc5450d0b5900e27c2e53788`, each LFS pointer's SHA-256 OID was compared to the corresponding value recorded in the epoch 2 manifest:
