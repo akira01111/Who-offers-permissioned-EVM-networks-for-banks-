@@ -59,3 +59,10 @@ Institutionally, AvaCloud's case study describes Oumla's private permissioned L1
 - **AvaCloud:** strongest current evidence for an institution-facing permissioned L1 service with protocol-level allowlists and separable validator/operator roles; remaining questions concern Oumla's VM, key/validator control and post-POC business workflow status.
 
 This is a product/source-level comparison only. It does not establish that any particular bank deployment has the exact features described by the provider documentation. See `analysis/OPEN_QUESTIONS.md` for deployment-level blockers and the corresponding raw/derived evidence folders for source details.
+
+
+## Oumla September 2026 source reconciliation
+
+Two Oumla company articles dated September 9, 2026 materially update the earlier status check. The repo article says the August 2025 exercise involving nine trades and more than SAR110m "settled". This is the same exercise ICMA classifies as a POC and for which ICMA records a simulated tokenised-deposit cash leg and simulated sukuk collateral. The company wording therefore documents Oumla's later description of the POC workflow; it does not independently establish actual cash movement through Edaa or legal transfer of the underlying sukuk. It also does not announce completion of the separate structured pilot that SAB's CIO said was being progressed in June 2026.
+
+Oumla's other September article describes its overall stack as EVM-compatible and claims institution-held keys, hardware-backed key controls and transaction-approval workflows. It explicitly says its multi-signature architecture is still in build. These are general product claims; they do not prove the VM, genesis, key owners or validator configuration of the specific AvaCloud Oumla Financial Chain L1. AvaCloud's case study says Oumla currently runs the platform and that bank-operated validators are on the roadmap. Keep the actual Oumla chain VM, deployed key custody and validator control, and post-POC structured-pilot status as open questions.
