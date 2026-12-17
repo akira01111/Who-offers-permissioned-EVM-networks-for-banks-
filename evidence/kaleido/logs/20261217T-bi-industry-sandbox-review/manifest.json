@@ -1,0 +1,34 @@
+{
+  "run_id": "20261217T-bi-industry-sandbox-review",
+  "date": "2026-12-17",
+  "provider": "Kaleido / Bank Indonesia Project Garuda",
+  "scope": "Current vendor claim that Bank Indonesia runs an industry sandbox, compared with BI official PoC and project overview",
+  "method": "Manual review of current Kaleido customer story, Bank Indonesia official Project Garuda page and official PoC report snippets",
+  "sources": [
+    {
+      "id": "KAL-011",
+      "url": "https://www.kaleido.io/customer-stories/bank-indonesia",
+      "type": "vendor customer story"
+    },
+    {
+      "id": "KAL-012",
+      "url": "https://www.bi.go.id/id/rupiah/digital-rupiah/default.aspx",
+      "type": "official central bank project page"
+    },
+    {
+      "id": "KAL-003",
+      "url": "https://www.bi.go.id/en/rupiah/digital-rupiah/Documents/Laporan_POC_Proyek_Garuda_EN.pdf",
+      "type": "official central bank PoC report"
+    }
+  ],
+  "raw_web_payloads_archived": false,
+  "curated_extracts_archived": true,
+  "rpc_calls": false,
+  "tests_executed": false,
+  "deployment_changes": false,
+  "limitations": [
+    "Kaleido's current industry-sandbox statement is a vendor claim; BI page reviewed does not confirm it.",
+    "BI says the immediate-state PoC technologies do not commit it to reuse either platform in subsequent stages.",
+    "Do not infer the current industry sandbox uses Hyperledger Besu/Kaleido without a new BI source."
+  ]
+}
