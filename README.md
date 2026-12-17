@@ -48,7 +48,7 @@ Every material finding must trace to original source or artifact. Preserve raw J
 - Generic AvaCloud Encrypted ERC source has one owner-assigned auditor key per token-contract instance. The pinned repo's Aug 31 2026 commit also records a production verifier-key freshness/trusted-setup assurance issue, but no evidence matches this source state to Oumla's deployed verifier contracts.
 - No live RPC query, deployed contract/bytecode match, testnet transaction, or current Oumla pilot status verification has been completed.
 - Initial cross-provider governance/access-control matrix is populated in `analysis/COMPARISON_MATRIX.csv`; it separates consortium/portal identity, validator control, transaction authorization, transaction privacy, and auditor access.
-- Kaleido Paladin privacy architecture is documented in a pinned LFDT-Paladin source run; Oumla's August 2025 Islamic repo exercise is independently catalogued by ICMA as a POC with simulated cash and collateral legs.
+- Kaleido Paladin domain oversight is now distinguished: Noto uses a full-visibility notary; Pente confines state to a group with all-member endorsement in the pinned implementation; standard Zeto uses ZK without a trusted co-signer, while a specific non-repudiation variant supports an owner-set arbiter key. Oumla's August 2025 repo exercise is independently catalogued by ICMA as a POC with simulated cash and collateral legs.
 - No final provider adjudication or article draft exists.
 
 ## Integrity rules
