@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "repository": "raylsnetwork/rayls-sovereign-gnark-api",
+  "pinned_commit": "be20e7fb1fcbafccbc5450d0b5900e27c2e53788",
+  "allowed_signers_blob": "da9669249fa8f80749ca51be7481ac3f7b886b40",
+  "allowed_signers": "ar-lime namespaces=\"git\" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMAqN0fC3SldPsDTdA0N+NL7Cc1atOHpMgka/HkBYuuo\npp-rayls namespaces=\"git\" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPp9sH8fQ+gsCzGiboGzZ9yg1qnuHijGITj+pXUhDlHx\n",
+  "method": "Verify Git commit SSHSIG payloads against the contributor's Ed25519 public key in the repository's allowed_signers file. The repository uses Git's SSH signature format with namespace git and hash algorithm sha512.",
+  "commits": [
+    {
+      "artifact_id": "register-pp-rayls",
+      "commit_sha": "9532b53f3897ac7fbfcfd1b082125fc950141400",
+      "contributor": "pp-rayls",
+      "author": {
+        "name": "Pedro Manuel Pereira",
+        "email": "pedro.pereira@parfin.io",
+        "date": "2026-10-15T11:51:23Z"
+      },
+      "committer": {
+        "name": "Pedro Manuel Pereira",
+        "email": "pedro.pereira@parfin.io",
+        "date": "2026-10-15T11:51:23Z"
+      },
+      "payload": "tree 75dec4b87e02feb7826221369dde81914ecc4507\nparent 879378b8a54b26269a3d1120d85fd9f25be966fb\nauthor Pedro Manuel Pereira <pedro.pereira@parfin.io> 1792065083 +0100\ncommitter Pedro Manuel Pereira <pedro.pereira@parfin.io> 1792065083 +0100\n\nceremony: register contributor pp-rayls\n",
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+n2wfx9D6CwLMaJugbNn3KDWqe\n4eKMYhOP6ldSEOUfEAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5\nAAAAQB9HcYKnKkxnnHlJ4LFAQpzd4PD355md/C8ubVGZ36Hlrr53htXyrZq0zbvHY34S0I\nW4b2j+PSR9fplpeJx7GgE=\n-----END SSH SIGNATURE-----",
+      "github_signature_status": "unknown_key"
+    },
+    {
+      "artifact_id": "register-ar-lime",
+      "commit_sha": "5af687d012dd0459d9ae0b92d9ec46626e5f7dbd",
+      "contributor": "ar-lime",
+      "author": {
+        "name": "Anton Rusev",
+        "email": "anton.rusev@limechain.tech",
+        "date": "2026-10-15T13:58:21Z"
+      },
+      "committer": {
+        "name": "Anton Rusev",
+        "email": "anton.rusev@limechain.tech",
+        "date": "2026-10-15T13:58:21Z"
+      },
+      "payload": "tree 5ac3fdb2ff21e38671a19ca735611e9194f75915\nparent 93ba3ba5da5a0e564b842f793aef82879e87a31d\nauthor Anton Rusev <anton.rusev@limechain.tech> 1792072701 +0300\ncommitter Anton Rusev <anton.rusev@limechain.tech> 1792072701 +0300\n\nceremony: register contributor ar-lime\n",
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgwCo3R8LdKV0+wNN0DQ340vsJzV\nq04ekyCRr8eQFi66gAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5\nAAAAQIsOjeueksQ2+vH5f+64jYFSeNoVnWK+yigsvSyAz/5V5tHSTJIZ7sTKEtea0sxoCU\nIwne3TZeiSPX+WGxG82A8=\n-----END SSH SIGNATURE-----",
+      "github_signature_status": "unknown_key"
+    },
+    {
+      "artifact_id": "contribution-pp-rayls",
+      "commit_sha": "271f5b2245b6a21ff498eb41e425d464f0db7ff6",
+      "contributor": "pp-rayls",
+      "author": {
+        "name": "Pedro Manuel Pereira",
+        "email": "pedro.pereira@parfin.io",
+        "date": "2026-10-15T11:53:54Z"
+      },
+      "committer": {
+        "name": "Pedro Manuel Pereira",
+        "email": "pedro.pereira@parfin.io",
+        "date": "2026-10-15T11:53:54Z"
+      },
+      "payload": "tree 9740641ad7de44d43fe2ce0d935d72debd00556f\nparent 9532b53f3897ac7fbfcfd1b082125fc950141400\nauthor Pedro Manuel Pereira <pedro.pereira@parfin.io> 1792065234 +0100\ncommitter Pedro Manuel Pereira <pedro.pereira@parfin.io> 1792065234 +0100\n\nceremony: epoch 2 contribution 0001 by pp-rayls (next release: drand round 33088141)\n",
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+n2wfx9D6CwLMaJugbNn3KDWqe\n4eKMYhOP6ldSEOUfEAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5\nAAAAQPTFe3jx4X5cbYHKODi2zR7t5YsGuVW7D4cb2E/aIctNf9i7gJvFk7xoqqRKzVRD/U\nn8bF1pDf+GaDHWFQ4yVwU=\n-----END SSH SIGNATURE-----",
+      "github_signature_status": "unknown_key"
+    },
+    {
+      "artifact_id": "contribution-ar-lime",
+      "commit_sha": "23d81b630d815466a98b9a8c216c0fd42d9670ee",
+      "contributor": "ar-lime",
+      "author": {
+        "name": "Anton Rusev",
+        "email": "anton.rusev@limechain.tech",
+        "date": "2026-10-15T13:59:42Z"
+      },
+      "committer": {
+        "name": "Anton Rusev",
+        "email": "anton.rusev@limechain.tech",
+        "date": "2026-10-15T13:59:42Z"
+      },
+      "payload": "tree e6e58a79766809170db1c9d472cfb6f3ef59b7a7\nparent 5af687d012dd0459d9ae0b92d9ec46626e5f7dbd\nauthor Anton Rusev <anton.rusev@limechain.tech> 1792072782 +0300\ncommitter Anton Rusev <anton.rusev@limechain.tech> 1792072782 +0300\n\nceremony: epoch 2 contribution 0002 by ar-lime (next release: drand round 33090682)\n",
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgwCo3R8LdKV0+wNN0DQ340vsJzV\nq04ekyCRr8eQFi66gAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5\nAAAAQEz2Gw0GCkaLFDuEvRckHw6952ZN7O3YYMdiWhHk9Jnt8aM3S1/PT84Qqq1/QhcrUI\nBcNzBOC2KOzel1oDdvsQg=\n-----END SSH SIGNATURE-----",
+      "github_signature_status": "unknown_key"
+    },
+    {
+      "artifact_id": "release-epoch2-v1-pp-rayls",
+      "commit_sha": "9ff357609f86a1a3fe5cd4704730746fe28be385",
+      "contributor": "pp-rayls",
+      "author": {
+        "name": "Pedro Manuel Pereira",
+        "email": "pedro.pereira@parfin.io",
+        "date": "2026-10-15T12:38:48Z"
+      },
+      "committer": {
+        "name": "Pedro Manuel Pereira",
+        "email": "pedro.pereira@parfin.io",
+        "date": "2026-10-15T12:38:48Z"
+      },
+      "payload": "tree 562791b8fb76f6de317cbe63afc8fd9f996e2d23\nparent 271f5b2245b6a21ff498eb41e425d464f0db7ff6\nauthor Pedro Manuel Pereira <pedro.pereira@parfin.io> 1792067928 +0100\ncommitter Pedro Manuel Pereira <pedro.pereira@parfin.io> 1792067928 +0100\n\nceremony: epoch 2 release v1 (contributions 1-1, drand round 33088141)\n",
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+n2wfx9D6CwLMaJugbNn3KDWqe\n4eKMYhOP6ldSEOUfEAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5\nAAAAQPtec6CWr40A+CYFlJvdeJo70fHZ/7wGgso9uB/tLod3C1idZaxPgDAxPdNdvmX9Fn\n1zDeGc3/laCiXu8M8URgM=\n-----END SSH SIGNATURE-----",
+      "github_signature_status": "unknown_key"
+    },
+    {
+      "artifact_id": "release-epoch2-v2-ar-lime",
+      "commit_sha": "e18efadbf69d0218e69520cafc9d0ae8e26950ef",
+      "contributor": "ar-lime",
+      "author": {
+        "name": "Anton Rusev",
+        "email": "anton.rusev@limechain.tech",
+        "date": "2026-10-15T14:45:09Z"
+      },
+      "committer": {
+        "name": "Anton Rusev",
+        "email": "anton.rusev@limechain.tech",
+        "date": "2026-10-15T14:45:09Z"
+      },
+      "payload": "tree 5595d178e3689050f9d4bf7bc87932a02381a33c\nparent 23d81b630d815466a98b9a8c216c0fd42d9670ee\nauthor Anton Rusev <anton.rusev@limechain.tech> 1792075509 +0300\ncommitter Anton Rusev <anton.rusev@limechain.tech> 1792075509 +0300\n\nceremony: epoch 2 release v2 (contributions 1-2, drand round 33090682)\n",
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgwCo3R8LdKV0+wNN0DQ340vsJzV\nq04ekyCRr8eQFi66gAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5\nAAAAQEYwBY0AFzEHzU5SoWvfTsmEG1CW78lN6VldZRF6ZDjv8iqOjdjL3riwIM4QO3bmPQ\n3HQCGC7MsaFDKoTPJVDAc=\n-----END SSH SIGNATURE-----",
+      "github_signature_status": "unknown_key"
+    }
+  ]
+}
