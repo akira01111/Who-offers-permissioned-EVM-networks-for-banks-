@@ -114,3 +114,27 @@ These are different commercial and technical roles. The eventual article must co
 - The Bank Indonesia PDF pages were visually inspected using the PDF screenshot tool, but the original PDF binary has not yet been committed to this repository.
 - The AvaCloud Oumla case-study page was surfaced by the official case-study index and search, but the direct page open was unavailable.
 - No live RPC queries, testnet transactions, deployed contract inspections, or code tests were performed in this initial pass.
+
+
+## Follow-up source reconciliation — 17 December 2026
+
+### Rayls and Núclea Chain
+
+The initial review understated the available attribution evidence. Núclea's 2024 Sustainability Report says receivables tokenisation on Núclea Chain began with AmFi. The Nexa/Fintrender Brazil Tokenization Report 2025 says Rayls zero-knowledge technology powers Núclea Chain and describes segregated EVM-compatible ledgers. A December 2025 Rayls-hosted AMA featuring Núclea's Head of Digital Assets says production on Rayls began in June 2024. Together these sources support a layered attribution: Núclea Chain is the customer-branded platform, Rayls/Parfin is the described underlying EVM/permissioned technology, and AmFi is named as a receivables-tokenisation partner. This is credible triangulation, not independent on-chain proof of go-live or volume metrics.
+
+### Kaleido / Paladin
+
+The governance review now separates Paladin privacy domains:
+- Noto uses a designated notary that validates/submits transactions and can see all token balances/transfers; participants see only their own transactions.
+- Pente confines private EVM state to group members. The pinned implementation at Paladin commit 67b3c0cf builds an endorsement plan for all group members and comments that the threshold is 100%. A submitting node's transaction signature is distinct from the group-member endorsements.
+- Standard Zeto uses ZK proofs without a trusted co-signer. A specific Zeto_AnonEncNullifierNonRepudiation variant adds an owner-set authority/arbiter key that can decrypt ownership/transfer envelope information. This is variant-specific, not a universal Zeto auditor model.
+
+No named bank's deployed Paladin domain, Noto notary, Pente privacy group, Zeto arbiter or key custody was inspected.
+
+### AvaCloud / Oumla
+
+The generic Encrypted ERC source stores one current auditor address/public key per token-contract instance, selected by the contract owner. This is not a global L1 regulator role. Oumla's actual deployed token contract owners, auditor assignments, verifier addresses and key custody remain unknown. The public Encrypted ERC repository also records a verifier-key/circuit consistency concern at its August 31, 2026 commit; no evidence currently ties that source state to Oumla's deployed contracts.
+
+## Current evidence boundary
+
+The comparison matrix is populated at the provider/product/source level. It is not a final deployment adjudication. Remaining blockers are named-deployment configuration: Rayls governance API/Explorer perimeter and CTS deployment metadata; Kaleido/BI sandbox and selected Paladin domains; AvaCloud/Oumla VM, validator/key control, auditor/verifier deployment, and structured-pilot status.
