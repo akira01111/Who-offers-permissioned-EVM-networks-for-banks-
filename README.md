@@ -34,9 +34,11 @@ Every material finding must trace to original source or artifact. Preserve raw J
 ## Current status — 2026-12-17
 - Workspace structure is initialized.
 - Initial official/institutional source screening is recorded for all three providers.
-- Fourteen Rayls Solidity, TypeScript, and test source files from a pinned upstream commit are preserved under `evidence/rayls/raw/20261217T-access-manager-source-review/`.
+- Sixteen Rayls Solidity, TypeScript, and test source files from a pinned upstream commit are preserved under `evidence/rayls/raw/20261217T-access-manager-source-review/`.
+- A second source collection captured 29 governance-listener and CTS/relayer files in Codespaces under another GitHub login; the run record and 29 SHA-256 checksums are recorded under `evidence/rayls/logs/20261217T083745Z_cts_access_boundary/`. The local raw source folder was still untracked and awaits synchronization.
 - Initial static inspection covers AccessManager roles, selector permissioning, ParticipantStorage governance gates, Hub deployment setup, and PNH/PN/PC role-audit tooling.
 - The source-level review is not a deployed-contract check; no Foundry/Hardhat tests or live role audits have been run.
+- Initial CTS review: governance listener source loads the operator PNH ML-KEM key and reconstructs participant view keys in memory; CTS at-rest encryption supports plaintext/AWS/GCP modes; CTS gRPC uses mTLS but no per-RPC identity authorization is wired in the inspected server path. Production configuration remains unknown.
 - Bank Indonesia Project Garuda report pages were visually reviewed; original PDF binary is not yet archived here.
 - No live RPC query, deployed contract/bytecode match, testnet transaction, or current Oumla pilot status verification has been completed.
 - No final provider adjudication or article draft exists.
