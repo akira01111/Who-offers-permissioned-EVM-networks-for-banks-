@@ -35,7 +35,7 @@ Every material finding must trace to original source or artifact. Preserve raw J
 - Workspace structure is initialized.
 - Initial official/institutional source screening is recorded for all three providers.
 - Sixteen Rayls Solidity, TypeScript, and test source files from a pinned upstream commit are preserved under `evidence/rayls/raw/20261217T-access-manager-source-review/`.
-- A second source collection captured 29 governance-listener and CTS/relayer files in Codespaces under another GitHub login; the run record and 29 SHA-256 checksums are recorded under `evidence/rayls/logs/20261217T083745Z_cts_access_boundary/`. The local raw source folder was still untracked and awaits synchronization.
+- A second source collection captured 29 governance-listener and CTS/relayer files in a secondary Codespace. The complete 36-file run archive (29 source snapshots plus manifest, checksum list, derived search output, pinned commit metadata and log) is now stored under `evidence/rayls/raw/20261217T083745Z_cts_access_boundary/` on primary `main` (commit `536a15bca313c967e7e4c877b10c06e84755f6eb`).
 - Initial static inspection covers AccessManager roles, selector permissioning, ParticipantStorage governance gates, Hub deployment setup, and PNH/PN/PC role-audit tooling.
 - The source-level review is not a deployed-contract check; no Foundry/Hardhat tests or live role audits have been run.
 - Initial CTS review: governance listener source loads the operator PNH ML-KEM key and reconstructs participant view keys in memory; CTS at-rest encryption supports plaintext/AWS/GCP modes; CTS gRPC uses mTLS but no per-RPC identity authorization is wired in the inspected server path. Production configuration remains unknown.
