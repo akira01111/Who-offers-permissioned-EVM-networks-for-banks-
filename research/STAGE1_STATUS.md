@@ -38,7 +38,7 @@
 - Standard Rayls Private Network docs say no separate/scoped auditor key and no login/roles in the Auditor Explorer; Enygma Institutional product page's scoped regulator-view claim remains unreconciled with the standard release.
 - Núclea customer-side sources confirm an EVM-compatible Parfin/Mobiup infrastructure partnership and market a current Núclea Chain, but do not independently confirm that all current Núclea Chain services run Rayls or verify the vendor-reported Rayls June 2024 production start.
 - Kaleido's current BI industry-sandbox statement (a dozen banks) remains vendor-only; BI's official page confirms the 2024 PoC and explicitly says the tested technologies do not commit BI to reuse them later.
-- No current-state verification of Oumla structured-pilot completion.
+- Oumla September 9, 2026 blogs are now recorded: one retells the August 2025 repo POC as 'settled', but ICMA says cash and sukuk legs were simulated; the other claims Oumla's general stack is EVM-compatible and institution-held hardware-backed key controls, while multisig is still in build. The specific L1 VM, deployed key custody and validator control, and structured-pilot completion remain unknown.
 - No original Bank Indonesia PDF binary archived in this repository.
 - No full HTML/page capture for provider documentation.
 - No final adjudication or article draft.
