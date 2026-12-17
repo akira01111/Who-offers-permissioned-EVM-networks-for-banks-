@@ -23,7 +23,7 @@ Source:
 
 ## 2. Institutional demo: pairwise channel-key disclosure to the Regulator
 
-The test suite `enygma_demo/tests/aud-test.cjs` (blob `d3b45cb5d8ce62eb28042a12e298f55b9f207fbc`) drives the Institutional demo and verifies a specific audit flow:
+The test source `enygma_demo/tests/aud-test.cjs` (blob `d3b45cb5d8ce62eb28042a12e298f55b9f207fbc`) defines assertions for a specific Institutional demo audit flow. This review inspected the test source but did not execute Chromium or run the suite:
 
 1. Bank 1 and Bank 2 have a pairwise channel that begins unaudited.
 2. Bank 1 discloses its B1↔B2 channel key to the Regulator.
@@ -44,7 +44,7 @@ This is a **per-bank-pair selective disclosure model** in the browser demo: a ba
 
 ## 3. Institutional Bridge demo corroboration
 
-The `enygma_demo/tests/bridge-test.cjs` suite (blob `964b34dd836e58316f5f90fdd519f1a9985692cf`) also switches among Private Network, Bank 1 and Regulator perspectives. It asserts that:
+The `enygma_demo/tests/bridge-test.cjs` source (blob `964b34dd836e58316f5f90fdd519f1a9985692cf`) defines assertions switching among Private Network, Bank 1 and Regulator perspectives. This review did not execute the suite. Its assertions state that:
 - the Private Network cannot attribute any seeded note leaves or read their amounts;
 - Bank 1 recognises and reads only its own notes;
 - the Regulator attributes all seeded note leaves via delegated view keys.
