@@ -7,7 +7,7 @@
 - Static review of governance listener operator-key handling, CTS view-key storage backends, CTS gRPC mTLS configuration, and key-returning RPC methods recorded in `research/CTS_KEY_CUSTODY_REVIEW.md`.
 - The 29 CTS/governance raw source snapshots and supporting run artifacts are now archived in `evidence/rayls/raw/20261217T083745Z_cts_access_boundary/` (36 files total), synchronized to primary `main` in commit `536a15bca313c967e7e4c877b10c06e84755f6eb`; post-commit tree verification confirmed all expected paths are present.
 - Confirmed quest question and fixed initial shortlist: Rayls, Kaleido, AvaCloud.
-- Reviewed primary product/technical documentation surfaced for all three providers.
+- Reviewed and reconciled current official product/technical documentation for all three providers, including Rayls operator/auditor access, production KMS guidance, Paladin/Pente privacy and AvaCloud portal/validator roles.
 - Reviewed Bank Indonesia's December 2024 Project Garuda PoC report and visually inspected relevant PDF pages.
 - Reviewed a bank executive interview clarifying the reported Oumla Islamic repo exercise status.
 - Preserved 16 Rayls Solidity, TypeScript, and test source files at pinned upstream commit `ed8863885c8ed5d5d317d47a34c063907192687a`.
@@ -16,7 +16,7 @@
 - Completed initial cross-provider governance/access-control matrix covering consortium membership, portal identity, validator control, transaction authorization, transaction privacy and auditor/regulator access.
 - Added Kaleido EVM Gateway, consortium governance and Paladin privacy architecture review at a pinned LFDT-Paladin source commit.
 - Added AvaCloud portal/Validator Manager governance review and independent ICMA confirmation that the August 2025 Oumla repo activity was a POC using simulated cash and collateral legs.
-- Updated source register, provider register, findings register, manifest, collection logs, and initial evidence review.
+- Updated source register, provider register, findings register, comparison matrix, open questions, provider governance review, CTS review, manifests and collection logs.
 
 ## Key source-grounded distinctions
 - Rayls docs say every chain (Hub and each Sovereign) has its own independent `RaylsAccessManagerV1`; a Hub role does not confer rights on a Sovereign chain.
@@ -34,7 +34,10 @@
 - No SHA-256 hashes for the earlier 16 AccessManager source snapshots. The latest 29 CTS/governance snapshots have a terminal-generated checksum list recorded.
 - No Foundry/Hardhat tests, deployment scripts, or role-audit tasks executed.
 - No live RPC/testnet transaction or deployed contract/bytecode verification.
-- No production CTS_ENCRYPTORSERVICE value, KMS IAM policy, certificate inventory, network policy, or workload isolation configuration inspected.
+- No production CTS_ENCRYPTORSERVICE value, KMS IAM policy, certificate inventory, network policy, workload isolation, governance API perimeter or Auditor Explorer exposure configuration inspected.
+- Standard Rayls Private Network docs say no separate/scoped auditor key and no login/roles in the Auditor Explorer; Enygma Institutional product page's scoped regulator-view claim remains unreconciled with the standard release.
+- Núclea customer-side sources confirm an EVM-compatible Parfin/Mobiup infrastructure partnership and market a current Núclea Chain, but do not independently confirm that all current Núclea Chain services run Rayls or verify the vendor-reported Rayls June 2024 production start.
+- Kaleido's current BI industry-sandbox statement (a dozen banks) remains vendor-only; BI's official page confirms the 2024 PoC and explicitly says the tested technologies do not commit BI to reuse them later.
 - No current-state verification of Oumla structured-pilot completion.
 - No original Bank Indonesia PDF binary archived in this repository.
 - No full HTML/page capture for provider documentation.
