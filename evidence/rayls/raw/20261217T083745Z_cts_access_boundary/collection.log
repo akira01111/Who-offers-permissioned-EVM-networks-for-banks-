@@ -1,0 +1,237 @@
+=== CTS KEY CUSTODY EVIDENCE COLLECTION ===
+Run: 20261217T083745Z_cts_access_boundary
+Repository: https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-
+
+
+=== GOVERNANCE LISTENER SOURCE ===
+CAPTURED: cmd/listener/adapters/crypto/decryptor.go
+CAPTURED: cryptography/service.go
+CAPTURED: types/decryption.go
+CAPTURED: config/config.go
+CAPTURED: config/.env.example
+CAPTURED: cmd/listener/adapters/config/config.go
+CAPTURED: cmd/listener/app/app.go
+CAPTURED: cmd/listener/infrastructure/infrastructure.go
+CAPTURED: cmd/listener/main.go
+CAPTURED: Dockerfile.listener
+
+=== CTS / RELAYER SOURCE ===
+CAPTURED: cts/crypto/factory.go
+CAPTURED: cts/crypto/aws.go
+CAPTURED: cts/crypto/gcp.go
+CAPTURED: cts/grpc/server.go
+CAPTURED: cts/grpc/keys_handler.go
+CAPTURED: cts/grpc/encrypt_handler.go
+CAPTURED: cts/proto/keys.proto
+CAPTURED: cts/proto/encrypt.proto
+CAPTURED: cts/service/keys.go
+CAPTURED: cts/service/encrypt.go
+CAPTURED: cts/domain/rayls_view_keys.go
+CAPTURED: cts/repo/rayls_view_keys.go
+CAPTURED: cts/keygen/rayls_view_keys.go
+CAPTURED: cts/config/config.go
+CAPTURED: cts/cmd/run/app.go
+CAPTURED: cts/http/server.go
+CAPTURED: mtls/mtls.go
+CAPTURED: cryptography/mlkem.go
+CAPTURED: cryptography/kms_crypto.go
+
+=== STATIC KEY / AUTHORIZATION SEARCH ===
+
+=== PINNED SOURCE METADATA ===
+
+=== COLLECTION SUMMARY ===
+Evidence directory:
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary
+
+Captured source files:
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/Dockerfile.listener
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/cmd/listener/adapters/config/config.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/cmd/listener/adapters/crypto/decryptor.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/cmd/listener/app/app.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/cmd/listener/infrastructure/infrastructure.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/cmd/listener/main.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/config/.env.example
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/config/config.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/cryptography/service.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/types/decryption.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cryptography/kms_crypto.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cryptography/mlkem.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/cmd/run/app.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/config/config.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/crypto/aws.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/crypto/factory.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/crypto/gcp.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/domain/rayls_view_keys.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/grpc/encrypt_handler.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/grpc/keys_handler.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/grpc/server.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/http/server.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/keygen/rayls_view_keys.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/proto/encrypt.proto
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/proto/keys.proto
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/repo/rayls_view_keys.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/service/encrypt.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/service/keys.go
+/workspaces/Who-offers-permissioned-EVM-networks-for-banks-/evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/mtls/mtls.go
+
+SHA256:
+bd6c10c757eedd6634ae4f83426a58a646dc8a4a5ec1b2436fcba729d6156eef  source/governance/Dockerfile.listener
+204e6ee8389605dc7b9d0918de0b0abcf88e5903569c85c08560514c4d721d3f  source/governance/cmd/listener/adapters/config/config.go
+37fa2bf60fe5af609056ceab680850d46655484ba2db55b4768b7def124dcd88  source/governance/cmd/listener/adapters/crypto/decryptor.go
+5174fbde66707a7951f9a8c86929e8610dad43d08274e51d47b1723d3dc90a1a  source/governance/cmd/listener/app/app.go
+1aeac30a837564a482aa83bf58d1ee26ca0ed6604bf545c54a1f9bdb85a60903  source/governance/cmd/listener/infrastructure/infrastructure.go
+9a5905243db0f6c18d7798aa36155728f8112663b3c5d57a0633d2669f896c8c  source/governance/cmd/listener/main.go
+883e8b02b3b9b3fd06facf691a12b8ed121fcac532f7d50a283a9aff05ba19df  source/governance/config/.env.example
+3033c5f7af1ab690ab35059401b15a703e35735725f8f643e2061e204c5fd19c  source/governance/config/config.go
+a074b3d41d578ec050f0e099ee35504a74ccbb5d2be3c076181bc834170f3914  source/governance/cryptography/service.go
+d3c66370b11230d9e5749d23187c6642bb6e046b4af0b59b937a06a32162546d  source/governance/types/decryption.go
+228fc9e8953be5fba0e5a107a7de794127d1482b1b8eb78df6afc8a3185a5fcd  source/relayer/cryptography/kms_crypto.go
+770f7a143fbdeb3c56625a463e88d7e4558544a24b0f265d5c5add7b418658e2  source/relayer/cryptography/mlkem.go
+2d34f6065876d473ab0cfe53df14cd0385ed1f83f02745f219eab1b9b04d6424  source/relayer/cts/cmd/run/app.go
+b8253bc850703fb2d023170872f8af16121c02a3339d36a1d129d4fd46ee601c  source/relayer/cts/config/config.go
+69f731d4082cd371074dcaef31010bca57ed7fa4d6d9b1195947f5319fe99f28  source/relayer/cts/crypto/aws.go
+85f80710fc634edbec8d8d60b2792b8e9279e7adb169e79e3ccb7f92373e068a  source/relayer/cts/crypto/factory.go
+9ba5a18e1bbf298de1060f3cacd6f3b9bb7f3d4f3fdec95c8de361ca2f521cac  source/relayer/cts/crypto/gcp.go
+9521e83e2fba2b840727e955c915dab9ac8737033697755eaa63f792c76c0177  source/relayer/cts/domain/rayls_view_keys.go
+39a18de3f424392dd870904da19dd7fcc5843e81f2329066765654fecdadc88e  source/relayer/cts/grpc/encrypt_handler.go
+ee2f254378a8977edb4d5029a7491a44939cc668047dbb1cc2420fac79aa6821  source/relayer/cts/grpc/keys_handler.go
+98bae38e498909aee02e10b70bf3f495ff5827ae828b69a4796e351d9ac9e3fb  source/relayer/cts/grpc/server.go
+9c23f26a5177be3707eb7df7a9742dd0c736977d179f5c8ff479d232cabd63c2  source/relayer/cts/http/server.go
+910e2b1e8251509214a552681bcd2ea4a2d4b0d551ba3f71c08ead3d595fb3d1  source/relayer/cts/keygen/rayls_view_keys.go
+a09b27a7a80182f93b5ff0372a553a508287d9aeb8671a68a388873d5deb955c  source/relayer/cts/proto/encrypt.proto
+8c8a39677a04345b89a1f1aa9e2e419b82016bca13498599a47c3b6c2308440d  source/relayer/cts/proto/keys.proto
+aef1e8b691c062d4d2a0a6e652ef8e291f04c1998bfe17e5c4aa1bbf2271042c  source/relayer/cts/repo/rayls_view_keys.go
+561c64a11d78050fa9d5745353f5b8d1d8860a25efeb528587a2801faf2da6f5  source/relayer/cts/service/encrypt.go
+31e3276c1f0f9ff89f39213b6dbe8f59592bc01049be18ab1234515271eeba7a  source/relayer/cts/service/keys.go
+e57892eb283b54cb986e5ca33909835060178321772876ee59899e9443dc1413  source/relayer/mtls/mtls.go
+
+Git status:
+?? evidence/rayls/raw/20261217T083745Z_cts_access_boundary/
+
+=== COLLECTION COMPLETE ===
+]633;D;0]633;P;Cwd=/workspaces/Who-offers-permissioned-EVM-networks-for-banks-;54a770e3-a515-4ff4-add0-0e9b8507ae88[?2004h]633;A[0;32m@akira2240 [0m➜ [1;34m/workspaces/Who-offers-permissioned-EVM-networks-for-banks- [0;36m([1;31mmain[0;36m) [0m$ ]633;B[7mgit fetch origin[27m
+[7mgit pull --rebase origin main[27m
+
+[7mOUT="evidence/rayls/raw/20261217T083745Z_cts_access_boundary"[27m
+
+[7m(cd "$OUT" && sha256sum -c SHA256SUMS)[27m[A[A[A[A[A]633;A[0;32m@akira2240 [0m➜ [1;34m/workspaces/Who-offers-permissioned-EVM-networks-for-banks- [0;36m([1;31mmain[0;36m) [0m$ ]633;Bgit fetch origin
+git pull --rebase origin main
+
+OUT="evidence/rayls/raw/20261217T083745Z_cts_access_boundary"
+
+(cd "$OUT" && sha256sum -c SHA256SUMS)
+[?2004l]633;E;git fetch origin;54a770e3-a515-4ff4-add0-0e9b8507ae88]633;CFrom https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-
+   e386485..8d588e5  main       -> origin/main
+From https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-
+ * branch            main       -> FETCH_HEAD
+Updating e386485..8d588e5
+Fast-forward
+ README.md                                          |  15 +-
+ .../collection-log.md                              |  34 +
+ .../20261217T-provider-source-screen/manifest.json |  72 ++
+ .../source-extracts.md                             | 107 +++
+ .../collection-log.md                              |  29 +
+ .../20261217T-provider-source-screen/manifest.json |  51 ++
+ .../source-extracts.md                             |  61 ++
+ .../collection-log.md                              |  94 +++
+ .../manifest.json                                  | 151 ++++
+ .../SHA256SUMS                                     |  29 +
+ .../collection-record.md                           |  31 +
+ .../manifest.json                                  | 147 ++++
+ .../AccessManagerAuthLib.sol                       | 128 +++
+ .../AccessManagerContractScopedLib.sol             | 198 +++++
+ .../AccessManagerRoleConfigLib.sol                 | 361 +++++++++
+ .../AccessManagerTypes.sol                         | 165 ++++
+ .../AuditManagerV1.sol                             | 295 +++++++
+ .../INDEX.md                                       |  38 +
+ .../ParticipantCoreV1.sol                          | 381 +++++++++
+ .../ParticipantStorageV1.sol                       | 269 +++++++
+ .../ParticipantStructs.sol                         |  74 ++
+ .../RaylsAccessManaged.sol                         | 125 +++
+ .../RaylsAccessManagerV1.sol                       | 407 ++++++++++
+ .../RaylsAccessManagerV1.t.sol                     | 734 +++++++++++++++++
+ .../activate-business-roles-pn.ts                  | 269 +++++++
+ .../activate-business-roles-pnh.ts                 | 253 ++++++
+ .../check-roles.ts                                 | 871 +++++++++++++++++++++
+ .../expected-roles-pnh.ts                          |  78 ++
+ .../private-hub.ts                                 | 750 ++++++++++++++++++
+ research/CTS_KEY_CUSTODY_REVIEW.md                 | 139 ++++
+ research/FINDINGS_REGISTER.csv                     |  32 +
+ research/INITIAL_EVIDENCE_REVIEW.md                | 116 +++
+ research/PROVIDER_REGISTER.csv                     |   6 +-
+ research/STAGE1_STATUS.md                          |  47 ++
+ sources/SOURCE_REGISTER.csv                        |  43 +
+ 35 files changed, 6594 insertions(+), 6 deletions(-)
+ create mode 100644 evidence/avacloud/logs/20261217T-provider-source-screen/collection-log.md
+ create mode 100644 evidence/avacloud/logs/20261217T-provider-source-screen/manifest.json
+ create mode 100644 evidence/avacloud/raw/20261217T-provider-source-screen/source-extracts.md
+ create mode 100644 evidence/kaleido/logs/20261217T-provider-source-screen/collection-log.md
+ create mode 100644 evidence/kaleido/logs/20261217T-provider-source-screen/manifest.json
+ create mode 100644 evidence/kaleido/raw/20261217T-provider-source-screen/source-extracts.md
+ create mode 100644 evidence/rayls/logs/20261217T-access-manager-source-review/collection-log.md
+ create mode 100644 evidence/rayls/logs/20261217T-access-manager-source-review/manifest.json
+ create mode 100644 evidence/rayls/logs/20261217T083745Z_cts_access_boundary/SHA256SUMS
+ create mode 100644 evidence/rayls/logs/20261217T083745Z_cts_access_boundary/collection-record.md
+ create mode 100644 evidence/rayls/logs/20261217T083745Z_cts_access_boundary/manifest.json
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/AccessManagerAuthLib.sol
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/AccessManagerContractScopedLib.sol
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/AccessManagerRoleConfigLib.sol
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/AccessManagerTypes.sol
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/AuditManagerV1.sol
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/INDEX.md
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/ParticipantCoreV1.sol
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/ParticipantStorageV1.sol
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/ParticipantStructs.sol
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/RaylsAccessManaged.sol
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/RaylsAccessManagerV1.sol
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/RaylsAccessManagerV1.t.sol
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/activate-business-roles-pn.ts
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/activate-business-roles-pnh.ts
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/check-roles.ts
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/expected-roles-pnh.ts
+ create mode 100644 evidence/rayls/raw/20261217T-access-manager-source-review/private-hub.ts
+ create mode 100644 research/CTS_KEY_CUSTODY_REVIEW.md
+ create mode 100644 research/INITIAL_EVIDENCE_REVIEW.md
+ create mode 100644 research/STAGE1_STATUS.md
+source/governance/Dockerfile.listener: OK
+source/governance/cmd/listener/adapters/config/config.go: OK
+source/governance/cmd/listener/adapters/crypto/decryptor.go: OK
+source/governance/cmd/listener/app/app.go: OK
+source/governance/cmd/listener/infrastructure/infrastructure.go: OK
+source/governance/cmd/listener/main.go: OK
+source/governance/config/.env.example: OK
+source/governance/config/config.go: OK
+source/governance/cryptography/service.go: OK
+source/governance/types/decryption.go: OK
+source/relayer/cryptography/kms_crypto.go: OK
+source/relayer/cryptography/mlkem.go: OK
+source/relayer/cts/cmd/run/app.go: OK
+source/relayer/cts/config/config.go: OK
+source/relayer/cts/crypto/aws.go: OK
+source/relayer/cts/crypto/factory.go: OK
+source/relayer/cts/crypto/gcp.go: OK
+source/relayer/cts/domain/rayls_view_keys.go: OK
+source/relayer/cts/grpc/encrypt_handler.go: OK
+source/relayer/cts/grpc/keys_handler.go: OK
+source/relayer/cts/grpc/server.go: OK
+source/relayer/cts/http/server.go: OK
+source/relayer/cts/keygen/rayls_view_keys.go: OK
+source/relayer/cts/proto/encrypt.proto: OK
+source/relayer/cts/proto/keys.proto: OK
+source/relayer/cts/repo/rayls_view_keys.go: OK
+source/relayer/cts/service/encrypt.go: OK
+source/relayer/cts/service/keys.go: OK
+source/relayer/mtls/mtls.go: OK
+]633;D;0]633;P;Cwd=/workspaces/Who-offers-permissioned-EVM-networks-for-banks-;54a770e3-a515-4ff4-add0-0e9b8507ae88[?2004h]633;A[0;32m@akira2240 [0m➜ [1;34m/workspaces/Who-offers-permissioned-EVM-networks-for-banks- [0;36m([1;31mmain[0;36m) [0m$ ]633;B[7mgit status --short[27m
+
+[7mgit add evidence/rayls/raw/20261217T083745Z_cts_access_boundary/[27m
+
+[7mgit diff --cached --stat[27m
+[7mgit diff --cached --name-only[27m[A[A[A[A[A]633;A[0;32m@akira2240 [0m➜ [1;34m/workspaces/Who-offers-permissioned-EVM-networks-for-banks- [0;36m([1;31mmain[0;36m) [0m$ ]633;Bgit status --short
+
+git add evidence/rayls/raw/20261217T083745Z_cts_access_boundary/
+
+git diff --cached --stat
+git diff --cached --name-only
+[?2004l]633;E;git status --short;54a770e3-a515-4ff4-add0-0e9b8507ae88]633;C?? evidence/rayls/raw/20261217T083745Z_cts_access_boundary/
