@@ -1,0 +1,66 @@
+{
+  "run_id": "20261217T-access-manager-source-review",
+  "collected_at_utc": "2026-12-17T06:14:00Z",
+  "provider_id": "RAYLS",
+  "provider": "Rayls",
+  "product": "Rayls Private Network / Rayls Sovereign contracts",
+  "research_question": "How is role-based access management represented in the public Rayls Sovereign Contracts source?",
+  "sources": [
+    {
+      "source_id": "RAYLS-012",
+      "url": "https://github.com/raylsnetwork/rayls-sovereign-contracts/tree/ed8863885c8ed5d5d317d47a34c063907192687a",
+      "source_type": "public source repository",
+      "published_at": null
+    }
+  ],
+  "collection": {
+    "method": "read-only source file retrieval through connected GitHub integration",
+    "tool_or_script": "GitHub fetch integration",
+    "script_version_or_commit": "upstream commit ed8863885c8ed5d5d317d47a34c063907192687a",
+    "command_or_request": "Fetch repository tree and four source files at pinned commit",
+    "runtime_versions": {},
+    "endpoint": null,
+    "parameters": {
+      "upstream_repository": "raylsnetwork/rayls-sovereign-contracts",
+      "ref": "ed8863885c8ed5d5d317d47a34c063907192687a"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "evidence/rayls/raw/20261217T-access-manager-source-review/RaylsAccessManagerV1.sol",
+      "role": "raw",
+      "sha256": null,
+      "bytes": 16145,
+      "notes": "Upstream Git blob a6c653aa667875a80b5e76e22479118aa62dce09"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T-access-manager-source-review/AccessManagerTypes.sol",
+      "role": "raw",
+      "sha256": null,
+      "bytes": 7985,
+      "notes": "Upstream Git blob a42c1194f4c261ece1232f78061d260af5a503d4"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T-access-manager-source-review/ParticipantStorageV1.sol",
+      "role": "raw",
+      "sha256": null,
+      "bytes": 13657,
+      "notes": "Upstream Git blob bb928c3b816d57fff7344f352cf800810c68a50c"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T-access-manager-source-review/AuditManagerV1.sol",
+      "role": "raw",
+      "sha256": null,
+      "bytes": 11864,
+      "notes": "Upstream Git blob 4008b400d34d4b95e35ea2a2c0550b3661731b09"
+    }
+  ],
+  "status": "COLLECTED",
+  "errors": [],
+  "limitations": [
+    "No SHA-256 file hashes computed in this run; Git blob IDs recorded separately.",
+    "No tests executed.",
+    "No deployment address or bytecode correspondence established."
+  ],
+  "notes": "Read-only static source inspection only."
+}
