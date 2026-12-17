@@ -24,6 +24,8 @@ This directory preserves exact upstream source files fetched read-only from:
 | `hardhat/tasks/deploy/private-hub.ts` | `f5f9a0f989d6e24c8ffd8bd356211283529aa0bc` | 44,631 | `private-hub.ts` |
 | `hardhat/tasks/audit/check-roles.ts` | `455b67e7493506606a66f1fe8db3d3cd99bf8580` | 33,933 | `check-roles.ts` |
 | `hardhat/tasks/audit/expected-roles/pnh.ts` | `5d6da717a7f9ab84d085c622853da6351325d44d` | 3,480 | `expected-roles-pnh.ts` |
+| `hardhat/tasks/interact/access-control/activate-business-roles-pnh.ts` | `27d7dda63ee8b09107c74b569f8a4e3e19ed539c` | 12,731 | `activate-business-roles-pnh.ts` |
+| `hardhat/tasks/interact/access-control/activate-business-roles-pn.ts` | `d6c72ca2c74cca35a468fede971868789129fa1c` | 11,945 | `activate-business-roles-pn.ts` |
 
 ## Integrity and interpretation
 
@@ -31,6 +33,6 @@ This directory preserves exact upstream source files fetched read-only from:
 - SHA-256 digests have not yet been computed.
 - These are public source snapshots at one pinned commit, not proof of deployed bytecode.
 - The Foundry test file is a test definition; it has not been executed.
-- The Hardhat deployment and audit files describe repository implementation and intended workflows; they do not prove that a particular customer deployment used these exact settings.
+- The Hardhat deployment, role activation, and audit files describe repository implementation and intended workflows; they do not prove a particular customer deployment used these exact settings.
 - No Foundry or Hardhat commands were executed in this collection.
 - This is an initial read-only static source review, not a complete security audit.
