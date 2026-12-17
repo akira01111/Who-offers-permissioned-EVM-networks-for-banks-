@@ -149,3 +149,25 @@ This supports Rayls/Parfin as a named infrastructure partner of the customer-bra
 Núclea's own 5 August 2024 launch article states that Núclea Chain was launched as a private blockchain for the regulated financial market. Its own 16 October 2024 TOKEN2049 article identifies Rayls, developed by Parfin, as a crucial infrastructure partner of Núclea Chain. A separate Rayls-hosted case study quotes Núclea's named Head of Technology Digital Assets: he says interoperability was a key reason for selecting Rayls, Rayls' EVM infrastructure enables smart contracts and asset management, and the blockchain components Núclea currently uses are provided by Rayls technology.
 
 These customer-side statements materially strengthen attribution of Núclea Chain to Rayls/Parfin's EVM/private-network infrastructure. But they do not disclose whether Núclea Chain runs the complete standard Rayls Private Network topology (central Hub plus several independent Sovereign ledgers), a custom/standalone configuration, or exactly which Rayls client/version is deployed. Do not transfer the entire standard reference architecture to Núclea without deployment-level evidence.
+
+
+## Enygma Institutional scoped auditor claim versus public implementation — 17 December 2026
+
+A new check of the public `raylsnetwork/Enygma` repository (pinned to commit `a2f3930b574609e384463b1510ef6755fcc4de03`, 2026-12-05) provides a significant product/source reconciliation point.
+
+The top-level Enygma README separates **Institutional Payments (account-based)** from **Retail Payments (UTXO-based)**. They are different protocol variants and cannot be used interchangeably as implementation evidence.
+
+For the account-based `enygma_payments` package:
+- its README Fix M-12 notice says the AES-GCM/HKDF payload mechanism and auditing subsystem are design-only;
+- the protocol's opening implementation-status warning says all of Section 7 Auditing is not implemented and there is no auditor role, address, escrow or key-sharing mechanism in that package snapshot;
+- the same warning says its written design cannot provide scoped/revocable audit as written, because a disclosure opens all pairwise activity for the epoch window.
+
+For the separate UTXO `enygma_retail_payments` package:
+- its README begins with **“WARNING: Demo purposes only”** and warns against using the published development keys on real networks;
+- it implements ML-KEM-768/AES-GCM escrow of each user's full view private key to an auditor, with EIP-712 registration attestation and one registry-level `auditorSigner`;
+- its `AuditRegistrations` path iterates all registered users and attempts to recover each view key;
+- its protocol's “Single Transaction Auditing” and “Long-Term Auditing” sections remain TBD.
+
+This Retail path demonstrates a per-user selection boundary (which users' view keys are escrowed to the auditor), not a time-limited or individual-transaction key. The source repository itself says the package is demo-only.
+
+**Adjudication:** the Enygma Institutional product page's account/time/transaction-scoped regulator view claim is not mapped to an implementation in the inspected public source snapshot. The account-based package says auditing is unimplemented; the Retail escrow is a separate demo-only variant. This is a material source/product mapping gap, not proof the product feature is absent from a different private, later or customer-specific implementation. Obtain the exact deployed product build and scoped-view key architecture before treating the product claim as independently verified.
