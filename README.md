@@ -18,7 +18,7 @@ Identify what each provider actually offers; distinguish provider, underlying so
 This is a research shortlist, not a claim that the providers are equivalent or that their institutional examples represent production deployment.
 
 ## Evidence-first rule
-Every material finding must trace to its original source or artifact. Preserve raw JSON/API/RPC responses, original PDFs/source files, scripts, commands, logs, screenshots, derived CSV/JSON, and SHA-256 hashes. Never replace raw evidence with summaries. A re-fetch is a new run; do not overwrite an earlier capture.
+Every material finding must trace to original source or artifact. Preserve raw JSON/API/RPC responses, original PDFs/source files, scripts, commands, logs, screenshots, derived CSV/JSON, and SHA-256 hashes. Never replace raw evidence with summaries. A re-fetch is a new run; do not overwrite an earlier capture.
 
 ## Evidence classifications
 `VERIFIED_FACT`, `OFFICIAL_CLAIM`, `INDEPENDENT_EVIDENCE`, `POC_PILOT`, `INFERENCE`, `UNKNOWN`, `CONTRADICTED`.
@@ -31,8 +31,14 @@ Every material finding must trace to its original source or artifact. Preserve r
 - `analysis/` — comparison matrix and open questions.
 - `publication/` — article outline, self-check, and eventual draft.
 
-## Current status
-Workspace structure is being initialized. No Week 3 provider evidence has yet been collected or verified in this repository. The shortlist is a scope decision, not a research finding.
+## Current status — 2026-12-17
+- Workspace structure is initialized.
+- Initial official/institutional source screening is recorded for all three providers.
+- Nine Rayls Solidity source/test files from a pinned upstream commit are preserved under `evidence/rayls/raw/20261217T-access-manager-source-review/`.
+- Initial Rayls access-control static source review is recorded; the Foundry test file was not executed.
+- Bank Indonesia Project Garuda report pages were visually reviewed; original PDF binary is not yet archived here.
+- No live RPC query, deployed contract/bytecode match, testnet transaction, Foundry/Hardhat run, or current Oumla pilot status verification has been completed.
+- No final provider adjudication or article draft exists.
 
 ## Integrity rules
 - Never describe a PoC or pilot as production deployment.
