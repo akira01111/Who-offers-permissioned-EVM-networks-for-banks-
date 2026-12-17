@@ -1,0 +1,35 @@
+{
+  "run_id": "20261217T-governance-access-review",
+  "date": "2026-12-17",
+  "provider": "Kaleido",
+  "scope": "Permissioned Chains governance, organization permissions, EVM Gateway access",
+  "method": "Manual review of public product page, platform API reference and vendor technical article; curated notes only",
+  "sources": [
+    {
+      "id": "KAL-004",
+      "url": "https://www.kaleido.io/product/permissioned-chains",
+      "type": "product documentation"
+    },
+    {
+      "id": "KAL-006",
+      "url": "https://api.kaleido.io/platform.html",
+      "type": "platform API reference"
+    },
+    {
+      "id": "KAL-007",
+      "url": "https://www.kaleido.io/blockchain-blog/kaleido-chain-infrastructure",
+      "type": "vendor technical article",
+      "published_at": "2026-03-20"
+    }
+  ],
+  "raw_web_payloads_archived": false,
+  "curated_source_extracts_archived": true,
+  "rpc_calls": false,
+  "tests_executed": false,
+  "deployment_changes": false,
+  "limitations": [
+    "No named customer tenant or consortium configuration inspected.",
+    "Voting quorum and on-chain/off-chain implementation not established.",
+    "No live EVM Gateway policy or validator configuration inspected."
+  ]
+}
