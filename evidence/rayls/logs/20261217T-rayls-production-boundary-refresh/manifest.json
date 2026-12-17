@@ -74,7 +74,7 @@
         },
         {
           "path": "cmd/api/adapters/handlers/token_handler.go",
-          "blob_sha": "a48d03c01f1f8b?"
+          "blob_sha": "a48d03c01b440122ec1b8aba18a51c6a953f860a"
         },
         {
           "path": "cmd/api/adapters/handlers/balance_handler.go",
