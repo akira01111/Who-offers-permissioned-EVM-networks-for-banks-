@@ -128,3 +128,17 @@ The public epoch 2 ceremony has now undergone a second, independent evidence pas
 The repository PR that introduced the ceremony records the important baseline: epoch 1/v1 had only one Phase 2 contributor and was described as trustworthy only if Rayls itself was trusted until independent contributors joined. Epoch 2 has two distinct registered contributor identities. Their SSH commit signatures are verifiable against the repository allowlist, but organisational independence and randomness disposal are not independently witnessed here.
 
 This still is **not** a full `./ceremony.sh verify`: LFS payload bytes were not downloaded, transcript replay was not executed, and actual Drand BLS signatures were not fetched/verified. No epoch 2 verifier bytecode was matched to a named production bank deployment.
+
+
+## Rayls public deployment-verification boundary and Núclea customer attribution — 17 December 2026
+
+Rayls' current Installing a Private Network documentation says the public CLI stack is a local development/demo setup, with all services listening on `127.0.0.1`; its sample Hub and Sovereign RPCs and Auditor Explorer are localhost-only. The same documentation says public repositories include component source but no production installation package or tools for production sizing, HA or DR; production networks must be arranged with Rayls. The current Running a Private Network documentation similarly says the operator runs the Hub and governance stack and production deployment is coordinated with Rayls. This does not show that production networks do not exist. It explains why public repository evidence does not yield a generic production Hub/Sovereign RPC endpoint.
+
+The documented public mainnet RPC and Explorer (chain ID 72957) belong to the separate Rayls Public Chain. It must not be used as evidence for a bank's private Hub, institution-run Sovereign chain or Núclea Chain.
+
+Customer-side attribution to Núclea Chain is stronger than previously recorded:
+- Núclea's August 5, 2024 launch article says Núclea Chain was launched as a private blockchain for regulated finance.
+- Núclea's October 16, 2024 TOKEN2049 article directly identifies Rayls, developed by Parfin, as a crucial infrastructure partner for Núclea Chain.
+- The 2024 Núclea sustainability report links Núclea Chain tokenisation with AmFi; the 2025 industry report and Rayls-hosted AMA remain further corroboration.
+
+This supports Rayls/Parfin as a named infrastructure partner of the customer-branded Núclea Chain, but still does not disclose the exact product/version, Hub/Sovereign topology, live contract addresses, validator set, on-chain volume, or current network activity.
