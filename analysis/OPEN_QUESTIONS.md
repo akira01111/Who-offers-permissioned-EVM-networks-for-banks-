@@ -110,3 +110,10 @@ Unresolved questions are not findings. Close them only with evidence.
 - Fetch the exact Quicknet beacon responses for rounds 33088141 and 33090682 from an official relay and verify the BLS signatures/randomness values, not just scheduled round times.
 - Obtain each named deployment's Hub/Sovereign verifier addresses, bytecode/source versions and proving service release ID. Establish whether all participants upgraded together to epoch 2.
 - The epoch 2 contributors have distinct SSH keys and recorded email domains; can the contributor/organization relationship and contribution independence be independently established?
+
+
+## Rayls — customer attribution and public deployment-verification boundary (17 Dec 2026)
+- Núclea's Aug 5, 2024 article says Núclea Chain launched as a private blockchain for regulated finance. Its Oct 16, 2024 article says Rayls, developed by Parfin, is a crucial infrastructure partner for Núclea Chain. What exact Rayls product/client version (Sovereign/Private Network/other) was selected, and what were the chain ID, EVM client and consensus configuration at launch and today?
+- Can Núclea or Rayls provide a non-secret deployment architecture pack: Hub chain ID, participant Sovereign chain IDs, node-client versions, validator/operator identities, contract addresses, deployed bytecode/source commit, and a read-only explorer/RPC accessible under authorization?
+- Rayls says its public CLI stack is local-only demo and that public repositories do not include a production installation package; production is customer-specific and arranged with Rayls. Which authorized institution can supply evidence for a named live deployment? Do not substitute the public Rayls Mainnet explorer (chain ID 72957) for private Hub/Sovereign/Núclea Chain evidence.
+- What independent evidence supports current operational activity and transaction/receivable counts on Núclea Chain? Current vendor/provider metrics and the 2024 launch/partnership articles do not prove today's live transaction volume or legal settlement.
