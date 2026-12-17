@@ -13,6 +13,7 @@
 - Preserved 16 Rayls Solidity, TypeScript, and test source files at pinned upstream commit `ed8863885c8ed5d5d317d47a34c063907192687a`.
 - Completed initial read-only static inspection of AccessManager, ParticipantStorage, AuditManager, Hub deployment, and role-audit source paths.
 - Recorded initial source classifications and findings for Rayls, Kaleido, and AvaCloud.
+- Completed Paladin domain oversight review: Noto notary full visibility, Pente group-member visibility and all-member endorsement in pinned implementation, standard Zeto ZK without trusted co-signer, and a specific Zeto non-repudiation variant with owner-set arbiter key.
 - Completed initial cross-provider governance/access-control matrix covering consortium membership, portal identity, validator control, transaction authorization, transaction privacy and auditor/regulator access.
 - Added Kaleido EVM Gateway, consortium governance and Paladin domain-specific oversight review: Noto full-visibility notary, Pente member visibility/100% endorsement in pinned code, and a specific Zeto non-repudiation variant with owner-set arbiter key.
 - Added AvaCloud portal/Validator Manager governance review and independent ICMA confirmation that the August 2025 Oumla repo activity was a POC using simulated cash and collateral legs.
@@ -28,7 +29,7 @@
 - Rayls source code at the pinned commit represents selector-aware access control with global and contract-scoped roles. Its role-audit tooling defines distinct PNH/PN/PC audit paths and CTS-based relayer checks. ParticipantCore message validation checks registered/ACTIVE status, not the participant registry role field.
 - These are source-level findings only; no live addresses, deployed bytecode, or role configuration were inspected.
 - Kaleido's institutional evidence in Project Garuda is a PoC.
-- Oumla's Islamic repo exercise was described by SAB as a PoC in June 2026, with a structured pilot being progressed. Completion has not been independently verified.
+- Oumla's August 2025 nine-repo/SAR110m exercise is independently catalogued by ICMA as a POC using simulated cash and sukuk legs. Oumla's September 9, 2026 blog says the same exercise 'settled' but does not confirm completion of the separate structured pilot that SAB's CIO said was being progressed in June. Structured-pilot completion remains unknown.
 
 ## Not yet completed
 - No SHA-256 hashes for the earlier 16 AccessManager source snapshots. The latest 29 CTS/governance snapshots have a terminal-generated checksum list recorded.
@@ -36,7 +37,7 @@
 - No live RPC/testnet transaction or deployed contract/bytecode verification.
 - No production CTS_ENCRYPTORSERVICE value, KMS IAM policy, certificate inventory, network policy, workload isolation, governance API perimeter or Auditor Explorer exposure configuration inspected.
 - Standard Rayls Private Network docs say no separate/scoped auditor key and no login/roles in the Auditor Explorer; Enygma Institutional product page's scoped regulator-view claim remains unreconciled with the standard release.
-- Núclea customer-side sources confirm an EVM-compatible Parfin/Mobiup infrastructure partnership and market a current Núclea Chain, but do not independently confirm that all current Núclea Chain services run Rayls or verify the vendor-reported Rayls June 2024 production start.
+- Núclea attribution is triangulated: its 2024 sustainability report says receivables tokenisation on Núclea Chain began with AmFi; the Nexa/Fintrender 2025 industry report says Rayls ZK technology powers Núclea Chain; a Rayls-hosted AMA with Núclea's Head of Digital Assets says production began June 2024. This supports the customer-brand/underlying-infrastructure relationship, but live chain state and reported volume metrics remain unverified.
 - Kaleido's current BI industry-sandbox statement (a dozen banks) remains vendor-only; BI's official page confirms the 2024 PoC and explicitly says the tested technologies do not commit BI to reuse them later.
 - Oumla September 9, 2026 blogs are now recorded: one retells the August 2025 repo POC as 'settled', but ICMA says cash and sukuk legs were simulated; the other claims Oumla's general stack is EVM-compatible and institution-held hardware-backed key controls, while multisig is still in build. Generic Encrypted ERC source confirms one designated auditor per token contract, but Oumla's actual assignments/keys, exact L1 VM, validator control and structured-pilot completion remain unknown.
 - Pinned Encrypted ERC source review found a repository-level verifier assurance issue: commit dated 2026-08-31 records five production verifier keys stale against updated circuits, a one-contribution re-setup explicitly said not sufficient for trusted production, and the CI guard was reverted. No evidence ties this repository state to Oumla's deployed contracts.
