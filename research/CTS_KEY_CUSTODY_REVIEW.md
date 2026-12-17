@@ -173,3 +173,14 @@ Do not print `PNH_RAYLS_VIEW_SECRET_KEY`, `CTS_TLS_KEY_FILE` contents, KMS crede
 ## 10. Enygma epoch 2 verification update
 
 See `evidence/rayls/raw/20261217T-epoch2-ceremony-verification/source-extracts.md`. Six SSHSIG commits were independently verified against the repository's custom allowlist. All 36 Phase 2 LFS pointer OIDs, four Phase 1 SRS pointer OIDs and 54 release raw-verifier/key pointer OIDs match the manifest. These are repository-integrity and provenance checks only. Full transcript replay, Drand BLS signature verification and production verifier bytecode matching remain open.
+
+
+## 11. Enygma Institutional product/source mapping
+
+The public Enygma repository review is recorded at `evidence/rayls/raw/20261217T-enygma-audit-implementation-review/source-extracts.md`.
+
+Important variant boundary:
+- account-based `enygma_payments` (Institutional Payments): public implementation-status notice says audit design is not implemented and its written design cannot provide scoped/revocable auditing as written;
+- UTXO `enygma_retail_payments`: includes per-user full view-key escrow but is expressly demo-only; Single Transaction and Long-Term Auditing protocol sections remain TBD.
+
+Do not cite the Retail escrow as proof of Enygma Institutional production capability. Product page RAYLS-029 remains an official claim not mapped to a public source implementation or named production deployment.
