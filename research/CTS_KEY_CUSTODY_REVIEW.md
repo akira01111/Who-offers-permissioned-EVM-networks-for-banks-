@@ -1,0 +1,139 @@
+# CTS key custody and governance-listener access boundary — initial review
+
+**Review date:** 2026-12-17  
+**Collection run:** `20261217T083745Z_cts_access_boundary`  
+**Upstream commits:** governance `2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3`; relayer/CTS `b01b427de4cfc2ac66e75eba0d5070b73a3b137c`.
+
+## Executive result
+
+The public source code supports three distinct conclusions:
+
+1. **The governance listener is configured with the operator's PNH ML-KEM-768 view secret key.** Its decryptor uses that key to recover shared secrets with participants and decrypt participant view private-key material read from ParticipantStorage. The listener reconstructs participant ML-KEM decapsulation keys in its own process to support cross-network auditing.
+2. **CTS encrypts stored participant view private keys using a configurable encryption backend.** AWS KMS and GCP KMS backends exist, but the code also permits a `plaintext` backend. The public source alone does not establish which backend a production deployment actually uses.
+3. **CTS gRPC uses mutual TLS, but the inspected server does not wire a per-RPC authorization interceptor or map client certificate identities to individual RPC permissions.** The server verifies certificates against a configured CA. The same gRPC server registers key and encryption services. Further controls may exist outside the inspected code path, such as network ACLs, certificate issuance restrictions, or deployment-specific gateways; these have not been inspected.
+
+These are source-level findings, not proof of production deployment configuration, process isolation, or exploitable exposure.
+
+## 1. Evidence collection record
+
+The supplied terminal log shows that the Bash collection ran in Codespaces under account `akira2240`, while the Git remote pointed to the existing Week 3 repository owned by `akira01111`.
+
+- 10 governance-listener files captured.
+- 19 relayer/CTS files captured.
+- 29 SHA-256 checksums generated.
+- No RPC calls, tests, or deployment mutations.
+- `git status --short` showed the evidence directory as untracked. The local raw folder had not been committed/pushed at the time of the log.
+
+The hashes from the terminal output are stored in `SHA256SUMS`. The raw snapshots must be pushed from the secondary Codespace and verified with `sha256sum -c` before they are considered part of the durable remote evidence archive.
+
+## 2. Operator key in governance listener
+
+### Direct source observations
+
+In `rayls-sovereign-pnh-governance/config/config.go`, the `PrivateHub` config struct includes `PNH_RAYLS_VIEW_SECRET_KEY`.
+
+In `cmd/listener/adapters/crypto/decryptor.go`:
+- `getOperatorDK()` passes `d.config.PrivateHub.RaylsViewSecretKey` to `cryptography.ImportDecapsulationKey`.
+- The resulting ML-KEM-768 decapsulation key is cached in the decryptor.
+- `GatherParticipantsData()` reads participant data and key-agreement ciphertexts from the ParticipantStorage contract.
+- It decapsulates key agreements directed to the operator using the operator decapsulation key.
+- `processAuditEntry()` uses the resulting shared secret with `DecryptAuditPrivateKey()` to decrypt a participant's `EncryptedRaylsViewPrivateKey`, then reconstructs that participant's ML-KEM-768 decapsulation key.
+- The listener stores shared-secret and participant-key material in its in-memory data structures for later payload decryption.
+
+### Narrow conclusion
+
+The governance-listener process has direct access to the configured operator PNH view secret key and, during its audit-data processing, reconstructs participant view private-key material in process memory. This is the implementation path that gives the operator's governance service the cryptographic ability to inspect cross-chain payloads.
+
+### What this does not prove
+
+- It does not prove that Hub validator processes can access the operator key.
+- It does not prove the governance listener is isolated from Hub validators at the host, VM, container, Kubernetes, IAM, or network layer.
+- It does not establish who can read the `PNH_RAYLS_VIEW_SECRET_KEY` environment/configuration value in production.
+- It does not establish HSM-backed custody or secret injection controls for the operator's PNH key.
+
+## 3. CTS view-key storage and KMS boundary
+
+### Direct source observations
+
+In `cts/service/keys.go`, CTS generates view key pairs, calls the configured encryptor on the private-key bytes, and stores the encrypted key pair through the view-key repository.
+
+In `cts/repo/rayls_view_keys.go`, the DB model stores `encrypted_secret_key` alongside the public key.
+
+In `cts/config/config.go`, `CTS_ENCRYPTORSERVICE` accepts `plaintext`, `aws`, or `gcp`.
+
+- AWS implementation calls the AWS KMS Encrypt/Decrypt APIs using a configured key identifier.
+- GCP implementation calls Cloud KMS Encrypt/Decrypt APIs.
+- The plaintext implementation returns input bytes unchanged; it is available as a code-supported backend.
+
+The CTS service decrypts the stored view-key bytes inside its process when it needs the key. The source comment in `RecoverViewSalt` says the view secret key does not leave that process. That comment applies to the CTS `RecoverViewSalt` path; it must not be generalized to every use of participant view keys across the entire Rayls Private Network. The governance listener has the separate operator-key/audit-key reconstruction path described above.
+
+### Narrow conclusion
+
+The code provides KMS-backed encryption-at-rest options for CTS-managed view keys, but it does **not** make KMS mandatory at the application-code level. Production assurance requires the actual `CTS_ENCRYPTORSERVICE` value, KMS key policy, workload identity, and database access configuration.
+
+## 4. CTS gRPC transport authentication and authorization
+
+### Direct source observations
+
+In `mtls/mtls.go`:
+- Server TLS loads a certificate/key pair and a configured CA pool.
+- It sets `ClientAuth: tls.RequireAndVerifyClientCert`.
+- It sets minimum TLS version to TLS 1.3.
+- Package comments state that all peers trust the same CA.
+
+In `cts/grpc/server.go`:
+- The server creates gRPC with `grpc.NewServer(grpc.Creds(credentials.NewTLS(tlsConf)))`.
+- It registers both `EncryptService` and `KeysService`, plus the relevant TxOps services.
+- The inspected `NewServer` does not add unary or stream interceptors.
+
+No client certificate subject/SAN-to-method authorization mapping is visible in this server initialization path. This establishes transport-level certificate verification, not RPC-level least-privilege authorization.
+
+### Sensitive methods in the same service
+
+The inspected `cts/grpc/keys_handler.go` and `cts/proto/keys.proto` show:
+- `GetSignKeys` returns serialized ECDSA key material for the requested relayer service type.
+- `GetPaymentSpendKey` returns a response containing `secretKey` and `publicKey`.
+- The handlers do not show a method-specific authorization check before invoking the service methods.
+
+### Narrow conclusion
+
+A valid client certificate trusted by the configured CA is required to establish the CTS gRPC connection. In the inspected source path, that certificate check is not followed by a visible identity-based allowlist or method-level permission check. Because sensitive key-returning methods share the service, production controls around certificate issuance, CA trust, network reachability, and service identity become material.
+
+### What remains unknown
+
+- Whether production deployments issue distinct client certificates and restrict their use by network policy.
+- Whether separate CAs are used in practice despite the shared-CA design in the repository source.
+- Whether an API gateway, service mesh, sidecar, firewall, or orchestration policy adds controls outside this repository code.
+- Which specific relayer, governance, or operator workloads possess certificates accepted by CTS.
+- Actual RPC authorization behavior in a running production deployment.
+
+## 5. Risk questions for deployment verification
+
+| Question | Source-level answer | Deployment evidence still needed |
+|---|---|---|
+| Is CTS view-key encryption always KMS-backed? | No. Code supports plaintext, AWS, and GCP modes. | Actual environment setting and KMS policy |
+| Does governance listener receive operator view secret? | Yes, through `PNH_RAYLS_VIEW_SECRET_KEY` config. | Secret manager, environment injection, file/volume, IAM and access logs |
+| Can governance listener reconstruct participant view private keys? | Yes, in the inspected audit path. | Runtime workload identity and memory/process boundary |
+| Does CTS gRPC require client certificates? | Yes, TLS 1.3 mTLS in inspected server. | Production CA/certificate issuance and network policy |
+| Is there method-level RPC authorization in the inspected CTS server? | No interceptor/peer-to-method ACL is wired in the inspected `NewServer`; handlers show no method-specific auth checks for the cited key methods. | Check gateways, service mesh, ACLs and production deployment configuration |
+| Can Hub validators independently decrypt by consensus alone? | Not shown by these source paths. | Prove process isolation, secret distribution boundaries and workload access |
+
+## 6. Findings registered
+
+- `RAYLS-CODE-F007` — governance listener loads operator ML-KEM key and reconstructs participant view keys in process memory.
+- `RAYLS-CODE-F008` — CTS view-key at-rest encryption backend is configurable; plaintext, AWS KMS and GCP KMS modes exist.
+- `RAYLS-CODE-F009` — CTS gRPC enforces mTLS/TLS 1.3 but the inspected server does not wire per-RPC client identity authorization.
+- `RAYLS-CODE-F010` — CTS KeysService includes RPCs returning signing key material and payment-spend secret key bytes; authorization boundary needs deployment review.
+
+## 7. Next verification step
+
+Do not run a live attack or request secret values. Collect only non-secret deployment metadata from the authorized test environment:
+- names of the service workloads and their namespaces;
+- whether CTS, governance listener and Hub validators run in separate pods/VMs;
+- environment variable **names only**, never values;
+- KMS backend type and key-policy principal names/roles, with identifiers redacted as needed;
+- client certificate subject/SAN and CA separation metadata, without private keys;
+- network policies/firewall rules showing which workloads can reach CTS gRPC;
+- whether a service mesh or API gateway enforces RPC-level authorization.
+
+Do not print `PNH_RAYLS_VIEW_SECRET_KEY`, `CTS_TLS_KEY_FILE` contents, KMS credentials, client private keys, database passwords, or any bearer token into terminal output or this repository.
