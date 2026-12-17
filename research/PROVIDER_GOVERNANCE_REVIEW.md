@@ -1,0 +1,55 @@
+# Provider governance, permissioning and privacy review
+
+**Status:** initial evidence-led comparison; not final provider adjudication.  
+**As of:** 2026-12-17.
+
+## Why the control layers must be separated
+
+A permissioned EVM network can have several distinct control layers:
+1. consortium or organization membership;
+2. node and validator admission;
+3. application/API or RPC authentication;
+4. transaction-sender and contract-deployer allowlists;
+5. smart-contract function authorization;
+6. transaction-payload confidentiality and selective disclosure;
+7. auditor/regulator access and key custody.
+
+A provider offering one layer does not automatically provide all the others. The matrix in `analysis/COMPARISON_MATRIX.csv` records the source-supported differences.
+
+## Rayls
+
+Rayls documents a multi-ledger design: institution-operated Sovereign chains connect through an operator-run Private Network Hub. The Hub and each Sovereign have independent AccessManager instances. Reference source assigns the Hub deployer as initial owner and registers the operator participant as Auditor; that source-level role must not be equated with a separately scoped regulator identity.
+
+The default documented audit arrangement gives the operator's governance services a network view key for cross-chain traffic. Same-Sovereign activity remains local to that bank's ledger. Source review of governance/CTS further shows the operator listener loads its PNH ML-KEM key and reconstructs participant view keys in process memory. CTS supports plaintext, AWS KMS and GCP KMS storage backends; code does not make KMS mandatory. CTS gRPC enforces mTLS/TLS 1.3, but the inspected server path does not wire method-level client identity authorization. Production workload isolation, KMS mode, CA issuance, network ACLs and external RPC authorization remain unknown.
+
+**Interpretation:** Rayls differentiates itself through a multi-ledger bank network and a documented operator audit path. The key question is not whether an auditor label exists, but precisely which service has decryption capability, which chains/data it can inspect, and how that capability is constrained operationally.
+
+## Kaleido
+
+Kaleido combines managed Besu infrastructure with consortium membership and platform governance tools. Its product page says existing members can vote on new participants. The API describes decentralized governance, org-scoped resources and delegated permissions such as environment management, inviting organizations and creating signers. The public sources reviewed do not specify voting quorum, veto rights or whether the votes are executed on-chain.
+
+Kaleido also describes an EVM Gateway that authenticates applications and enforces permissions on RPC calls, while the platform manages node provisioning and lifecycle. These are platform/API and operations controls; they are not evidence by themselves of protocol-level transaction-sender allowlists or transaction-data confidentiality.
+
+A material additional capability is Paladin. Paladin is an open-source LF Decentralized Trust project; Kaleido says it was an original creator and is a lead maintainer, and that Paladin is integrated with the Kaleido platform. Pinned Paladin documentation describes three layers: a base EVM ledger, off-chain private state/transaction management, and privacy-group/private-EVM execution. It supports ZKP verification and trusted notary/endorsement models. In Pente, members of a privacy group endorse transitions, while the base ledger records commitments and enforces finalization.
+
+**Interpretation:** Kaleido should not be assessed only as a Besu hosting platform. Its differentiated offering includes consortium management and a programmable EVM privacy stack. However, a Paladin privacy-group participant or notary is not automatically an independent regulator/auditor. The exact privacy group, notary trust, private-state operators and audit model need deployment evidence.
+
+## Ava Labs / AvaCloud
+
+Avalanche Evergreen documents EVM compatibility out of the box but also permits custom execution environments. Thus the platform can support permissioned EVM networks, but a named chain such as Oumla still needs deployment-specific proof of its VM.
+
+Its control model separates the L1 Operator (control keys and administrator privileges), delegated precompile Admin/User roles, transaction-sender and contract-deployer allowlists, Validator Manager ownership, and AvaCloud portal Account Owner/User roles. AvaCloud documentation also distinguishes managed from third-party validators. These roles are not interchangeable.
+
+Evergreen's default privacy description says transaction data is visible to the L1's validators. More granular transaction-level privacy requires additional mechanisms. AvaCloud's Private L1 options restrict node synchronization and Explorer/RPC access, but infrastructure-level access restrictions are not the same as encrypted transaction payloads or a separate auditor key.
+
+Institutionally, AvaCloud's case study describes Oumla's private permissioned L1 and claims a private mainnet launch in July 2025. That must be kept separate from the banking workflow. ICMA's June 2026 report catalogues the August 2025 Oumla repo exercise as a POC: nine intraday repo trades including CCP-cleared Islamic repo, SAR 110 million, a simulated tokenised deposit cash leg and simulated sukuk collateral. SAB's CIO later said a structured pilot was being progressed as of June 8, 2026. Public sources reviewed through December 17, 2026 do not confirm its completion.
+
+**Interpretation:** Oumla is credible institutional evidence for a bank-focused permissioned L1 and a multi-bank repo POC, but the evidence does not establish a commercial production repo workflow, live cash settlement, or the specific L1 VM.
+
+## Comparative conclusion at this stage
+
+- **Rayls:** strongest current evidence for multi-ledger bank architecture and a documented operator cross-chain audit capability; greatest remaining questions concern operational key custody, service isolation and production RPC authorization.
+- **Kaleido:** strongest current evidence for managed Besu infrastructure combined with consortium governance and an integrated programmable EVM privacy stack (Paladin); remaining questions concern customer-specific governance, notary trust, group membership and auditor access.
+- **AvaCloud:** strongest current evidence for an institution-facing permissioned L1 service with protocol-level allowlists and separable validator/operator roles; remaining questions concern Oumla's VM, key/validator control and post-POC business workflow status.
+
+This is a product/source-level comparison only. It does not establish that any particular bank deployment has the exact features described by the provider documentation. See `analysis/OPEN_QUESTIONS.md` for deployment-level blockers and the corresponding raw/derived evidence folders for source details.
