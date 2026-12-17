@@ -1,0 +1,38 @@
+{
+  "run_id": "YYYYMMDDTHHMMSSZ-provider-short-description",
+  "collected_at_utc": "",
+  "provider_id": "",
+  "provider": "",
+  "product": "",
+  "research_question": "",
+  "sources": [
+    {
+      "source_id": "",
+      "url": "",
+      "source_type": "",
+      "published_at": null
+    }
+  ],
+  "collection": {
+    "method": "",
+    "tool_or_script": "",
+    "script_version_or_commit": "",
+    "command_or_request": "",
+    "runtime_versions": {},
+    "endpoint": null,
+    "parameters": {}
+  },
+  "artifacts": [
+    {
+      "path": "",
+      "role": "raw | derived | log | screenshot",
+      "sha256": "",
+      "bytes": null,
+      "notes": ""
+    }
+  ],
+  "status": "PLANNED | COLLECTED | PARTIAL | FAILED | VERIFIED",
+  "errors": [],
+  "limitations": [],
+  "notes": ""
+}
