@@ -106,3 +106,25 @@ The CTS gRPC source still presents a distinct boundary: mTLS/TLS 1.3 with requir
 The current public gnark API repository records epoch 2 of a Groth16 trusted-setup ceremony for 18 circuits, including a Phase 1 source from Perpetual Powers of Tau, two Phase 2 contributions (pp-rayls and ar-lime), signed attestations, contribution hashes and Drand quicknet beacon rounds 33088141 and 33090682. The contracts repository commit records verifier regeneration corresponding to the epoch 2 releases. This is positive repository-level evidence that a multi-contributor ceremony process was recorded, and it improves on treating the proving keys as merely single-party dev artifacts.
 
 However, this review did not run `./ceremony.sh verify`, inspect the full cryptographic output independently, or match the latest verifier bytecode to any named bank's live Hub/Sovereign deployment. A stale line near the top of `docs/trusted-setup-ceremony.md` still says no production release has been made despite the repository manifest/releases; that documentation should be corrected or treated as stale. Do not state that all Rayls deployments use epoch 2 until release IDs and verifier bytecode are matched in a named environment.
+
+
+## Rayls auditor application access versus cryptographic view-key scope — 17 December 2026
+
+Current Rayls architecture and design-options documentation now makes the intended standard production boundary clearer: the operator's governance listener has the network-wide view secret and can decrypt all cross-chain messages and Enygma transfers; there is no separate auditor key or scoped decryption in the standard production release. The same current architecture page says configurable auditor-access levels or custom governance rules can be developed for a client's own deployment.
+
+An older official Auditor Explorer guide describes the Explorer as a private tool accessible only by a Private Network Auditor and mentions privacy customization/delegation during setup. This does not by itself establish a separate cryptographic view key: it may describe application/user access, an earlier release or a client-specific configuration. We therefore distinguish (a) a user allowed to open the Explorer, (b) the gateway/API policy that lets the user query decrypted records, and (c) the cryptographic scope of the view key. The current standard release is network-wide; custom scoped access remains a named-deployment proof requirement.
+
+The current search-indexed `Interacting with Rayls` API result describes `/audit/*` and `/flagged` as no-application-auth endpoints with decrypted response data and operator-network/authentication-gateway guidance. Direct opening in this review returned an older generic interaction overview. The pinned governance API router source independently shows those audit routes are registered without JWT middleware. This remains a reference API boundary, not proof of public internet exposure.
+
+## Rayls Enygma epoch 2 — stronger repository verification
+
+The public epoch 2 ceremony has now undergone a second, independent evidence pass:
+- 6/6 SSHSIG commits (two registrations, two Phase 2 contributions, two epoch 2 release commits) were locally verified against the repository's custom `allowed_signers` Ed25519 keys;
+- 36/36 Phase 2 LFS pointer OIDs match the corresponding per-circuit contribution hashes in the manifest;
+- 4/4 Phase 1 SRS pointer OIDs match the manifest;
+- 54/54 release raw-verifier and proving/verifying-key LFS pointer OIDs match the epoch 2 release output hashes;
+- the two release commit timestamps occur after their respective Quicknet scheduled round slots.
+
+The repository PR that introduced the ceremony records the important baseline: epoch 1/v1 had only one Phase 2 contributor and was described as trustworthy only if Rayls itself was trusted until independent contributors joined. Epoch 2 has two distinct registered contributor identities. Their SSH commit signatures are verifiable against the repository allowlist, but organisational independence and randomness disposal are not independently witnessed here.
+
+This still is **not** a full `./ceremony.sh verify`: LFS payload bytes were not downloaded, transcript replay was not executed, and actual Drand BLS signatures were not fetched/verified. No epoch 2 verifier bytecode was matched to a named production bank deployment.
