@@ -1,0 +1,39 @@
+{
+  "run_id": "20261217T-enygma-institutional-demo-review",
+  "date": "2026-12-17",
+  "upstream_repository": "raylsnetwork/Enygma",
+  "pinned_commit": "a2f3930b574609e384463b1510ef6755fcc4de03",
+  "files": [
+    {
+      "path": "enygma_demo/README.md",
+      "blob_sha": "eba8cd4902141e0befba08a5fb8c7be53b66c7ea",
+      "role": "demo scope, no network access, production vs substituted cryptography"
+    },
+    {
+      "path": "enygma_demo/tests/aud-test.cjs",
+      "blob_sha": "d3b45cb5d8ce62eb28042a12e298f55b9f207fbc",
+      "role": "Bank-to-Regulator pairwise channel-key disclosure and channel ID equality check"
+    },
+    {
+      "path": "enygma_demo/tests/bridge-test.cjs",
+      "blob_sha": "964b34dd836e58316f5f90fdd519f1a9985692cf",
+      "role": "bank/network/regulator visibility across bridge notes"
+    }
+  ],
+  "demo_substitutions": {
+    "poseidon": "SHA-256",
+    "bn254": "secp256k1",
+    "ml_kem_768": "consistent pairwise secret",
+    "groth16": "placeholder digest"
+  },
+  "observed_audit_model": "A bank discloses a pairwise channel key for a counterparty pair; Regulator decapsulates and verifies the corresponding channelId. This is pair-level selective disclosure in the browser demo, not time-window or per-transaction disclosure.",
+  "no_network_access": true,
+  "production_deployment_match": false,
+  "institutional_package_audit_status": "enygma_payments Section 7 explicitly marked design-only/not implemented at the same pinned repository commit",
+  "limitations": [
+    "No production network/API/RPC access.",
+    "No named customer build mapped to this demo.",
+    "No real ML-KEM-768 or Groth16 in the static browser demo.",
+    "No proof of account/time/transaction-scoped key lifecycle or revocation."
+  ]
+}
