@@ -5,7 +5,7 @@
 ## Completed
 - Completed CTS key-custody source collection in a secondary Codespace (account `akira2240`): 10 governance-listener files + 19 CTS/relayer files, pinned to exact upstream commits; 29 SHA-256 values recorded.
 - Static review of governance listener operator-key handling, CTS view-key storage backends, CTS gRPC mTLS configuration, and key-returning RPC methods recorded in `research/CTS_KEY_CUSTODY_REVIEW.md`.
-- Collection directory was still untracked in the secondary Codespace terminal output; raw files are pending synchronization to this repository. The collection record and checksum list have been written to this repository separately.
+- The 29 CTS/governance raw source snapshots and supporting run artifacts are now archived in `evidence/rayls/raw/20261217T083745Z_cts_access_boundary/` (36 files total), synchronized to primary `main` in commit `536a15bca313c967e7e4c877b10c06e84755f6eb`; post-commit tree verification confirmed all expected paths are present.
 - Confirmed quest question and fixed initial shortlist: Rayls, Kaleido, AvaCloud.
 - Reviewed primary product/technical documentation surfaced for all three providers.
 - Reviewed Bank Indonesia's December 2024 Project Garuda PoC report and visually inspected relevant PDF pages.
