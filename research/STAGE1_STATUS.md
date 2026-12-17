@@ -3,6 +3,9 @@
 **As of:** 2026-12-17
 
 ## Completed
+- Completed CTS key-custody source collection in a secondary Codespace (account `akira2240`): 10 governance-listener files + 19 CTS/relayer files, pinned to exact upstream commits; 29 SHA-256 values recorded.
+- Static review of governance listener operator-key handling, CTS view-key storage backends, CTS gRPC mTLS configuration, and key-returning RPC methods recorded in `research/CTS_KEY_CUSTODY_REVIEW.md`.
+- Collection directory was still untracked in the secondary Codespace terminal output; raw files are pending synchronization to this repository. The collection record and checksum list have been written to this repository separately.
 - Confirmed quest question and fixed initial shortlist: Rayls, Kaleido, AvaCloud.
 - Reviewed primary product/technical documentation surfaced for all three providers.
 - Reviewed Bank Indonesia's December 2024 Project Garuda PoC report and visually inspected relevant PDF pages.
@@ -25,9 +28,10 @@
 - Oumla's Islamic repo exercise was described by SAB as a PoC in June 2026, with a structured pilot being progressed. Completion has not been independently verified.
 
 ## Not yet completed
-- No SHA-256 hashes for the 14 source snapshots.
+- No SHA-256 hashes for the earlier 16 AccessManager source snapshots. The latest 29 CTS/governance snapshots have a terminal-generated checksum list recorded.
 - No Foundry/Hardhat tests, deployment scripts, or role-audit tasks executed.
 - No live RPC/testnet transaction or deployed contract/bytecode verification.
+- No production CTS_ENCRYPTORSERVICE value, KMS IAM policy, certificate inventory, network policy, or workload isolation configuration inspected.
 - No current-state verification of Oumla structured-pilot completion.
 - No original Bank Indonesia PDF binary archived in this repository.
 - No full HTML/page capture for provider documentation.
@@ -37,7 +41,7 @@
 1. Verify whether any public deployment addresses or chain endpoints can be tied to the pinned Rayls source revision.
 2. Inspect actual Hub/Sovereign AccessManager state if a documented public test deployment is available; otherwise keep claims at source/documentation level.
 3. Investigate Enygma Institutional scoped regulator access versus Private Network docs' operator view-key model.
-4. Inspect CTS/view-key custody boundary and governance listener service identity/access controls.
+4. Obtain deployment-level, non-secret metadata for CTS KMS backend, CA/certificate issuance, network ACLs and workload isolation; do not expose private keys or secret environment values.
 5. Verify Oumla's specific EVM/VM configuration, operator responsibilities, node topology, and current pilot status.
 6. Capture original primary sources and the BI PoC report in immutable evidence runs.
 7. Complete equivalent access-control and governance matrices for Kaleido and AvaCloud.
