@@ -72,3 +72,7 @@ Every material finding must trace to original source or artifact. Preserve raw J
 - Full `./ceremony.sh verify`, raw LFS payload hashing, Drand BLS verification and production deployed verifier matching remain incomplete.
 
 - Reproducible verification scripts: `tools/verify/verify_epoch2_ssh_signatures.py` verifies the six archived SSHSIG commits against the repository allowlist; `tools/verify/verify_epoch2_manifest_pointers.py` compares epoch 2 manifest hashes with LFS pointer OIDs or hydrated payloads in a local gnark-api checkout.
+
+
+- Rayls public docs state the CLI's Private Network stack is local development/demo only (all services bind to 127.0.0.1); public repos contain component source but no production install package or sizing/HA/DR tooling. Production deployments are customer-specific and arranged with Rayls. Public Rayls Mainnet RPC/Explorer (chain ID 72957) is the separate Public Chain, not bank Private Network evidence.
+- Customer-side Núclea attribution is strengthened by its Aug 5 2024 launch post (Núclea Chain is a private blockchain for regulated finance) and Oct 16 2024 post (Rayls/Parfin is a crucial infrastructure partner). Exact chain configuration and live volume remain unverified.
