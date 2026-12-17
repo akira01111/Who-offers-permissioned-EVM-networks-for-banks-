@@ -25,3 +25,6 @@ Not performed:
 - no key custody or revocation configuration inspected.
 
 Interpretation: this demonstrates a pairwise selective-disclosure model in an interactive demo only. It is not evidence of a production deployment or of the exact scoped regulator features claimed on the Enygma Institutional product page.
+
+
+Execution clarification: the two Playwright test files were read as source evidence only; this review did not run Chromium, npm test or any test suite.
