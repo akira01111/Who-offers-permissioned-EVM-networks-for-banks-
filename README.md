@@ -81,3 +81,5 @@ Every material finding must trace to original source or artifact. Preserve raw J
 
 
 - Enygma source reconciliation: the public account-based Institutional Payments package marks its audit subsystem design-only/not implemented and says its written design cannot provide scoped/revocable audit. The separate UTXO Retail Payments package implements per-user view-key escrow but is explicitly demo-only; its single-transaction and long-term audit sections remain TBD. The Enygma Institutional product page's scoped regulator claim is not mapped to a public implementation or named customer build.
+
+- Enygma audit model nuance: the public account-based package marks audit design-only/not implemented, but the separate no-network Institutional browser demo models bank-to-regulator pairwise channel-key disclosure with cryptographic substitutions. It demonstrates a pair-level selective-disclosure concept, not production time-window or single-transaction scope. Retail UTXO per-user escrow remains a separate demo-only variant.
