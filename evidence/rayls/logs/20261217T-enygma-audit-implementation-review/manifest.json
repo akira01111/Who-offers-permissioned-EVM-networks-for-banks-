@@ -1,0 +1,83 @@
+{
+  "run_id": "20261217T-enygma-audit-implementation-review",
+  "date": "2026-12-17",
+  "provider": "Rayls",
+  "upstream_repository": "raylsnetwork/Enygma",
+  "pinned_commit": "a2f3930b574609e384463b1510ef6755fcc4de03",
+  "upstream_commit_date": "2026-12-05T23:49:22Z",
+  "method": "Static read-only source and documentation inspection at a pinned public repository commit.",
+  "variants": {
+    "institutional_payments": {
+      "model": "account-based",
+      "status": "audit design marked not implemented in public source snapshot",
+      "scoped_audit": "the written design says it cannot provide scoped/revocable auditing as written"
+    },
+    "retail_payments": {
+      "model": "UTXO-based",
+      "status": "README says demo purposes only; per-user audit escrow code exists",
+      "scope": "full user view key escrowed to one auditor; no demonstrated time-window or single-transaction scope"
+    },
+    "dvp": {
+      "model": "UTXO-based",
+      "status": "not assessed for this product-specific audit question"
+    },
+    "dvp_auctions": {
+      "model": "UTXO-based",
+      "status": "not assessed for this product-specific audit question"
+    }
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "blob_sha": "b2baecaade4ed32b3955c91d811a0f6543addb80",
+      "purpose": "variant map"
+    },
+    {
+      "path": "enygma_payments/README.md",
+      "blob_sha": "689e675a338f2e9c31ba9002a6575e74ede7c544",
+      "purpose": "account-based variant and Fix M-12 note"
+    },
+    {
+      "path": "enygma_payments/protocol_description.md",
+      "blob_sha": "c243f77297da136e821c104239fa1627e4ec4fe0",
+      "purpose": "design-only auditing declaration and scope limitation"
+    },
+    {
+      "path": "enygma_retail_payments/README.md",
+      "blob_sha": "adf98f8bb9de9b64f1237e430f9c15c9816e86c3",
+      "purpose": "demo-only warning and user escrow description"
+    },
+    {
+      "path": "enygma_retail_payments/protocol_description.md",
+      "blob_sha": "0949d37b027bbf6bc86b1dd3ee08e7cd0af662a8",
+      "purpose": "registration audit ciphertexts and TBD audit sections"
+    },
+    {
+      "path": "enygma_retail_payments/src/core/auditor/auditor.go",
+      "blob_sha": "dc15766cb125f7dce036c4c24b485df6bd86347d",
+      "purpose": "ML-KEM/AES-GCM view key escrow and auditor recovery"
+    },
+    {
+      "path": "enygma_retail_payments/src/core/user_registry/audit.go",
+      "blob_sha": "cfe57b38a3ee39214af4f261e8efb3149e674838",
+      "purpose": "per-user AuditRegistrations iteration"
+    },
+    {
+      "path": "enygma_retail_payments/contracts/user_registry/UserRegistry.sol",
+      "blob_sha": "41549804297cf2dc51bd53afe8e83efe4968354a",
+      "purpose": "one auditorSigner, per-user ciphertexts and attestation"
+    },
+    {
+      "path": "enygma_retail_payments/src/core/user_registry/registry.go",
+      "blob_sha": "0e42ea10bfc26424693ec2b3952e2a884c66d633",
+      "purpose": "client calls for registration and auditor signer"
+    }
+  ],
+  "limitations": [
+    "No tests or live deployment executed.",
+    "No customer-specific code/version mapped to the Enygma Institutional product page.",
+    "No proof that the public account-based package snapshot is the exact code used by any production customer.",
+    "Retail audit escrow is a demo-only UTXO variant and must not be attributed to Institutional Payments.",
+    "No evidence of time-bounded or individual-transaction-scoped key disclosure in the reviewed public code."
+  ]
+}
