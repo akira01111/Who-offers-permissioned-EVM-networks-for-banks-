@@ -1,0 +1,46 @@
+{
+  "run_id": "20261217T-nuclea-chain-attribution-review",
+  "date": "2026-12-17",
+  "provider": "Rayls / Núclea / AmFi",
+  "scope": "Customer-branded Núclea Chain versus Rayls infrastructure attribution and 2024 production claim",
+  "method": "Review of Rayls-hosted AMA/current explainer, Nexa/Fintrender Brazil Tokenization Report 2025, and Núclea Sustainability Report 2024; curated source extracts",
+  "sources": [
+    {
+      "id": "RAYLS-032",
+      "url": "https://www.rayls.com/blog/nuclea-rayls-ama-recap",
+      "type": "provider-hosted AMA with named Núclea executive",
+      "published_at": "2025-12-11"
+    },
+    {
+      "id": "RAYLS-033",
+      "url": "https://www.rayls.com/what-is-rayls",
+      "type": "provider explainer",
+      "accessed_at": "2026-12-17"
+    },
+    {
+      "id": "RAYLS-034",
+      "url": "https://substack-post-media.s3.us-east-1.amazonaws.com/post-files/176781646/3fbdf971-6fc0-4a83-85c6-51dabe2a880a.pdf",
+      "type": "Nexa/Fintrender industry report",
+      "published_at": "2025"
+    },
+    {
+      "id": "RAYLS-035",
+      "url": "https://www2.nuclea.com.br/Compliance/Relat%C3%B3rio%20de%20Sustentabilidade%202024%20-%20N%C3%BAclea.pdf",
+      "type": "customer-authored sustainability report",
+      "published_at": "2025"
+    }
+  ],
+  "raw_web_payloads_archived": false,
+  "curated_extracts_archived": true,
+  "pdf_screenshot_attempted": true,
+  "pdf_screenshot_result": "Internal error returned for both PDF screenshot attempts; parsed PDF text was available.",
+  "rpc_calls": false,
+  "tests_executed": false,
+  "live_deployment_inspected": false,
+  "limitations": [
+    "Rayls-specific production attribution relies on industry report and provider-hosted AMA with named customer executive, not independently audited RPC evidence.",
+    "Núclea's customer-authored 2024 report names Núclea Chain and AmFi but does not name Rayls/Parfin as the underlying technology.",
+    "R$1bn cumulative and approximately 40,000 monthly receivables are company/provider claims; no on-chain metrics were independently verified.",
+    "Exact Núclea deployment chain IDs, RPC endpoints, contracts and validator configuration remain unknown."
+  ]
+}
