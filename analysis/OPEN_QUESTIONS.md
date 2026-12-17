@@ -117,3 +117,10 @@ Unresolved questions are not findings. Close them only with evidence.
 - Can Núclea or Rayls provide a non-secret deployment architecture pack: Hub chain ID, participant Sovereign chain IDs, node-client versions, validator/operator identities, contract addresses, deployed bytecode/source commit, and a read-only explorer/RPC accessible under authorization?
 - Rayls says its public CLI stack is local-only demo and that public repositories do not include a production installation package; production is customer-specific and arranged with Rayls. Which authorized institution can supply evidence for a named live deployment? Do not substitute the public Rayls Mainnet explorer (chain ID 72957) for private Hub/Sovereign/Núclea Chain evidence.
 - What independent evidence supports current operational activity and transaction/receivable counts on Núclea Chain? Current vendor/provider metrics and the 2024 launch/partnership articles do not prove today's live transaction volume or legal settlement.
+
+
+## Rayls / Núclea — exact customer technology and deployment mapping
+- Núclea's Head of Technology Digital Assets says Rayls provides its EVM infrastructure and current blockchain components. Which specific Rayls product version/repositories, execution client, consensus/client pair and Private Network topology were deployed on Núclea Chain at launch and today?
+- Does Núclea Chain run a full Rayls Private Network with a shared Hub and multiple institution-run Sovereign chains, or a customer-specific/standalone Rayls architecture? Obtain a customer architecture diagram or exact product description before using the full reference PN topology to describe Núclea.
+- Can Núclea/Rayls provide a non-secret network profile with chain IDs, deployed contract addresses, bytecode/source version, Hub operator, validator/node operators, authorized participant organizations and read-only explorer/RPC access?
+- Which components are operated by Núclea, Rayls/Parfin, Mobiup or other institutions? What is the division of responsibility for upgrades, validator administration, key custody, governance and audit?
