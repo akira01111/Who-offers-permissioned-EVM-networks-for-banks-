@@ -30,7 +30,7 @@ This is a material architectural fact for bank risk assessment. The report must 
 
 Enygma Public is explicitly a testnet pilot on Rayls Public Chain Testnet and uses test tokens with no value. The official documentation says the deployment's auditor can inspect shielded payments. Sources: RAYLS-006 and RAYLS-010.
 
-Rayls' Enygma Institutional product page separately claims production use in Rayls Sovereign chains and describes read-only regulator access scoped to an account or time period. This appears different from the Private Network documentation, which says the current Private Network implementation has one network view-key pair, no scoped/configurable decryption levels, and the operator can read all cross-chain messages. Do not reconcile these claims by assumption. Treat them as a product/scope/version question to investigate. Source: RAYLS-011 compared with RAYLS-004, RAYLS-005 and RAYLS-007.
+Rayls' Enygma Institutional product page separately claims production use in Rayls Sovereign chains and describes read-only regulator access scoped to an account or time period. This appears different from the Private Network documentation, which says the current Private Network audit access is network-wide and does not offer scoped view keys. Do not reconcile these claims by assumption. Treat them as a product/scope/version/configuration distinction to investigate. Sources: RAYLS-011, RAYLS-017 compared with RAYLS-004, RAYLS-005, RAYLS-007, RAYLS-013 and RAYLS-014.
 
 ### Initial code inspection
 
@@ -90,8 +90,8 @@ These are different commercial and technical roles. The eventual article must co
 
 ## Open questions before final adjudication
 
-1. Rayls: verify current deployed Access Manager address/source correspondence and actual role configuration.
-2. Rayls: reconcile Enygma Institutional product-page scoped auditor access with Private Network docs' network-wide operator view key.
+1. Rayls: verify current deployed Access Manager address/source correspondence and actual role configuration; do not assume the pinned source commit matches live deployment bytecode.
+2. Rayls: reconcile Enygma Institutional product-page scoped regulator access with Private Network docs' network-wide operator view key and operator-as-auditor reference deployment.
 3. Rayls: inspect CTS/view-key custody boundary, governance listener access controls, and service identity permissions.
 4. Rayls: establish whether any public contract addresses can be tied to the pinned source revision and which chain/role they serve.
 5. Kaleido: establish which Project Garuda functions were provided by Kaleido versus configured specifically for BI PoC, and what the current Permissioned Chains product supports.
