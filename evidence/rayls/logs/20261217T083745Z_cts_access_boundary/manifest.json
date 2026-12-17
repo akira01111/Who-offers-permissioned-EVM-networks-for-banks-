@@ -1,0 +1,147 @@
+{
+  "run_id": "20261217T083745Z_cts_access_boundary",
+  "collected_in": "GitHub Codespaces",
+  "codespaces_account": "akira2240",
+  "target_repository": "akira01111/Who-offers-permissioned-EVM-networks-for-banks-",
+  "collected_at_utc": "2026-12-17T08:37:45Z",
+  "evidence_path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary",
+  "status": "COLLECTED_LOCALLY_UNTRACKED",
+  "collection_script_result": "SUCCESS",
+  "artifact_count": 29,
+  "source_repositories": [
+    {
+      "repository": "raylsnetwork/rayls-sovereign-pnh-governance",
+      "commit": "2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3",
+      "file_count": 10
+    },
+    {
+      "repository": "raylsnetwork/rayls-sovereign-relayer",
+      "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+      "file_count": 19
+    }
+  ],
+  "sha256_file": "evidence/rayls/logs/20261217T083745Z_cts_access_boundary/SHA256SUMS",
+  "limitations": [
+    "Terminal output showed the evidence directory as untracked; raw source files have not yet been pushed to the target repository.",
+    "No runtime deployment configuration, Kubernetes manifests, secrets, or IAM policies were collected.",
+    "The script performed static source capture and grep only; it did not execute tests or contact a live network."
+  ],
+  "artifacts": [
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/Dockerfile.listener",
+      "sha256": "bd6c10c757eedd6634ae4f83426a58a646dc8a4a5ec1b2436fcba729d6156eef"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/cmd/listener/adapters/config/config.go",
+      "sha256": "204e6ee8389605dc7b9d0918de0b0abcf88e5903569c85c08560514c4d721d3f"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/cmd/listener/adapters/crypto/decryptor.go",
+      "sha256": "37fa2bf60fe5af609056ceab680850d46655484ba2db55b4768b7def124dcd88"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/cmd/listener/app/app.go",
+      "sha256": "5174fbde66707a7951f9a8c86929e8610dad43d08274e51d47b1723d3dc90a1a"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/cmd/listener/infrastructure/infrastructure.go",
+      "sha256": "1aeac30a837564a482aa83bf58d1ee26ca0ed6604bf545c54a1f9bdb85a60903"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/cmd/listener/main.go",
+      "sha256": "9a5905243db0f6c18d7798aa36155728f8112663b3c5d57a0633d2669f896c8c"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/config/.env.example",
+      "sha256": "883e8b02b3b9b3fd06facf691a12b8ed121fcac532f7d50a283a9aff05ba19df"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/config/config.go",
+      "sha256": "3033c5f7af1ab690ab35059401b15a703e35735725f8f643e2061e204c5fd19c"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/cryptography/service.go",
+      "sha256": "a074b3d41d578ec050f0e099ee35504a74ccbb5d2be3c076181bc834170f3914"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/governance/types/decryption.go",
+      "sha256": "d3c66370b11230d9e5749d23187c6642bb6e046b4af0b59b937a06a32162546d"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cryptography/kms_crypto.go",
+      "sha256": "228fc9e8953be5fba0e5a107a7de794127d1482b1b8eb78df6afc8a3185a5fcd"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cryptography/mlkem.go",
+      "sha256": "770f7a143fbdeb3c56625a463e88d7e4558544a24b0f265d5c5add7b418658e2"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/cmd/run/app.go",
+      "sha256": "2d34f6065876d473ab0cfe53df14cd0385ed1f83f02745f219eab1b9b04d6424"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/config/config.go",
+      "sha256": "b8253bc850703fb2d023170872f8af16121c02a3339d36a1d129d4fd46ee601c"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/crypto/aws.go",
+      "sha256": "69f731d4082cd371074dcaef31010bca57ed7fa4d6d9b1195947f5319fe99f28"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/crypto/factory.go",
+      "sha256": "85f80710fc634edbec8d8d60b2792b8e9279e7adb169e79e3ccb7f92373e068a"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/crypto/gcp.go",
+      "sha256": "9ba5a18e1bbf298de1060f3cacd6f3b9bb7f3d4f3fdec95c8de361ca2f521cac"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/domain/rayls_view_keys.go",
+      "sha256": "9521e83e2fba2b840727e955c915dab9ac8737033697755eaa63f792c76c0177"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/grpc/encrypt_handler.go",
+      "sha256": "39a18de3f424392dd870904da19dd7fcc5843e81f2329066765654fecdadc88e"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/grpc/keys_handler.go",
+      "sha256": "ee2f254378a8977edb4d5029a7491a44939cc668047dbb1cc2420fac79aa6821"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/grpc/server.go",
+      "sha256": "98bae38e498909aee02e10b70bf3f495ff5827ae828b69a4796e351d9ac9e3fb"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/http/server.go",
+      "sha256": "9c23f26a5177be3707eb7df7a9742dd0c736977d179f5c8ff479d232cabd63c2"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/keygen/rayls_view_keys.go",
+      "sha256": "910e2b1e8251509214a552681bcd2ea4a2d4b0d551ba3f71c08ead3d595fb3d1"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/proto/encrypt.proto",
+      "sha256": "a09b27a7a80182f93b5ff0372a553a508287d9aeb8671a68a388873d5deb955c"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/proto/keys.proto",
+      "sha256": "8c8a39677a04345b89a1f1aa9e2e419b82016bca13498599a47c3b6c2308440d"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/repo/rayls_view_keys.go",
+      "sha256": "aef1e8b691c062d4d2a0a6e652ef8e291f04c1998bfe17e5c4aa1bbf2271042c"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/service/encrypt.go",
+      "sha256": "561c64a11d78050fa9d5745353f5b8d1d8860a25efeb528587a2801faf2da6f5"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/cts/service/keys.go",
+      "sha256": "31e3276c1f0f9ff89f39213b6dbe8f59592bc01049be18ab1234515271eeba7a"
+    },
+    {
+      "path": "evidence/rayls/raw/20261217T083745Z_cts_access_boundary/source/relayer/mtls/mtls.go",
+      "sha256": "e57892eb283b54cb986e5ca33909835060178321772876ee59899e9443dc1413"
+    }
+  ]
+}
