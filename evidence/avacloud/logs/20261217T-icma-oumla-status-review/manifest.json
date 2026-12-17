@@ -1,0 +1,39 @@
+{
+  "run_id": "20261217T-icma-oumla-status-review",
+  "date": "2026-12-17",
+  "provider": "AvaCloud / Oumla institutional evidence",
+  "scope": "Independent status check of August 2025 Oumla Islamic repo test",
+  "method": "Read official ICMA June 2026 PDF text and visually inspected printed page 26 (PDF zero-indexed page 28 screenshot); cross-checked SAB CIO interview and Oumla public news index",
+  "sources": [
+    {
+      "id": "AVA-018",
+      "url": "https://www.icmagroup.org/assets/documents/Regulatory/Repo/ICMA-report-DLT-and-repo-part-I-June-2026-040626.pdf",
+      "type": "independent industry report",
+      "published_at": "2026-06"
+    },
+    {
+      "id": "AVA-014",
+      "url": "https://gfmag.com/award/winner-insights/sabs-blueprint-for-tokenized-islamic-finance/",
+      "type": "bank executive interview",
+      "published_at": "2026-06-08"
+    },
+    {
+      "id": "AVA-015",
+      "url": "https://www.oumla.com/news",
+      "type": "company news index",
+      "last_visible_update": "2026-04-21"
+    }
+  ],
+  "pdf_page_inspected": 26,
+  "pdf_zero_indexed_page": 28,
+  "original_pdf_binary_archived": false,
+  "screenshot_visually_inspected": true,
+  "rpc_calls": false,
+  "tests_executed": false,
+  "deployment_changes": false,
+  "limitations": [
+    "ICMA catalogues publicised tests and transactions through end-2025.",
+    "ICMA POC listing does not prove present production status or legal settlement finality.",
+    "No public confirmation found for completion of the structured pilot after 2026-06-08; absence of public news does not establish non-completion."
+  ]
+}
