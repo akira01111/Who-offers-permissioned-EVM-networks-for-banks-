@@ -1,0 +1,156 @@
+{
+  "run_id": "20261217T-rayls-production-boundary-refresh",
+  "date": "2026-12-17",
+  "provider": "Rayls",
+  "scope": "Standard Private Network audit API perimeter, CTS gRPC method authorization, Enygma Institutional model distinction, and Enygma trusted-setup ceremony artefacts",
+  "method": "Official documentation review and static inspection of pinned public governance, relayer, gnark API and contracts repositories",
+  "sources": [
+    {
+      "id": "RAYLS-036",
+      "url": "https://docs.rayls.com/docs/interacting-with-rayls",
+      "type": "official technical documentation"
+    },
+    {
+      "id": "RAYLS-037",
+      "url": "https://docs.rayls.com/docs/running-a-private-network",
+      "type": "official technical documentation"
+    },
+    {
+      "id": "RAYLS-038",
+      "url": "https://docs.rayls.com/docs/private-network-design-options",
+      "type": "official technical documentation"
+    },
+    {
+      "id": "RAYLS-039",
+      "url": "https://docs.rayls.com/docs/installing-a-private-network",
+      "type": "official technical documentation"
+    },
+    {
+      "id": "RAYLS-040",
+      "url": "https://github.com/raylsnetwork/rayls-sovereign-pnh-governance/tree/2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3",
+      "type": "pinned source code"
+    },
+    {
+      "id": "RAYLS-041",
+      "url": "https://github.com/raylsnetwork/rayls-sovereign-relayer/tree/b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+      "type": "pinned source code"
+    },
+    {
+      "id": "RAYLS-042",
+      "url": "https://github.com/raylsnetwork/rayls-sovereign-gnark-api/tree/be20e7fb1fcbafccbc5450d0b5900e27c2e53788",
+      "type": "pinned trusted-setup repository"
+    },
+    {
+      "id": "RAYLS-043",
+      "url": "https://github.com/raylsnetwork/rayls-sovereign-contracts/tree/ed8863885c8ed5d5d317d47a34c063907192687a",
+      "type": "pinned contracts repository and verifier update commit"
+    },
+    {
+      "id": "RAYLS-029",
+      "url": "https://www.rayls.com/products/enygma-institutional",
+      "type": "official product page; scoped regulator claim"
+    }
+  ],
+  "pinned_repositories": {
+    "governance": {
+      "commit": "2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3",
+      "commit_date": "2026-08-20",
+      "files": [
+        {
+          "path": "cmd/api/app/app.go",
+          "blob_sha": "79e2688c802c530cfc78eaeea0ad15d52907a483"
+        },
+        {
+          "path": "cmd/api/middleware/require_auth.go",
+          "blob_sha": "274d26d06d9ca2249766b55e985b81bafe7b8e59"
+        },
+        {
+          "path": "cmd/api/adapters/handlers/transaction_handler.go",
+          "blob_sha": "d25108d1d0a696ebe987b46a1ea46ea2721f1412"
+        },
+        {
+          "path": "cmd/api/adapters/handlers/participant_handler.go",
+          "blob_sha": "3006c877add243d3a20c64a117d339af392b4b48"
+        },
+        {
+          "path": "cmd/api/adapters/handlers/token_handler.go",
+          "blob_sha": "a48d03c01f1f8b?"
+        },
+        {
+          "path": "cmd/api/adapters/handlers/balance_handler.go",
+          "blob_sha": "5c48aea6df6b84a2467ccae8847f8cc891425e1e"
+        }
+      ]
+    },
+    "relayer": {
+      "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+      "commit_date": "2026-10-15",
+      "files": [
+        {
+          "path": "cts/grpc/server.go",
+          "blob_sha": "65d9b890ac04f037b6ac7a34ec7caa13c6532ecc"
+        },
+        {
+          "path": "cts/grpc/keys_handler.go",
+          "blob_sha": "0d8e284708237484364378a42634c783e7b5e222"
+        },
+        {
+          "path": "cts/proto/keys.proto",
+          "blob_sha": "22aa1d2c50cbfa00dd1267333b9e45f0b0986225"
+        },
+        {
+          "path": "mtls/mtls.go",
+          "blob_sha": "984f19d7d388f410bfb3c336f1e7e229d2fa9983"
+        },
+        {
+          "path": "cts/config/config.go",
+          "blob_sha": "862ced175311a9777b061ca97e587746b773f363"
+        }
+      ]
+    },
+    "gnark_api": {
+      "commit": "be20e7fb1fcbafccbc5450d0b5900e27c2e53788",
+      "commit_date": "2026-10-15",
+      "manifest_blob_sha": "7480d14be0b8134949e454ae67aa2e721684f9f2"
+    },
+    "contracts": {
+      "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+      "commit_date": "2026-10-15"
+    }
+  },
+  "ceremony": {
+    "epoch": 2,
+    "curve": "BN254",
+    "gnark": "v0.14.0",
+    "circuit_count": 18,
+    "contributors": [
+      {
+        "name": "pp-rayls",
+        "contribution_hash": "b478885044bbde2e74d5612506960f67f52ac6aa6d03c142ea7442f8876d40f0",
+        "drand_round": 33088141,
+        "attestation_blob_sha": "bd5c15590229a3ccddd0758aa520f89ab4b5f1df"
+      },
+      {
+        "name": "ar-lime",
+        "contribution_hash": "799cd2f453601445b4799cfa2da9e6196c64840ba672e53ace181d7d6297f744",
+        "drand_round": 33090682,
+        "attestation_blob_sha": "4f63c9d46830452ae3684b48d676d76326e77afb"
+      }
+    ],
+    "verification_executed": false,
+    "onchain_verifier_match": false
+  },
+  "archived_source_extracts": true,
+  "raw_repository_archives": false,
+  "runtime_calls": false,
+  "customer_deployment_inspected": false,
+  "secret_material_collected": false,
+  "limitations": [
+    "No named production deployment's ingress/gateway/firewall or network policy inspected.",
+    "No CTS client-certificate inventory or workload-to-RPC access map inspected.",
+    "No production KMS/IAM/workload identity configuration inspected.",
+    "No live verifier address or deployed bytecode matched to the epoch 2 ceremony.",
+    "The Enygma Institutional scoped-regulator product claim is not reconciled with standard Private Network docs stating network-wide operator view and no scoped key in the standard release.",
+    "The API app.go source is a public reference repository and does not by itself establish a customer's actual ingress exposure."
+  ]
+}
