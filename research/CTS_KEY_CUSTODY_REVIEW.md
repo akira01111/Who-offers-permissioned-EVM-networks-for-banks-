@@ -123,7 +123,7 @@ This confirms an **application-level** unauthenticated audit API in the referenc
 
 ### Auditor Explorer and operator perimeter
 
-Current Private Network documentation states that there is no separate auditor key and no scoped view key in the standard production release. The operator's governance services decrypt all cross-chain traffic, and the Auditor Explorer reads those decrypted records from the governance API. The Auditor Explorer documentation says it has no login or roles; anyone able to reach the Explorer or governance API can see all decrypted cross-chain transactions. Access restriction is left to the operator's deployment network and external authentication.
+Current Private Network documentation states that there is no separate auditor key and no scoped view key in the standard production release. The operator's governance services decrypt all cross-chain traffic, and the Auditor Explorer reads those decrypted records from the governance API. The earlier Auditor Explorer documentation snapshot says it has no login or roles, while another older Auditor Explorer guide describes it as a private tool accessible only by a Private Network Auditor. Current architecture docs say the operator grants access to governance services/Explorer but that there is no separate auditor key or scoped cryptographic view in the standard production release. Therefore, do not generalise an older UI login statement to the current Explorer frontend. The pinned API router independently confirms no JWT middleware on the reference `/audit/*` and `/flagged` endpoints; the actual current UI login and gateway policy are unverified.
 
 This is an important operational boundary, but it is not proof that a named deployment exposes the interface publicly. Obtain the actual network ACL, ingress/authentication policy, API gateway, operator access logs and regulator onboarding procedure. Also reconcile this standard design with the separate Enygma Institutional product page claim of scoped regulator view keys before describing scoped audit as generally available.
 
@@ -163,8 +163,13 @@ Do not run a live attack or request secret values. Collect only non-secret deplo
 - client certificate subject/SAN and CA separation metadata, without private keys;
 - network policies/firewall rules showing which workloads can reach CTS gRPC;
 - whether a service mesh or API gateway enforces RPC-level authorization;
-- how the governance API audit routes and Auditor Explorer are protected: reference `/audit/*` and `/flagged` routes have no app-level JWT auth, docs say audit responses include decrypted addresses/amounts, and all reachable users can query network-wide data;
+- how the governance API audit routes and Auditor Explorer are protected: reference `/audit/*` and `/flagged` routes have no app-level JWT auth; current docs describe gateway/network protection, while older Explorer guides describe an Auditor-only UI. Establish the current deployment's user login, SSO, network/gateway policy, and whether any cryptographic scoping is applied;
 - whether a named deployment implements the separately marketed Enygma Institutional scoped regulator key model or the standard network-wide operator view;
 - a reproducible verification result for the current Enygma epoch 2 ceremony and a matching deployed verifier/source release ID. The public repository records two contributions and verifier releases, but this review did not execute ceremony verification or match deployed bytecode.
 
 Do not print `PNH_RAYLS_VIEW_SECRET_KEY`, `CTS_TLS_KEY_FILE` contents, KMS credentials, client private keys, database passwords, or any bearer token into terminal output or this repository.
+
+
+## 10. Enygma epoch 2 verification update
+
+See `evidence/rayls/raw/20261217T-epoch2-ceremony-verification/source-extracts.md`. Six SSHSIG commits were independently verified against the repository's custom allowlist. All 36 Phase 2 LFS pointer OIDs, four Phase 1 SRS pointer OIDs and 54 release raw-verifier/key pointer OIDs match the manifest. These are repository-integrity and provenance checks only. Full transcript replay, Drand BLS signature verification and production verifier bytecode matching remain open.
