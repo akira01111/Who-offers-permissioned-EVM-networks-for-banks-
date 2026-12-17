@@ -1,0 +1,11 @@
+dimension,rayls_claim,rayls_classification,rayls_evidence_ids,kaleido_claim,kaleido_classification,kaleido_evidence_ids,avacloud_claim,avacloud_classification,avacloud_evidence_ids,comparability_notes,open_questions
+EVM execution,,,,,,,,,,,
+Deployment model,,,,,,,,,,,
+Validator/node control,,,,,,,,,,,
+Participant/account permissioning,,,,,,,,,,,
+Transaction authorization,,,,,,,,,,,
+Governance/operator responsibility,,,,,,,,,,,
+Transaction privacy/data visibility,,,,,,,,,,,
+Auditor/regulator access,,,,,,,,,,,
+Institutional evidence/status,,,,,,,,,,,
+Operational dependencies,,,,,,,,,,,
