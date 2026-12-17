@@ -19,6 +19,10 @@ Unresolved questions are not findings. Close them only with evidence.
 - Who controls validator admission, member onboarding, and network governance in a customer deployment?
 - What exactly did the Bank Indonesia PoC demonstrate and not demonstrate?
 - Which privacy functions are platform-provided versus customer-configured?
+- For Paladin, which privacy domains (Zeto, Noto, Pente) are used in the target deployment, and which parties hold private-state data?
+- Who defines each Pente privacy group and its membership; who endorses transactions, and are all members required to approve every transition?
+- If notary/endorsement is used, who is trusted as notary, what does that party see, and what independent audit/regulator mechanism exists?
+- How are privacy-group membership changes and historical-data access governed over the lifecycle of a bank relationship?
 
 ## AvaCloud
 - For Oumla, which entity holds the L1 Operator control keys and Validator Manager owner wallet? Are these roles held by Oumla, AvaCloud or another custodian?
@@ -32,10 +36,15 @@ Unresolved questions are not findings. Close them only with evidence.
 - Who operates validators and controls upgrades in the Oumla example?
 - What is the status of the institutional network and which functions were actually tested?
 - What transaction-data privacy and auditor/regulator access are documented?
+- For Oumla, can a later independent source confirm completion and scope of the structured pilot after the June 8, 2026 SAB interview?
+- Which settlement legs became real rather than simulated after the POC: cash, securities/collateral, or both?
+- What evidence identifies the Oumla L1 VM, chain configuration, L1 Operator control-key holder and Validator Manager owner?
 
 ## Cross-provider
 - Compare access-control layers separately: platform/portal identity, consortium membership, validator admission, transaction-sender allowlists, RPC method authorization, contract function authorization, and transaction-payload confidentiality.
 - For every privacy claim, map visibility for participants, validators, network operator, platform provider, auditor and regulator separately.
 - Are the products comparable, or do they represent different managed-service/network-software categories?
 - Which institutional examples are production, pilot, PoC, testnet, announced, or product-only?
+- Are privacy controls based on data-plane confidentiality (selective disclosure/crypto), validator-only ledger visibility, RPC policy, or merely organization membership?
 - Which facts can be independently inspected rather than repeated from vendor documentation?
+- For the Oumla PoC, do not equate the ICMA-reported SAR110m simulated POC amount with real cash settlement or commercial production volume.
