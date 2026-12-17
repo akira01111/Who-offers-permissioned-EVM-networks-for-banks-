@@ -16,15 +16,23 @@ These are source-level findings, not proof of production deployment configuratio
 
 ## 1. Evidence collection record
 
-The supplied terminal log shows that the Bash collection ran in Codespaces under account `akira2240`, while the Git remote pointed to the existing Week 3 repository owned by `akira01111`.
+The collection ran in Codespaces under account `akira2240`, using read-only source snapshots from two pinned upstream repositories:
 
 - 10 governance-listener files captured.
 - 19 relayer/CTS files captured.
 - 29 SHA-256 checksums generated.
-- No RPC calls, tests, or deployment mutations.
-- `git status --short` showed the evidence directory as untracked. The local raw folder had not been committed/pushed at the time of the log.
+- No RPC calls, tests, or deployment mutations (also recorded in the run manifest).
+- The terminal output records `sha256sum -c SHA256SUMS` returning `OK` for all 29 source files. This is the operator-run validation captured in the log; it was not a runtime test.
 
-The hashes from the terminal output are stored in `SHA256SUMS`. The raw snapshots must be pushed from the secondary Codespace and verified with `sha256sum -c` before they are considered part of the durable remote evidence archive.
+### Durable archive status
+
+The full run is now archived in the source-of-truth repository at:
+
+`evidence/rayls/raw/20261217T083745Z_cts_access_boundary/`
+
+The folder contains 36 files: 29 source snapshots, two derived static-search outputs, two upstream commit identifiers, the run manifest, SHA-256 list, and collection log. The files were synchronized from the secondary-account fork commit `1885e8f3ad6e1057e5ffe56bfde0f7ae8667fd2e` into the primary repository's `main` branch in commit `536a15bca313c967e7e4c877b10c06e84755f6eb`. A post-commit tree check confirmed all 36 expected paths, including all 29 source snapshots, are present on primary `main`.
+
+The collection log is preserved unmodified. Its tail also contains subsequent shell-command echoes and terminal control sequences because the session's output redirection remained active after the collection finished. Treat it as an unfiltered console capture, not as a clean collection-only transcript. The pinned commit identifiers, source snapshots, manifest, and `SHA256SUMS` define the evidence set.
 
 ## 2. Operator key in governance listener
 
