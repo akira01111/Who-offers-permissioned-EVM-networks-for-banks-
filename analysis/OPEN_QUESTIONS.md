@@ -67,3 +67,13 @@ Unresolved questions are not findings. Close them only with evidence.
 - What exact VM is configured on Oumla's specific AvaCloud private L1? Oumla's general stack claims EVM compatibility but does not establish the VM on this chain.
 - Who controls the deployed L1 Operator keys and Validator Manager? AvaCloud says Oumla currently runs the platform, while bank-operated validators are a roadmap capability.
 - Which hardware-backed key-management controls are deployed on Oumla Financial Chain, and are institution-held keys actually in use there? Oumla says the multi-signature architecture was still in build on September 9, 2026.
+
+
+## AvaCloud Encrypted ERC — deployment-level assurance blockers
+- Who owns each EncryptedERC token contract on Oumla, and who has authority to set/rotate the auditor via the owner-only setAuditorPublicKey function?
+- Which regulator/address is the current designated auditor for each token contract? Is the auditor per token, per bank or shared across a set of contracts?
+- What is the custody and rotation procedure for auditor private keys, including continued access to historical auditor-encrypted summaries after an auditor change?
+- Can Oumla provide deployed EncryptedERC and verifier contract addresses, bytecode, source version and configuration so the actual auditor assignments can be checked?
+- Does Oumla use the Encrypted ERC source/version pinned at ava-labs/EncryptedERC commit 8dc98cd4d63ad3aa6d86b70b8f4bbcd70f1e8be1, or a later/earlier fork?
+- The pinned public repository's 2026-08-31 commit message records five production verifier keys stale against updated circuits, a one-contribution generated setup that the author says is not sufficient for production, and reversion of the CI freshness check. What verifier contracts are deployed in Oumla, do their verification keys match the circuits, and is there a multi-party ceremony transcript/public beacon?
+- Do not state Oumla is affected by the repository-level key issue unless a deployed verifier/contract match is established.
