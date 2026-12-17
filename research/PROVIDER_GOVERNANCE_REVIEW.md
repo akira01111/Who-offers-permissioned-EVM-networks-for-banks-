@@ -142,3 +142,10 @@ Customer-side attribution to Núclea Chain is stronger than previously recorded:
 - The 2024 Núclea sustainability report links Núclea Chain tokenisation with AmFi; the 2025 industry report and Rayls-hosted AMA remain further corroboration.
 
 This supports Rayls/Parfin as a named infrastructure partner of the customer-branded Núclea Chain, but still does not disclose the exact product/version, Hub/Sovereign topology, live contract addresses, validator set, on-chain volume, or current network activity.
+
+
+## Núclea: stronger customer-side attribution of Rayls EVM infrastructure
+
+Núclea's own 5 August 2024 launch article states that Núclea Chain was launched as a private blockchain for the regulated financial market. Its own 16 October 2024 TOKEN2049 article identifies Rayls, developed by Parfin, as a crucial infrastructure partner of Núclea Chain. A separate Rayls-hosted case study quotes Núclea's named Head of Technology Digital Assets: he says interoperability was a key reason for selecting Rayls, Rayls' EVM infrastructure enables smart contracts and asset management, and the blockchain components Núclea currently uses are provided by Rayls technology.
+
+These customer-side statements materially strengthen attribution of Núclea Chain to Rayls/Parfin's EVM/private-network infrastructure. But they do not disclose whether Núclea Chain runs the complete standard Rayls Private Network topology (central Hub plus several independent Sovereign ledgers), a custom/standalone configuration, or exactly which Rayls client/version is deployed. Do not transfer the entire standard reference architecture to Núclea without deployment-level evidence.
