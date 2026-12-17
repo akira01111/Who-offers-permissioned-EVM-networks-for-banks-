@@ -1,0 +1,45 @@
+{
+  "run_id": "20261217T-governance-access-review",
+  "date": "2026-12-17",
+  "provider": "AvaCloud / Avalanche Evergreen",
+  "scope": "Portal roles, L1 Operator/Admin roles, EVM allowlists, validator management and private L1 visibility",
+  "method": "Manual review of public product and technical documentation; curated notes only",
+  "sources": [
+    {
+      "id": "AVA-009",
+      "url": "https://evergreen.avax.network/",
+      "type": "product and architecture page"
+    },
+    {
+      "id": "AVA-016",
+      "url": "https://docs.avacloud.io/portal/account/how-to-manage-an-organization",
+      "type": "portal documentation"
+    },
+    {
+      "id": "AVA-017",
+      "url": "https://docs.avacloud.io/portal/l1-creation/add-remove-a-validator",
+      "type": "portal workflow documentation"
+    },
+    {
+      "id": "AVA-010",
+      "url": "https://build.avax.network/docs/avalanche-l1s/evm-configuration/customize-avalanche-l1",
+      "type": "technical documentation"
+    },
+    {
+      "id": "AVA-003",
+      "url": "https://docs.avacloud.io/portal/l1-creation/private-l1",
+      "type": "technical documentation"
+    }
+  ],
+  "raw_web_payloads_archived": false,
+  "curated_source_extracts_archived": true,
+  "rpc_calls": false,
+  "tests_executed": false,
+  "deployment_changes": false,
+  "limitations": [
+    "No Oumla tenant configuration, chain genesis, or live allowlist queried.",
+    "No proof of Oumla EVM VM choice.",
+    "No Validator Manager owner address or L1 Operator control-key holder verified.",
+    "Portal and product documentation do not establish production access-control configuration."
+  ]
+}
