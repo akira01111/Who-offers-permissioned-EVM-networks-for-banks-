@@ -1,0 +1,41 @@
+{
+  "run_id": "20261217T-paladin-privacy-review",
+  "date": "2026-12-17",
+  "provider": "Kaleido / Paladin",
+  "scope": "EVM privacy architecture, privacy groups, endorsement and integration with Kaleido platform",
+  "method": "Manual review of vendor product page and pinned Paladin repository documentation",
+  "upstream_repository": "LFDT-Paladin/paladin",
+  "upstream_commit": "67b3c0cf35193a4baa56995d4d843f531d35beb9",
+  "files": [
+    {
+      "path": "doc-site/docs/architecture/programming_model.md",
+      "blob_sha": "72245a98b8b2c68a16bf6c31c4556cf8aed855e6"
+    },
+    {
+      "path": "doc-site/docs/architecture/pente.md",
+      "blob_sha": "e78a9b66441ed2c4867e3e2b61c9b228c1a1f288"
+    }
+  ],
+  "sources": [
+    {
+      "id": "KAL-008",
+      "url": "https://www.kaleido.io/paladin",
+      "type": "vendor product page"
+    },
+    {
+      "id": "KAL-009",
+      "url": "https://github.com/LFDT-Paladin/paladin/tree/67b3c0cf35193a4baa56995d4d843f531d35beb9",
+      "type": "pinned open-source project documentation"
+    }
+  ],
+  "raw_repository_files_archived": false,
+  "pinned_blob_identifiers_recorded": true,
+  "rpc_calls": false,
+  "tests_executed": false,
+  "deployment_changes": false,
+  "limitations": [
+    "Documentation/source review only; no code execution or live customer deployment inspected.",
+    "No specific bank privacy-group membership or node/key custody configuration verified.",
+    "No universal regulator/auditor access model established."
+  ]
+}
