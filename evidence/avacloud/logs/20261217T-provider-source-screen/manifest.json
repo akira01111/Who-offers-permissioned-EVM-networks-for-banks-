@@ -1,0 +1,72 @@
+{
+  "run_id": "20261217T-provider-source-screen",
+  "collected_at_utc": "2026-12-17T06:00:00Z",
+  "provider_id": "AVA",
+  "provider": "Ava Labs / AvaCloud",
+  "product": "Avalanche Evergreen L1 / AvaCloud managed infrastructure",
+  "research_question": "What permissioned EVM L1 infrastructure does AvaCloud offer, and what is the status of its bank-facing Oumla example?",
+  "sources": [
+    {
+      "source_id": "AVA-009",
+      "url": "https://evergreen.avax.network/",
+      "source_type": "official product/architecture page"
+    },
+    {
+      "source_id": "AVA-010",
+      "url": "https://academy.avax.network/docs/avalanche-l1s/evm-configuration/customize-avalanche-l1",
+      "source_type": "technical documentation"
+    },
+    {
+      "source_id": "AVA-011",
+      "url": "https://docs.avax.network/integrations/avacloud",
+      "source_type": "official integration documentation"
+    },
+    {
+      "source_id": "AVA-012",
+      "url": "https://docs.avacloud.io/portal/l1-creation/private-l1",
+      "source_type": "technical documentation"
+    },
+    {
+      "source_id": "AVA-013",
+      "url": "https://www.avacloud.io/ja/case-studies/oumla",
+      "source_type": "provider case study"
+    },
+    {
+      "source_id": "AVA-014",
+      "url": "https://gfmag.com/award/winner-insights/sabs-blueprint-for-tokenized-islamic-finance/",
+      "source_type": "bank executive interview"
+    },
+    {
+      "source_id": "AVA-015",
+      "url": "https://www.oumla.com/news",
+      "source_type": "company news index"
+    }
+  ],
+  "collection": {
+    "method": "web-reader page extraction and search",
+    "tool_or_script": "Web reader",
+    "script_version_or_commit": null,
+    "command_or_request": "Open Evergreen, Avalanche L1 customization, AvaCloud private L1 and AvaCloud product docs; search Oumla case study/news and review SAB interview",
+    "runtime_versions": {},
+    "endpoint": null,
+    "parameters": {}
+  },
+  "artifacts": [
+    {
+      "path": "evidence/avacloud/raw/20261217T-provider-source-screen/source-extracts.md",
+      "role": "raw_excerpt",
+      "sha256": null,
+      "bytes": null,
+      "notes": "Selected web-reader/search excerpts and human notes; not byte-for-byte HTML."
+    }
+  ],
+  "status": "PARTIAL",
+  "errors": [],
+  "limitations": [
+    "AvaCloud Oumla case study and Oumla news page were surfaced through search but direct page opening was unavailable.",
+    "Exact VM type of the Oumla L1 has not been independently established.",
+    "Current completion status of structured pilot after 2026-06-08 remains unknown.",
+    "No live RPC, contract or validator check performed."
+  ],
+  "notes": "Source-screening capture only; findings remain provisional."
+}
