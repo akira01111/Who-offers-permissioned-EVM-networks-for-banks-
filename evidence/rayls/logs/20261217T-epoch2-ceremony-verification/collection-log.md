@@ -24,3 +24,9 @@ Not performed:
 - inspection of production gateway, SSO, network ACL, CTS certificate inventory or KMS policy.
 
 Execution environment constraints recorded: Go 1.23.2; Git LFS unavailable; Drand API DNS lookup unavailable.
+
+Reproducible helper scripts added to the research repository:
+- `tools/verify/verify_epoch2_ssh_signatures.py`
+- `tools/verify/verify_epoch2_manifest_pointers.py`
+
+The first script verifies SSHSIG commit payload signatures against the archived custom allowlist. The second checks manifest hashes against LFS pointer OIDs or actual hydrated file bytes in a local checkout. Neither script replays the ceremony protocol or verifies Drand BLS signatures.
