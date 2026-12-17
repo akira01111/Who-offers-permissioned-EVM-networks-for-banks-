@@ -28,6 +28,20 @@
     "release_output_pointer_hashes_match": {
       "checked": 54,
       "matched": 54
+    },
+    "pointer_hash_checks": {
+      "phase2_contributions": {
+        "checked": 36,
+        "matched": 36
+      },
+      "phase1_srs": {
+        "checked": 4,
+        "matched": 4
+      },
+      "release_raw_verifier_and_keys": {
+        "checked": 54,
+        "matched": 54
+      }
     }
   },
   "ssh_signature_check": {
@@ -94,5 +108,10 @@
     "current_architecture": "standard production model has a network-wide operator view key and no separate auditor key; client-specific scoped access can be developed",
     "older_auditor_explorer_docs": "describe private Explorer access for an Auditor and configurable privacy customization; exact application-role version and deployment status need reconciliation",
     "treatment": "separate application/user access from cryptographic view-key scope"
+  },
+  "reproducible_tools": {
+    "ssh_signature_verifier": "tools/verify/verify_epoch2_ssh_signatures.py",
+    "ssh_signature_inputs": "evidence/rayls/raw/20261217T-epoch2-ceremony-verification/ssh-signature-inputs.json",
+    "manifest_pointer_verifier": "tools/verify/verify_epoch2_manifest_pointers.py"
   }
 }
