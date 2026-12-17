@@ -59,3 +59,11 @@ Unresolved questions are not findings. Close them only with evidence.
 - For Rayls, keep standard Private Network auditor access separate from Enygma Institutional's scoped-regulator product claim until customer/deployment evidence reconciles them.
 - For Kaleido, keep the 2024 BI PoC and the vendor-claimed later industry sandbox as separate events unless BI identifies a technology lineage.
 - For the Oumla PoC, do not equate the ICMA-reported SAR110m simulated POC amount with real cash settlement or commercial production volume.
+
+
+## Oumla September 2026 follow-up
+- Oumla's September 9, 2026 blog says the August 2025 Islamic repo POC "settled" nine trades, but ICMA classifies the exercise as POC with simulated cash and sukuk legs. Is there independent evidence that a later structured pilot moved either leg to real cash/securities?
+- Can a later independent source confirm completion and scope of the structured pilot described as being progressed by SAB's CIO on June 8, 2026? The September Oumla blog retells the earlier POC and does not establish completion of this separate pilot.
+- What exact VM is configured on Oumla's specific AvaCloud private L1? Oumla's general stack claims EVM compatibility but does not establish the VM on this chain.
+- Who controls the deployed L1 Operator keys and Validator Manager? AvaCloud says Oumla currently runs the platform, while bank-operated validators are a roadmap capability.
+- Which hardware-backed key-management controls are deployed on Oumla Financial Chain, and are institution-held keys actually in use there? Oumla says the multi-signature architecture was still in build on September 9, 2026.
