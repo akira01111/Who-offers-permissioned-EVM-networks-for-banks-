@@ -77,7 +77,7 @@ The CTS service decrypts the stored view-key bytes inside its process when it ne
 
 ### Narrow conclusion
 
-The code provides KMS-backed encryption-at-rest options for CTS-managed view keys, but it does **not** make KMS mandatory at the application-code level. Production assurance requires the actual `CTS_ENCRYPTORSERVICE` value, KMS key policy, workload identity, and database access configuration.
+The code provides KMS-backed encryption-at-rest options for CTS-managed view keys, and the plaintext backend exists in code. However, the official production installation guide distinguishes the local demonstration stack (where keys are unencrypted) from production requirements and says production key services must encrypt keys with KMS. Therefore, do not imply plaintext is an approved production configuration merely because the code supports it. Production assurance still requires the actual `CTS_ENCRYPTORSERVICE` value, KMS key policy, workload identity, and database access configuration.
 
 ## 4. CTS gRPC transport authentication and authorization
 
@@ -94,7 +94,7 @@ In `cts/grpc/server.go`:
 - It registers both `EncryptService` and `KeysService`, plus the relevant TxOps services.
 - The inspected `NewServer` does not add unary or stream interceptors.
 
-No client certificate subject/SAN-to-method authorization mapping is visible in this server initialization path. This establishes transport-level certificate verification, not RPC-level least-privilege authorization.
+No client certificate subject/SAN-to-method authorization mapping is visible in this server initialization path. This establishes transport-level certificate verification, not RPC-level least-privilege authorization. Current production installation docs separately say the governance API should be reachable only from the operator's own network; that recommendation is not evidence of per-RPC authorization on CTS.
 
 ### Sensitive methods in the same service
 
@@ -115,25 +115,31 @@ A valid client certificate trusted by the configured CA is required to establish
 - Which specific relayer, governance, or operator workloads possess certificates accepted by CTS.
 - Actual RPC authorization behavior in a running production deployment.
 
-## 5. Risk questions for deployment verification
+## 5. Auditor Explorer and operator perimeter
+
+Current Private Network documentation states that there is no separate auditor key and no scoped view key in the standard production release. The operator's governance services decrypt all cross-chain traffic, and the Auditor Explorer reads those decrypted records from the governance API. The Auditor Explorer documentation says it has no login or roles; anyone able to reach the Explorer or governance API can see all decrypted cross-chain transactions. Access restriction is left to the operator's deployment network and external authentication.
+
+This is an important operational boundary, but it is not proof that a named deployment exposes the interface publicly. Obtain the actual network ACL, ingress/authentication policy, API gateway, operator access logs and regulator onboarding procedure. Also reconcile this standard design with the separate Enygma Institutional product page claim of scoped regulator view keys before describing scoped audit as generally available.
+
+## 6. Risk questions for deployment verification
 
 | Question | Source-level answer | Deployment evidence still needed |
 |---|---|---|
-| Is CTS view-key encryption always KMS-backed? | No. Code supports plaintext, AWS, and GCP modes. | Actual environment setting and KMS policy |
+| Is CTS view-key encryption always KMS-backed? | Code supports plaintext, AWS and GCP, but production install guidance requires KMS; plaintext is part of the local development stack. | Actual production environment setting and KMS policy |
 | Does governance listener receive operator view secret? | Yes, through `PNH_RAYLS_VIEW_SECRET_KEY` config. | Secret manager, environment injection, file/volume, IAM and access logs |
 | Can governance listener reconstruct participant view private keys? | Yes, in the inspected audit path. | Runtime workload identity and memory/process boundary |
 | Does CTS gRPC require client certificates? | Yes, TLS 1.3 mTLS in inspected server. | Production CA/certificate issuance and network policy |
 | Is there method-level RPC authorization in the inspected CTS server? | No interceptor/peer-to-method ACL is wired in the inspected `NewServer`; handlers show no method-specific auth checks for the cited key methods. | Check gateways, service mesh, ACLs and production deployment configuration |
 | Can Hub validators independently decrypt by consensus alone? | Not shown by these source paths. | Prove process isolation, secret distribution boundaries and workload access |
 
-## 6. Findings registered
+## 7. Findings registered
 
 - `RAYLS-CODE-F007` — governance listener loads operator ML-KEM key and reconstructs participant view keys in process memory.
 - `RAYLS-CODE-F008` — CTS view-key at-rest encryption backend is configurable; plaintext, AWS KMS and GCP KMS modes exist.
 - `RAYLS-CODE-F009` — CTS gRPC enforces mTLS/TLS 1.3 but the inspected server does not wire per-RPC client identity authorization.
 - `RAYLS-CODE-F010` — CTS KeysService includes RPCs returning signing key material and payment-spend secret key bytes; authorization boundary needs deployment review.
 
-## 7. Next verification step
+## 8. Next verification step
 
 Do not run a live attack or request secret values. Collect only non-secret deployment metadata from the authorized test environment:
 - names of the service workloads and their namespaces;
@@ -142,6 +148,8 @@ Do not run a live attack or request secret values. Collect only non-secret deplo
 - KMS backend type and key-policy principal names/roles, with identifiers redacted as needed;
 - client certificate subject/SAN and CA separation metadata, without private keys;
 - network policies/firewall rules showing which workloads can reach CTS gRPC;
-- whether a service mesh or API gateway enforces RPC-level authorization.
+- whether a service mesh or API gateway enforces RPC-level authorization;
+- how the governance API and Auditor Explorer are protected, since the docs say the Explorer has no login/roles and all reachable users can see every decrypted cross-chain record;
+- whether a named deployment implements the separately marketed Enygma Institutional scoped regulator key model or the standard network-wide operator view.
 
 Do not print `PNH_RAYLS_VIEW_SECRET_KEY`, `CTS_TLS_KEY_FILE` contents, KMS credentials, client private keys, database passwords, or any bearer token into terminal output or this repository.
