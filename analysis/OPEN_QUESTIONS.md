@@ -132,3 +132,10 @@ Unresolved questions are not findings. Close them only with evidence.
 - The separate Retail Payments package has an implemented per-user view-key escrow path but its README says demo-only, and its Single Transaction Auditing and Long-Term Auditing sections remain TBD. Is any part of this code reused in a production institutional deployment? If so, how is user-level full-history view-key access limited to a time period or transaction?
 - What key model actually enables account/time/transaction scope: separate one-time view keys, epoch-bounded keys, selective re-encryption, a query proxy, or another mechanism? Who controls key generation, distribution, revocation and historical disclosure?
 - Which named bank/regulator environment has a deployed release matching the scoped-view product claim? Request non-secret build/version identifiers, deployed contract addresses/bytecode, and a customer architecture description. Do not infer implementation from the marketing page or a different Enygma variant.
+
+
+## Rayls — Enygma Institutional demo versus production scoped auditor feature
+- The public Institutional browser demo models a bank disclosing one pairwise channel key to the Regulator; the Regulator decapsulates and verifies the channelId. Is this the exact mechanism used by the production Enygma Institutional product, or only an explanatory prototype?
+- Does production regulator visibility scope by pairwise bank channel, individual user/account, time period, or transaction? The public demo verifies a bank-pair channel only; it does not demonstrate time-window or individual-transaction key scope.
+- Which production code/build implements the real ML-KEM-768 delegation and production Poseidon/BN254/Groth16 path? The browser demo explicitly substitutes these components and has no network access.
+- Can a named production customer provide a non-secret release identifier, key-disclosure lifecycle diagram, deployed contract/verifier addresses and evidence of key rotation/revocation? Distinguish key revocation from a regulator already having recovered a full view key.
