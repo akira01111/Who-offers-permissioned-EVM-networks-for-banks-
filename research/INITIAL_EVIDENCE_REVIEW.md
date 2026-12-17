@@ -22,9 +22,19 @@ An important current-version distinction: Rayls documentation says Sovereign mov
 
 ### Governance, privacy and oversight
 
-Current Rayls documentation says the operator's governance services hold a network view secret key. Each participant's view private key is encrypted to the operator when it joins. The governance listener can decrypt cross-chain traffic passing through the Hub, including Enygma transfers and DvP terms. It cannot see transactions that remain inside a participant's Sovereign chain and the view keys do not provide spending authority. Sources: RAYLS-004, RAYLS-005, RAYLS-007 and RAYLS-008.
+Current Rayls documentation describes two separate authorization domains. The Private Network Hub has its own `RaylsAccessManagerV1`, and every participant's Sovereign chain has another independent instance. The Hub operator receives `ADMIN` on the Hub when it deploys the Hub contracts; each institution receives `ADMIN` on its own Sovereign chain. A Hub role does not grant rights on a Sovereign chain, and vice versa. Sources: RAYLS-013, RAYLS-016 and RAYLS-020.
 
-This is a material architectural fact for bank risk assessment. The report must explain the operator's oversight role plainly and must not imply that an auditor is necessarily a separate independent party with narrowly scoped permissions in every deployment.
+The reference Hub deployment script assigns the deployment signer to `initialOwner`, initializes the Hub AccessManager with that address, then registers an operator participant on chain ID `999` named `Auditor` with role value `2` and sets its view public key. `ParticipantStructs` defines role value 2 as `AUDITOR`. This is reference deployment code, not proof of a specific customer's live configuration. Sources: RAYLS-018 and RAYLS-012.
+
+The official roles documentation makes a crucial distinction between an on-chain role label and audit visibility:
+- The participant-registry `AUDITOR` role is assigned to the operator's own participant entry (chain ID 999). The documentation says the code does not treat it differently from a normal participant for transaction checks.
+- The Hub business role `NETWORK_AUDITOR` and Sovereign business role `AUDITOR` are registered in the reference activation scripts, but those scripts do not map contract function selectors to them.
+- The Hub's `PRIVATE_NETWORK_OPERATOR` role controls participant management, token approval and template actions; `COMPLIANCE_OFFICER` is mapped to freeze/unfreeze token functions. The Sovereign's `PRIVACY_NODE_OPERATOR` and `BANK_EMPLOYEE` roles are mapped to operational functions.
+- Participant message validation in the inspected source checks registration and ACTIVE status; it does not use the participant role field as the gate for message validity.
+
+The documented default audit model is therefore not a separate auditor holding an independent, narrowly scoped key. The operator's governance services hold the network view secret key. When an institution joins, its key service encrypts that institution's view private key to the operator. The operator's listener can decrypt cross-chain messages, Enygma transfers and DvP terms routed through the Hub. Activity that remains inside one Sovereign chain does not reach the Hub. A view key provides read access, not spending authority. The Auditor Explorer is an operator-run tool and can be shared with users the operator authorizes. Sources: RAYLS-004, RAYLS-007, RAYLS-008, RAYLS-013 and RAYLS-014.
+
+This must be explained accurately for a compliance reader: the default documented Hub design gives the operator network-wide visibility into cross-chain activity. The role name `NETWORK_AUDITOR` does not itself provide a distinct data view in the reference mapping. The docs say customer-specific scoped auditor access or governance rules can be developed, while the Enygma Institutional product page describes scoped regulator view access. We have not established which specific production deployment or configuration that product-page claim describes. Treat this as an open deployment/scope question, not as a contradiction that can be resolved by assumption. Sources: RAYLS-011, RAYLS-017 and RAYLS-002.
 
 ### Enygma Public versus Enygma Institutional
 
@@ -38,7 +48,7 @@ The upstream public repository `raylsnetwork/rayls-sovereign-contracts` was insp
 
 `ed8863885c8ed5d5d317d47a34c063907192687a`
 
-Nine source/test files were copied into this repository under `evidence/rayls/raw/20261217T-access-manager-source-review/`. The exact upstream paths, blob identifiers, and byte sizes are recorded in the folder's `INDEX.md`; the collection method is recorded in its manifest and log.
+Sixteen source/test/deployment files were copied into this repository under `evidence/rayls/raw/20261217T-access-manager-source-review/`. The exact upstream paths, blob identifiers, and byte sizes are recorded in the folder's `INDEX.md`; the collection method is recorded in its manifest and log.
 
 Static inspection of the pinned source indicates:
 - `RaylsAccessManagerV1` exposes global role grants/revocations, per-function selector-to-role mappings, contract-scoped grants, role-admin/guardian configuration, delays, scheduling, and pause controls.
