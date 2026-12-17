@@ -7,6 +7,10 @@ Unresolved questions are not findings. Close them only with evidence.
 - What permissions exist at Hub, Sovereign, governance-service, and contract levels?
 - Which identities/workloads can access keys and decryption operations?
 - What can the auditor inspect, and what remains visible as public metadata?
+- Standard Private Network docs now explicitly say there is no separate auditor key and no scoped view keys. Which specific deployment/product does the Enygma Institutional page's scoped regulator key describe, and can its customer, architecture, key custody, scope and revocation be independently established?
+- The Auditor Explorer docs say there is no login or role system. What external authentication, VPN/network ACL, API gateway and audit logging are applied in each production operator deployment?
+- Production installation docs call for KMS-backed CTS key services. Which KMS backend, key policy, workload principal and rotation/backup controls are used in a named deployment?
+- Núclea's IR publication confirms a Parfin/Mobiup EVM-compatible infrastructure partnership, and its current website markets Núclea Chain. Can a customer-side technical source confirm that the current Núclea Chain is specifically Rayls and verify the reported June 2024 production go-live?
 - Can Access Manager implementation and deployed configuration be independently inspected?
 
 ## Kaleido
@@ -18,6 +22,8 @@ Unresolved questions are not findings. Close them only with evidence.
 - Which Besu permissioning mechanisms are part of the current product and which are deployment-specific?
 - Who controls validator admission, member onboarding, and network governance in a customer deployment?
 - What exactly did the Bank Indonesia PoC demonstrate and not demonstrate?
+- Kaleido currently claims BI is running an industry sandbox with a dozen commercial banks. Can BI independently confirm the sandbox, its launch/status, participants and technology stack?
+- Does any current BI industry sandbox reuse Kaleido's Besu PoC platform, or only use the business flows learned from the cash-ledger experiment? BI says the technologies in the immediate-state PoC do not commit it to reuse in later phases.
 - Which privacy functions are platform-provided versus customer-configured?
 - For Paladin, which privacy domains (Zeto, Noto, Pente) are used in the target deployment, and which parties hold private-state data?
 - Who defines each Pente privacy group and its membership; who endorses transactions, and are all members required to approve every transition?
@@ -36,6 +42,7 @@ Unresolved questions are not findings. Close them only with evidence.
 - Keep AvaCloud portal Account Owner/User roles separate from L1 Operator, precompile Admin/Manager/Enabled, and Validator Manager owner.
 - Which controls are native to Evergreen and which depend on application/deployment configuration?
 - Who operates validators and controls upgrades in the Oumla example?
+- What exact VM is configured on Oumla's L1 (Subnet-EVM or a custom VM), and can that be confirmed from chain configuration, explorer metadata or deployed contract evidence?
 - What is the status of the institutional network and which functions were actually tested?
 - What transaction-data privacy and auditor/regulator access are documented?
 - For Oumla, can a later independent source confirm completion and scope of the structured pilot after the June 8, 2026 SAB interview?
@@ -49,4 +56,6 @@ Unresolved questions are not findings. Close them only with evidence.
 - Which institutional examples are production, pilot, PoC, testnet, announced, or product-only?
 - Are privacy controls based on data-plane confidentiality (selective disclosure/crypto), validator-only ledger visibility, RPC policy, or merely organization membership?
 - Which facts can be independently inspected rather than repeated from vendor documentation?
+- For Rayls, keep standard Private Network auditor access separate from Enygma Institutional's scoped-regulator product claim until customer/deployment evidence reconciles them.
+- For Kaleido, keep the 2024 BI PoC and the vendor-claimed later industry sandbox as separate events unless BI identifies a technology lineage.
 - For the Oumla PoC, do not equate the ICMA-reported SAR110m simulated POC amount with real cash settlement or commercial production volume.
