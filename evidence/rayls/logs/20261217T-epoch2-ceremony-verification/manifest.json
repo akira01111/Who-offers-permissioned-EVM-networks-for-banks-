@@ -1,0 +1,98 @@
+{
+  "run_id": "20261217T-epoch2-ceremony-verification",
+  "date": "2026-12-17",
+  "provider": "Rayls",
+  "repositories": {
+    "gnark_api": {
+      "url": "https://github.com/raylsnetwork/rayls-sovereign-gnark-api",
+      "commit": "be20e7fb1fcbafccbc5450d0b5900e27c2e53788"
+    },
+    "contracts": {
+      "url": "https://github.com/raylsnetwork/rayls-sovereign-contracts",
+      "commit": "ed8863885c8ed5d5d317d47a34c063907192687a"
+    }
+  },
+  "ceremony": {
+    "epoch": 2,
+    "curve": "BN254",
+    "gnark": "v0.14.0",
+    "circuits": 18,
+    "phase1_srs_pointer_hashes_match": {
+      "checked": 4,
+      "matched": 4
+    },
+    "phase2_contribution_pointer_hashes_match": {
+      "checked": 36,
+      "matched": 36
+    },
+    "release_output_pointer_hashes_match": {
+      "checked": 54,
+      "matched": 54
+    }
+  },
+  "ssh_signature_check": {
+    "allowlist_blob": "da9669249fa8f80749ca51be7481ac3f7b886b40",
+    "checked": 6,
+    "valid": 6,
+    "commits": [
+      {
+        "id": "register-pp-rayls",
+        "sha": "9532b53f3897ac7fbfcfd1b082125fc950141400",
+        "identity": "pp-rayls"
+      },
+      {
+        "id": "register-ar-lime",
+        "sha": "5af687d012dd0459d9ae0b92d9ec46626e5f7dbd",
+        "identity": "ar-lime"
+      },
+      {
+        "id": "contribution-pp-rayls",
+        "sha": "271f5b2245b6a21ff498eb41e425d464f0db7ff6",
+        "identity": "pp-rayls"
+      },
+      {
+        "id": "contribution-ar-lime",
+        "sha": "23d81b630d815466a98b9a8c216c0fd42d9670ee",
+        "identity": "ar-lime"
+      },
+      {
+        "id": "release-epoch2-v1-pp-rayls",
+        "sha": "9ff357609f86a1a3fe5cd4704730746fe28be385",
+        "identity": "pp-rayls"
+      },
+      {
+        "id": "release-epoch2-v2-ar-lime",
+        "sha": "e18efadbf69d0218e69520cafc9d0ae8e26950ef",
+        "identity": "ar-lime"
+      }
+    ],
+    "method": "Local Ed25519 verification of Git SSHSIG payloads using the repository's custom allowed_signers keys; namespace git; SHA-512.",
+    "github_api_status": "unknown_key (expected when GitHub does not use the repository's custom allowed_signers file)",
+    "verified_locally": true
+  },
+  "drand": {
+    "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+    "genesis_time": 1692803367,
+    "period_seconds": 3,
+    "round_33088141_scheduled_utc": "2026-10-15T12:36:27Z",
+    "release_v1_commit_utc": "2026-10-15T12:38:48Z",
+    "round_33090682_scheduled_utc": "2026-10-15T14:43:30Z",
+    "release_v2_commit_utc": "2026-10-15T14:45:09Z",
+    "chronology_check": "Both release commits occur after the announced round slot.",
+    "beacon_response_fetched": false,
+    "bls_signature_verified": false
+  },
+  "full_transcript_replay": {
+    "executed": false,
+    "reason": "Go 1.23.2 available versus Go 1.26.2 attestation tooling; Git LFS not installed; LFS payloads not downloaded; Drand API DNS unavailable."
+  },
+  "production_deployment_match": {
+    "executed": false,
+    "reason": "No named bank deployment addresses, verifier bytecode, API ingress or key custody configuration inspected."
+  },
+  "docs_reconciliation": {
+    "current_architecture": "standard production model has a network-wide operator view key and no separate auditor key; client-specific scoped access can be developed",
+    "older_auditor_explorer_docs": "describe private Explorer access for an Auditor and configurable privacy customization; exact application-role version and deployment status need reconciliation",
+    "treatment": "separate application/user access from cryptographic view-key scope"
+  }
+}
