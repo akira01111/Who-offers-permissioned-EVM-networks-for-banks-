@@ -1,0 +1,59 @@
+{
+  "run_id": "20261217T-current-docs-reconciliation",
+  "date": "2026-12-17",
+  "provider": "Rayls / Núclea",
+  "scope": "Current Private Network architecture, auditor access, production KMS guidance and customer-side corroboration",
+  "method": "Review of current official documentation/product pages and Núclea investor-relations/product pages; curated extracts only",
+  "sources": [
+    {
+      "id": "RAYLS-024",
+      "url": "https://docs.rayls.com/docs/rayls-high-level-architecture",
+      "type": "technical documentation"
+    },
+    {
+      "id": "RAYLS-025",
+      "url": "https://docs.rayls.com/docs/enygma-privacy-and-auditing",
+      "type": "technical documentation"
+    },
+    {
+      "id": "RAYLS-026",
+      "url": "https://docs.rayls.com/docs/operating-a-rayls-private-network",
+      "type": "technical documentation"
+    },
+    {
+      "id": "RAYLS-027",
+      "url": "https://docs.rayls.com/docs/private-network-auditor-explorer",
+      "type": "technical documentation"
+    },
+    {
+      "id": "RAYLS-028",
+      "url": "https://docs.rayls.com/docs/installing-a-private-network",
+      "type": "technical documentation"
+    },
+    {
+      "id": "RAYLS-029",
+      "url": "https://www.rayls.com/products/enygma-institutional",
+      "type": "product page"
+    },
+    {
+      "id": "RAYLS-030",
+      "url": "https://ri.nuclea.com.br/noticias/nuclea-ex-cip-fecha-parceria-com-parfin-e-mobiup-para-criar-infraestrutura-blockchain/",
+      "type": "customer/investor-relations publication"
+    },
+    {
+      "id": "RAYLS-031",
+      "url": "https://www.nuclea.com.br/nuclea-chain/",
+      "type": "customer product page"
+    }
+  ],
+  "raw_web_payloads_archived": false,
+  "curated_extracts_archived": true,
+  "rpc_calls": false,
+  "source_code_execution": false,
+  "live_deployment_inspected": false,
+  "limitations": [
+    "Public documentation is not proof of a named deployment's configuration.",
+    "Enygma Institutional marketing claim of scoped regulator keys has not been reconciled with standard Private Network docs that explicitly state no separate/scoped auditor keys.",
+    "Núclea customer pages do not explicitly attribute every current Núclea Chain service to Rayls nor verify the June 2024 production date."
+  ]
+}
