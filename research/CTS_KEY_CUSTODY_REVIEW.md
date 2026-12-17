@@ -184,3 +184,10 @@ Important variant boundary:
 - UTXO `enygma_retail_payments`: includes per-user full view-key escrow but is expressly demo-only; Single Transaction and Long-Term Auditing protocol sections remain TBD.
 
 Do not cite the Retail escrow as proof of Enygma Institutional production capability. Product page RAYLS-029 remains an official claim not mapped to a public source implementation or named production deployment.
+
+
+## 12. Enygma Institutional pairwise-disclosure browser demo
+
+The separate no-network browser demo models a pairwise channel-key handoff from a bank to a Regulator. Its test checks channel ID derivation, mismatch rejection and that a bank self-opening is not equivalent to a Regulator audit. The demo README records major cryptographic substitutions. See `evidence/rayls/raw/20261217T-enygma-institutional-demo-review/source-extracts.md`.
+
+This explains a conceptual route for selective regulator visibility but is not evidence of a live Enygma Institutional deployment or account/time/transaction-scoped regulator key. Keep it separate from the account-based package's explicit design-only audit status and the Retail UTXO demo escrow path.
