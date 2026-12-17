@@ -64,3 +64,9 @@ Every material finding must trace to original source or artifact. Preserve raw J
 - CTS gRPC uses mTLS/TLS 1.3, but the pinned server path has no visible per-RPC client-identity authorization; key-returning methods exist. Production client-certificate, service identity and network ACL controls remain unknown.
 - Rayls gnark API epoch 2 manifest records 18 circuits, two Phase 2 contributors, signed attestations and Drand rounds 33088141/33090682; the contracts repo records corresponding verifier releases. No ceremony verify command or live deployment verifier match has been executed.
 - Enygma Institutional's scoped-regulator product claim remains separate from the standard Private Network operator-wide audit model; the customer/deployment mapping is not independently verified.
+
+
+### Rayls epoch 2 verification and auditor-model reconciliation — 2026-12-17
+- Current Rayls architecture/design docs say standard Private Network production has a network-wide operator view key and no separate/scoped auditor key; custom access levels may be developed for a client-specific deployment. Older Auditor Explorer docs describe an Auditor-only private UI and privacy customization. We now separate UI/user access from cryptographic view-key scope; a named deployment remains needed.
+- Six epoch 2 SSHSIG commits were independently verified against repository `allowed_signers`; LFS pointer OIDs match manifest for 36/36 Phase 2 files, 4/4 Phase 1 SRS files and 54/54 release raw-verifier/key files.
+- Full `./ceremony.sh verify`, raw LFS payload hashing, Drand BLS verification and production deployed verifier matching remain incomplete.
