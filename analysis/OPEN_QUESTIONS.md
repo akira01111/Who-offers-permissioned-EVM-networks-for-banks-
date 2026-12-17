@@ -97,3 +97,16 @@ Unresolved questions are not findings. Close them only with evidence.
 - **Trusted setup:** can an authorized release owner provide a reproducible ./ceremony.sh verify result for epoch 2 and the paired contracts/gnark-api commits? Which verifier/proving-key release is currently deployed on each named production Hub/Sovereign environment?
 - **Verifier matching:** can contract addresses, bytecode/source versions and proof-service release IDs be matched to the epoch 2 verifier set? No RPC or deployment bytecode match was performed in this review.
 - **API authorization semantics:** does any external gateway translate customer identity or regulator mandate into row/transaction-level filtering, or does every authenticated operator-network user who reaches the audit API receive network-wide decrypted data?
+
+
+## Rayls — auditor UI and cryptographic view-key distinction (17 Dec 2026)
+- Which exact Auditor Explorer release is deployed in each named customer environment? The older official Explorer guide says the tool is private and only accessible by a Private Network Auditor, while current architecture documents say the operator grants access to governance services/Explorer and that no separate auditor key is part of the standard production release. What is the actual application login/SSO/role model?
+- Does a deployed Auditor identity receive network-wide decrypted records, or a custom cryptographically scoped view key? Do not infer scope from the role name or Explorer login.
+- The current architecture/design docs say custom auditor-access levels can be developed for a client-specific deployment. Which named customer has this feature, what is its release/version, and can a regulator key's scope, rotation, revocation and historical disclosure be evidenced?
+- For audit API access, what external gateway/network policy protects the no-JWT `/audit/*` and `/flagged` routes in the actual production deployment? Does the gateway enforce user identity, transaction-level filtering and access logs?
+
+## Rayls — Enygma epoch 2 trust establishment
+- Run `./ceremony.sh verify` on a compatible environment with the LFS payloads and official Drand endpoints available. The current evidence verifies six SSHSIG commits and pointer-to-manifest OID equality but does not replay the full MPC transcript.
+- Fetch the exact Quicknet beacon responses for rounds 33088141 and 33090682 from an official relay and verify the BLS signatures/randomness values, not just scheduled round times.
+- Obtain each named deployment's Hub/Sovereign verifier addresses, bytecode/source versions and proving service release ID. Establish whether all participants upgraded together to epoch 2.
+- The epoch 2 contributors have distinct SSH keys and recorded email domains; can the contributor/organization relationship and contribution independence be independently established?
