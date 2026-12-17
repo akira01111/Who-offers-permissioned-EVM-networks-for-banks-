@@ -47,6 +47,29 @@ The Pente documentation says:
 
 This supports an important distinction: the public/permissioned EVM ledger can retain verifiable commitments while the detailed execution state is confined to the privacy group. The base chain does not simply become invisible; it remains the finalization and integrity layer.
 
+## KAL-010 — Pente implementation source at the same pinned commit
+
+Source repository: https://github.com/LFDT-Paladin/paladin/tree/67b3c0cf35193a4baa56995d4d843f531d35beb9
+
+Files inspected:
+- `domains/pente/src/main/java/io/kaleido/paladin/pente/domain/PenteDomain.java` — blob SHA `2fc967b11c67ad66bf6f05c8b0bc63a29ea003d5`
+- `domains/pente/src/main/java/io/kaleido/paladin/pente/domain/PenteConfiguration.java` — blob SHA `bf4b7f19a8da7ed5d8fc806e12e6cbfd29f1a2b8`
+- `domains/pente/src/test/java/io/kaleido/paladin/pente/domain/PentePrivacyGroupTest.java` — blob SHA `45989f58e7e41c042de2cf24beec9188c0f89411`
+
+Direct implementation observations:
+- `PenteDomain.initDeploy` accepts the `group_scoped_identities` endorsement type in the inspected Pente path.
+- The implementation comment says the Pente endorsement threshold is 100% at this point in the source, citing architectural concerns around members missing transitions when not required to endorse.
+- During transaction assembly, Pente builds the required endorser list from the privacy group's members and adds all of them to the endorsement attestation plan.
+- The configuration object also carries a threshold field, but the inspected Pente deployment path explicitly documents the current 100% behavior.
+
+**Narrow conclusion:** for the Pente implementation at this pinned commit, the described privacy-group transaction model requires endorsement from every group member. This is a source-level property of the inspected Pente path, not proof that every Paladin domain or every customer deployment uses Pente.
+
+**Operational implication (inference):** unanimity can create a liveness/availability dependency on every configured group member. Actual timeout, recovery, member replacement and business-continuity behavior require separate verification.
+
+## Version context
+
+GitHub's latest Paladin release endpoint returned `v1.0.0`, published `2026-06-25T14:32:59Z`. The working `main` snapshot reviewed here is commit `67b3c0cf35193a4baa56995d4d843f531d35beb9`, committed 2026-12-15, and is newer than that release tag. Release tag and moving `main` should not be conflated.
+
 ## Working interpretation and limitations
 
 Paladin adds a transaction-data privacy layer on top of an EVM base chain. It is not itself the same thing as Kaleido's consortium-membership governance or EVM Gateway RPC authentication.
