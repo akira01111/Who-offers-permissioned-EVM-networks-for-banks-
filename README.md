@@ -41,6 +41,8 @@ Every material finding must trace to original source or artifact. Preserve raw J
 - Initial CTS review: governance listener source loads the operator PNH ML-KEM key and reconstructs participant view keys in memory; CTS at-rest encryption supports plaintext/AWS/GCP modes; CTS gRPC uses mTLS but no per-RPC identity authorization is wired in the inspected server path. Production configuration remains unknown.
 - Bank Indonesia Project Garuda report pages were visually reviewed; original PDF binary is not yet archived here.
 - No live RPC query, deployed contract/bytecode match, testnet transaction, or current Oumla pilot status verification has been completed.
+- Initial cross-provider governance/access-control matrix is populated in `analysis/COMPARISON_MATRIX.csv`; it separates consortium/portal identity, validator control, transaction authorization, transaction privacy, and auditor access.
+- Kaleido Paladin privacy architecture is documented in a pinned LFDT-Paladin source run; Oumla's August 2025 Islamic repo exercise is independently catalogued by ICMA as a POC with simulated cash and collateral legs.
 - No final provider adjudication or article draft exists.
 
 ## Integrity rules
