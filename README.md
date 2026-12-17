@@ -57,3 +57,10 @@ Every material finding must trace to original source or artifact. Preserve raw J
 - Permissioned participation does not automatically mean confidential transaction data.
 - Record limitations and unknowns alongside positive findings.
 - Never commit API keys, private keys, credentials, or sensitive personal data.
+
+
+### Rayls production-boundary update — 2026-12-17
+- The reference PNH Governance API registers `/audit/*` and `/flagged` without app-level JWT authentication; current Rayls docs say these endpoints return decrypted details and must remain on the operator network or behind an authentication gateway. No named production ingress/gateway configuration has been inspected.
+- CTS gRPC uses mTLS/TLS 1.3, but the pinned server path has no visible per-RPC client-identity authorization; key-returning methods exist. Production client-certificate, service identity and network ACL controls remain unknown.
+- Rayls gnark API epoch 2 manifest records 18 circuits, two Phase 2 contributors, signed attestations and Drand rounds 33088141/33090682; the contracts repo records corresponding verifier releases. No ceremony verify command or live deployment verifier match has been executed.
+- Enygma Institutional's scoped-regulator product claim remains separate from the standard Private Network operator-wide audit model; the customer/deployment mapping is not independently verified.
