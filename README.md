@@ -17,6 +17,20 @@ Identify what each provider actually offers; distinguish provider, underlying so
 
 This is a research shortlist, not a claim that the providers are equivalent or that their institutional examples represent production deployment.
 
+
+## Secondary network/operator comparators — 2026-12-18
+
+The primary provider shortlist above remains **Rayls, Kaleido, and AvaCloud**. A separate review now records adjacent institutional networks and operators without treating them as equivalent vendors:
+
+- **SWIAT / RL1:** SWIAT is the Besu/EVM technology provider documented in the ECB's exploratory-work annex; RL1 is the member-owned cooperative network operator built on SWIAT's production-grade DLT base.
+- **Swift Shared Ledger:** Swift-operated EVM/Besu shared ledger, with early-adopter live use reported in September 2026; final settlement remains under bank control on existing rails.
+- **Fnality:** regulated wholesale settlement FMI. Besu appears in a 2021 technical statement, but the current EVM client is unverified.
+- **Partior:** Quorum is verified only for the 2022 Project Dunbar prototype; the current production client is unknown.
+- **Kinexys:** J.P. Morgan's 2024 whitepaper describes a Quorum-based, single-bank-operated platform; current topology/client is not reconfirmed.
+
+Detailed review, source index, classification boundaries and unresolved questions: [Additional institutional EVM networks — evidence review](evidence/derived/20261218T-additional-networks-review/review.md).
+
+
 ## Evidence-first rule
 Every material finding must trace to original source or artifact. Preserve raw JSON/API/RPC responses, original PDFs/source files, scripts, commands, logs, screenshots, derived CSV/JSON, and SHA-256 hashes. Never replace raw evidence with summaries. A re-fetch is a new run; do not overwrite an earlier capture.
 
@@ -31,7 +45,7 @@ Every material finding must trace to original source or artifact. Preserve raw J
 - `analysis/` — comparison matrix and open questions.
 - `publication/` — article outline, self-check, and eventual draft.
 
-## Current status — 2026-12-17
+## Current status — 2026-12-18
 - Workspace structure is initialized.
 - Initial official/institutional source screening is recorded for all three providers.
 - Sixteen Rayls Solidity, TypeScript, and test source files from a pinned upstream commit are preserved under `evidence/rayls/raw/20261217T-access-manager-source-review/`.
@@ -83,3 +97,5 @@ Every material finding must trace to original source or artifact. Preserve raw J
 - Enygma source reconciliation: the public account-based Institutional Payments package marks its audit subsystem design-only/not implemented and says its written design cannot provide scoped/revocable audit. The separate UTXO Retail Payments package implements per-user view-key escrow but is explicitly demo-only; its single-transaction and long-term audit sections remain TBD. The Enygma Institutional product page's scoped regulator claim is not mapped to a public implementation or named customer build.
 
 - Enygma audit model nuance: the public account-based package marks audit design-only/not implemented, but the separate no-network Institutional browser demo models bank-to-regulator pairwise channel-key disclosure with cryptographic substitutions. It demonstrates a pair-level selective-disclosure concept, not production time-window or single-transaction scope. Retail UTXO per-user escrow remains a separate demo-only variant.
+
+- Screened additional institutional EVM network/operator comparators in `evidence/derived/20261218T-additional-networks-review/review.md`; added source, provider, finding and open-question records. These additional sources remain SCREENED rather than raw-archived CAPTURED evidence.
