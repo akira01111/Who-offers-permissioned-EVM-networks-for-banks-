@@ -79,3 +79,15 @@
 - Remaining blockers: current RL1/SWIAT client and validator configuration; Swift admission/validator/privacy architecture; current Fnality/Partior/Kinexys execution clients and node roles; deployment-specific auditor and transaction-privacy evidence.
 - No PR, merge or main-branch update was performed.
 
+## Medium companion materials and follow-up source recheck — 18 Dec 2026
+
+- Added current Rayls topology finding `RAYLS-F022`: three permission models (private Sovereign, permissioned Private Network, permissionless Public Chain), with Reth/Axyl on Sovereign and Besu PoA Hub in the documented reference architecture.
+- Added `RAYLS-063` for the current Rayls Private Networks component/role documentation.
+- Qualified existing source `RL1-002`: RL1's current page lists 11 members and eight validators, but says the validators remain on SWIAT Network and migration to RL1 Network is intended; SWIAT GmbH is listed as technical operator and NatWest as joining soon.
+- Added `RL1-F002` for the member/validator/operator distinction and migration status. The provider register was also updated with this qualification.
+- Existing Núclea, Kaleido/BI, Oumla/EncryptedERC, Swift, Fnality, Partior and Kinexys findings were retained; duplicate findings were not created.
+- Created `publication/MEDIUM_COMPARISON_TABLE.md` as a separate comparison-table companion for the Medium article.
+- Created `publication/REPOSITORY_EVIDENCE_MAP.md` to link article sections to exact finding IDs, source records and derived/code review materials.
+- The article draft remains in the conversation and was not committed. Existing `ARTICLE_OUTLINE.md` and `SELF_CHECK.md` were retained.
+- Original sources marked SCREENED remain screened unless raw HTML/PDF binaries have separately been archived and checksummed.
+
