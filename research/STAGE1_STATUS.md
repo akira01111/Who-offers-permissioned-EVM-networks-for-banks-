@@ -56,3 +56,13 @@
 5. **Paladin deployment proof:** identify the selected Paladin domain in a named bank use case and its live notary, Pente group membership/endorsement policy, or Zeto arbiter variant/key custody.
 6. **AvaCloud/Oumla deployment proof:** establish Oumla L1 VM, L1 Operator/Validator Manager ownership, deployed Encrypted ERC/verifier addresses and versions, per-token auditor assignment/key custody, trusted-setup provenance, and structured-pilot status.
 7. **Evidence/publication readiness:** run full Enygma epoch 2 transcript verification in a compatible environment, verify the exact Drand BLS rounds and obtain deployment release/bytecode matching; identify an authorized source for a named private-network deployment (the public docs do not expose generic production RPC endpoints); archive the original Bank Indonesia report binary and remaining source captures where accessible; then run final adjudication, close or explicitly retain blockers, and draft the article only from supported claims.
+
+## Additional Kaleido evidence review — 18 Dec 2026
+
+- Added BI Project Garuda PoC findings KAL-F016–KAL-F019 covering node/account permissioning, Private Data Manager/mTLS and the event-subscription privacy limitation, QBFT trusted-validator threshold, and BI-authorized bootnode/genesis onboarding.
+- Added Kaleido BAF product capability finding KAL-F020 and plan-level consortium governance eligibility finding KAL-F023.
+- Reviewed the current Kaleido pricing matrix and recorded plan gates: Decentralized Consortium Networks are listed for Business/Enterprise; organization governance policies and validator customization are listed for Enterprise only.
+- Added historical Tether design findings KAL-F021/KAL-F022 separating the read-only Monitor Node/Notary state-integrity model from Sentry policy enforcement. These are historical design claims, not current bank deployment evidence or transaction-level auditor decryption.
+- Clarified KAL-F007 and KAL-F009 and updated the governance review, comparison matrix and open deployment questions.
+- Canonical source review note: `evidence/kaleido/derived/20261218T-canonical-source-review/source-review.md`.
+- Evidence boundary: original BI PDF and secondary-Codespace HTML captures have not yet been mirrored as raw binary artifacts into this canonical repository. New source records are marked SCREENED, not CAPTURED. No named bank's BAF configuration, purchased plan, current Tether deployment or transaction-level auditor key was inspected.
