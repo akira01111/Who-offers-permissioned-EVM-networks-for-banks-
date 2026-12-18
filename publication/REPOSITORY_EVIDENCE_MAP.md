@@ -3,7 +3,7 @@
 **Research branch:** `research/kaleido-evidence-integration-2026-12-18`  
 **Research question:** *Who offers permissioned EVM networks for banks?*
 
-Use this file to link article claims to the relevant repository evidence. The companion comparison table is maintained separately so Medium can link to it without embedding a wide Markdown table.
+Use this file to link article claims to the relevant repository evidence. The Medium companion tables are split into three standalone files: one for primary infrastructure providers, one for institutional network operators, and one for evidence classifications.
 
 ## Suggested links by article section
 
@@ -39,6 +39,9 @@ Use this file to link article claims to the relevant repository evidence. The co
 - Do not cite a source row marked SCREENED as though its raw binary/HTML file has necessarily been archived.
 - The full article draft is intentionally not stored in this repository. The draft stays in the conversation; this file is only a navigation guide for evidence.
 
-## Medium companion table
+## Medium companion tables
 
-[Permissioned EVM Networks for Banks — Evidence Comparison Table](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/publication/MEDIUM_COMPARISON_TABLE.md)
+- [Table 1 — Third-Party Infrastructure Providers](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/publication/TABLE_1_PRIMARY_INFRASTRUCTURE_PROVIDERS.md)
+- [Table 2 — Institutional Networks and Operators](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/publication/TABLE_2_INSTITUTIONAL_NETWORKS_AND_OPERATORS.md)
+- [Table 3 — Evidence Status Key](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/publication/TABLE_3_EVIDENCE_STATUS_KEY.md)
+- [Index to all three tables](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/publication/MEDIUM_COMPARISON_TABLE.md)
