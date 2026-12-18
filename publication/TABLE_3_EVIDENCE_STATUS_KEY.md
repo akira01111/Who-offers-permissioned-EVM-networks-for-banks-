@@ -28,9 +28,9 @@ This key explains how claims in the research are classified. The classifications
 
 ## Repository records
 
-- [Findings Register](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/research/FINDINGS_REGISTER.csv)
-- [Source Register](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/sources/SOURCE_REGISTER.csv)
-- [Provider Register](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/research/PROVIDER_REGISTER.csv)
-- [Comparison Matrix](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/analysis/COMPARISON_MATRIX.csv)
+- [Findings Register](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/research/FINDINGS_REGISTER.csv)
+- [Source Register](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/sources/SOURCE_REGISTER.csv)
+- [Provider Register](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/research/PROVIDER_REGISTER.csv)
+- [Comparison Matrix](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/analysis/COMPARISON_MATRIX.csv)
 
 **Important:** A source marked `SCREENED` has been reviewed and entered in the source register, but its raw HTML/PDF binary may not yet be archived. A source marked `CAPTURED` should be accompanied by the corresponding archived artifact or evidence record.
