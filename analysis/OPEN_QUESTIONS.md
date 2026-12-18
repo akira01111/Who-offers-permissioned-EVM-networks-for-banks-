@@ -32,6 +32,17 @@ Unresolved questions are not findings. Close them only with evidence.
 - Pente's pinned source says its current endorsement threshold is 100%. What transaction timeout, outage recovery, member replacement and continuity process applies when one group member cannot endorse?
 - Does any newer Paladin release or non-Pente domain offer M-of-N endorsement, and how does that differ from the Pente implementation inspected at the Dec 15, 2026 main commit?
 
+
+### Additional Kaleido evidence questions (18 Dec 2026)
+- Which purchased plan does each named bank use? The current pricing matrix gates Decentralized Consortium Networks to Business/Enterprise and organization-governance policies plus validator customization to Enterprise.
+- What are the exact current admission-vote quorum, veto/appeal rights and validator-change rules? Does a current deployment still use the 2018 announcement's private-chain voting policy and Ethereum anchoring, or is that historical only?
+- Is BAF deployed for a named bank tenant? Is it the same component as EVM Gateway, a separate service or an adjacent layer? Obtain a redacted configuration for OIDC/IAM, JWT claims, RPC endpoint/namespace rules, privileged management APIs and per-connection signing-key policies.
+- For the BI PoC, how were event subscriptions permissioned or filtered after BI observed that encrypted transaction details could still be seen through event subscriptions? Do not assume the PDM transport itself resolved this exposure.
+- Is the historical Tether Monitor Node/Notary/Sentry design still supported or deployed? Can a current product release/architecture map these components to a named customer?
+- What data can a Monitor Node actually inspect in a selected Paladin domain? The Tether paper documents state-integrity observation, not a transaction-level regulator decryption key.
+- If a current regulator/auditor role exists, who appoints it, what keys/data scope does it hold, how are disclosures authorized, and can access be revoked?
+- Archive the original BI PDF and secondary-Codespace HTML captures into this canonical repository with SHA-256 values. The current source review records URLs and page references but does not claim those raw bytes are present here.
+
 ## AvaCloud
 - For Oumla, which entity holds the L1 Operator control keys and Validator Manager owner wallet? Are these roles held by Oumla, AvaCloud or another custodian?
 - Which validators are AvaCloud-managed versus third-party, and what customer approval/support process applies to changing the original validator set?
