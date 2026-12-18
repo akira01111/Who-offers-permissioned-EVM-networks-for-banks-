@@ -66,3 +66,16 @@
 - Clarified KAL-F007 and KAL-F009 and updated the governance review, comparison matrix and open deployment questions.
 - Canonical source review note: `evidence/kaleido/derived/20261218T-canonical-source-review/source-review.md`.
 - Evidence boundary: original BI PDF and secondary-Codespace HTML captures have not yet been mirrored as raw binary artifacts into this canonical repository. New source records are marked SCREENED, not CAPTURED. No named bank's BAF configuration, purchased plan, current Tether deployment or transaction-level auditor key was inspected.
+
+## Additional-network screening — 18 Dec 2026
+
+- Screened official and institutional sources for SWIAT/RL1, Swift Shared Ledger, Fnality, Partior and Kinexys; source records added as `SCREENED`, not `CAPTURED`.
+- Added SWIAT/RL1 and Swift as secondary permissioned EVM network/operator comparators. SWIAT is recorded separately as a software/technology provider; RL1 as the member-owned cooperative network operator.
+- Fnality is retained as a regulated wholesale DLT/FMI comparator. Its Besu statement is historical (2021); current EVM/client status remains UNKNOWN despite current regulatory/operational evidence for Sterling FnPS.
+- Partior's Quorum evidence is limited to the 2022 Project Dunbar prototype; later payment activity does not disclose the current production client.
+- Kinexys Quorum evidence is limited to J.P. Morgan's 2024 whitepaper snapshot; the whitepaper described a single-bank-controlled node model and a future direction for client-hosted nodes.
+- Added Besu maintainer context: Tessera privacy and smart-contract-based permissioning have been removed from current Besu; local permissioning and permissioning plugins remain. Do not state that Besu has no permissioning at all.
+- Main three-provider comparison matrix was intentionally left unchanged. The additional network/operator assessment is kept in `evidence/derived/20261218T-additional-networks-review/review.md` to prevent category mixing.
+- Remaining blockers: current RL1/SWIAT client and validator configuration; Swift admission/validator/privacy architecture; current Fnality/Partior/Kinexys execution clients and node roles; deployment-specific auditor and transaction-privacy evidence.
+- No PR, merge or main-branch update was performed.
+
