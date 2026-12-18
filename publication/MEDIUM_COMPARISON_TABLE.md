@@ -13,8 +13,8 @@ The comparison is intentionally split into three independent files so each table
 
 ## Suggested wording for Medium
 
-- Primary providers: “See [Table 1 — Third-Party Infrastructure Providers](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/publication/TABLE_1_PRIMARY_INFRASTRUCTURE_PROVIDERS.md) for a side-by-side comparison of architecture, institutional evidence and remaining deployment gaps.”
-- Institutional networks: “The distinction between technology providers and network operators is summarised in [Table 2 — Institutional Networks and Operators](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/publication/TABLE_2_INSTITUTIONAL_NETWORKS_AND_OPERATORS.md).”
-- Evidence methodology: “The classifications used throughout this review are explained in [Table 3 — Evidence Status Key](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/publication/TABLE_3_EVIDENCE_STATUS_KEY.md).”
+- Primary providers: “See [Table 1 — Third-Party Infrastructure Providers](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/publication/TABLE_1_PRIMARY_INFRASTRUCTURE_PROVIDERS.md) for a side-by-side comparison of architecture, institutional evidence and remaining deployment gaps.”
+- Institutional networks: “The distinction between technology providers and network operators is summarised in [Table 2 — Institutional Networks and Operators](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/publication/TABLE_2_INSTITUTIONAL_NETWORKS_AND_OPERATORS.md).”
+- Evidence methodology: “The classifications used throughout this review are explained in [Table 3 — Evidence Status Key](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/publication/TABLE_3_EVIDENCE_STATUS_KEY.md).”
 
 The article draft itself remains in the conversation and is not stored in this repository.
