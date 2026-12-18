@@ -16,12 +16,12 @@ These entities are relevant to institutional EVM infrastructure, but they are no
 
 ## Evidence links
 
-- **SWIAT:** [SWIAT-F001](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/research/FINDINGS_REGISTER.csv#L71)
-- **RL1:** [RL1-F001](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/research/FINDINGS_REGISTER.csv#L72) · [RL1-F002 — validator migration qualification](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/research/FINDINGS_REGISTER.csv#L80)
-- **Swift:** [SWIFT-F001](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/research/FINDINGS_REGISTER.csv#L73)
-- **Fnality:** [FNL-F001/F002](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/research/FINDINGS_REGISTER.csv#L74)
-- **Partior:** [PARTIOR-F001/F002](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/research/FINDINGS_REGISTER.csv#L76)
-- **Kinexys:** [KIN-F001](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/research/FINDINGS_REGISTER.csv#L78)
-- [Full additional-network source review](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/evidence/derived/20261218T-additional-networks-review/review.md)
+- **SWIAT:** [SWIAT-F001](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/research/FINDINGS_REGISTER.csv#L71)
+- **RL1:** [RL1-F001](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/research/FINDINGS_REGISTER.csv#L72) · [RL1-F002 — validator migration qualification](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/research/FINDINGS_REGISTER.csv#L80)
+- **Swift:** [SWIFT-F001](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/research/FINDINGS_REGISTER.csv#L73)
+- **Fnality:** [FNL-F001/F002](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/research/FINDINGS_REGISTER.csv#L74)
+- **Partior:** [PARTIOR-F001/F002](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/research/FINDINGS_REGISTER.csv#L76)
+- **Kinexys:** [KIN-F001](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/research/FINDINGS_REGISTER.csv#L78)
+- [Full additional-network source review](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/evidence/derived/20261218T-additional-networks-review/review.md)
 
 **Archive note:** The table summarizes screened sources, not a live audit of validator nodes, production contracts, or transaction settlement.
