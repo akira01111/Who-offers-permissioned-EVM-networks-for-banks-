@@ -56,3 +56,48 @@
 5. **Paladin deployment proof:** identify the selected Paladin domain in a named bank use case and its live notary, Pente group membership/endorsement policy, or Zeto arbiter variant/key custody.
 6. **AvaCloud/Oumla deployment proof:** establish Oumla L1 VM, L1 Operator/Validator Manager ownership, deployed Encrypted ERC/verifier addresses and versions, per-token auditor assignment/key custody, trusted-setup provenance, and structured-pilot status.
 7. **Evidence/publication readiness:** run full Enygma epoch 2 transcript verification in a compatible environment, verify the exact Drand BLS rounds and obtain deployment release/bytecode matching; identify an authorized source for a named private-network deployment (the public docs do not expose generic production RPC endpoints); archive the original Bank Indonesia report binary and remaining source captures where accessible; then run final adjudication, close or explicitly retain blockers, and draft the article only from supported claims.
+
+## Additional Kaleido evidence review — 18 Dec 2026
+
+- Added BI Project Garuda PoC findings KAL-F016–KAL-F019 covering node/account permissioning, Private Data Manager/mTLS and the event-subscription privacy limitation, QBFT trusted-validator threshold, and BI-authorized bootnode/genesis onboarding.
+- Added Kaleido BAF product capability finding KAL-F020 and plan-level consortium governance eligibility finding KAL-F023.
+- Reviewed the current Kaleido pricing matrix and recorded plan gates: Decentralized Consortium Networks are listed for Business/Enterprise; organization governance policies and validator customization are listed for Enterprise only.
+- Added historical Tether design findings KAL-F021/KAL-F022 separating the read-only Monitor Node/Notary state-integrity model from Sentry policy enforcement. These are historical design claims, not current bank deployment evidence or transaction-level auditor decryption.
+- Clarified KAL-F007 and KAL-F009 and updated the governance review, comparison matrix and open deployment questions.
+- Canonical source review note: `evidence/kaleido/derived/20261218T-canonical-source-review/source-review.md`.
+- Evidence boundary: original BI PDF and secondary-Codespace HTML captures have not yet been mirrored as raw binary artifacts into this canonical repository. New source records are marked SCREENED, not CAPTURED. No named bank's BAF configuration, purchased plan, current Tether deployment or transaction-level auditor key was inspected.
+
+## Additional-network screening — 18 Dec 2026
+
+- Screened official and institutional sources for SWIAT/RL1, Swift Shared Ledger, Fnality, Partior and Kinexys; source records added as `SCREENED`, not `CAPTURED`.
+- Added SWIAT/RL1 and Swift as secondary permissioned EVM network/operator comparators. SWIAT is recorded separately as a software/technology provider; RL1 as the member-owned cooperative network operator.
+- Fnality is retained as a regulated wholesale DLT/FMI comparator. Its Besu statement is historical (2021); current EVM/client status remains UNKNOWN despite current regulatory/operational evidence for Sterling FnPS.
+- Partior's Quorum evidence is limited to the 2022 Project Dunbar prototype; later payment activity does not disclose the current production client.
+- Kinexys Quorum evidence is limited to J.P. Morgan's 2024 whitepaper snapshot; the whitepaper described a single-bank-controlled node model and a future direction for client-hosted nodes.
+- Added Besu maintainer context: Tessera privacy and smart-contract-based permissioning have been removed from current Besu; local permissioning and permissioning plugins remain. Do not state that Besu has no permissioning at all.
+- Main three-provider comparison matrix was intentionally left unchanged. The additional network/operator assessment is kept in `evidence/derived/20261218T-additional-networks-review/review.md` to prevent category mixing.
+- Remaining blockers: current RL1/SWIAT client and validator configuration; Swift admission/validator/privacy architecture; current Fnality/Partior/Kinexys execution clients and node roles; deployment-specific auditor and transaction-privacy evidence.
+- No PR, merge or main-branch update was performed.
+
+## Medium companion materials and follow-up source recheck — 18 Dec 2026
+
+- Added current Rayls topology finding `RAYLS-F022`: three permission models (private Sovereign, permissioned Private Network, permissionless Public Chain), with Reth/Axyl on Sovereign and Besu PoA Hub in the documented reference architecture.
+- Added `RAYLS-063` for the current Rayls Private Networks component/role documentation.
+- Qualified existing source `RL1-002`: RL1's current page lists 11 members and eight validators, but says the validators remain on SWIAT Network and migration to RL1 Network is intended; SWIAT GmbH is listed as technical operator and NatWest as joining soon.
+- Added `RL1-F002` for the member/validator/operator distinction and migration status. The provider register was also updated with this qualification.
+- Existing Núclea, Kaleido/BI, Oumla/EncryptedERC, Swift, Fnality, Partior and Kinexys findings were retained; duplicate findings were not created.
+- Created `publication/MEDIUM_COMPARISON_TABLE.md` as a separate comparison-table companion for the Medium article.
+- Created `publication/REPOSITORY_EVIDENCE_MAP.md` to link article sections to exact finding IDs, source records and derived/code review materials.
+- The article draft remains in the conversation and was not committed. Existing `ARTICLE_OUTLINE.md` and `SELF_CHECK.md` were retained.
+- Original sources marked SCREENED remain screened unless raw HTML/PDF binaries have separately been archived and checksummed.
+
+## Medium companion tables split — 18 Dec 2026
+
+- Split the former combined comparison document into three independent files:
+  - `publication/TABLE_1_PRIMARY_INFRASTRUCTURE_PROVIDERS.md`
+  - `publication/TABLE_2_INSTITUTIONAL_NETWORKS_AND_OPERATORS.md`
+  - `publication/TABLE_3_EVIDENCE_STATUS_KEY.md`
+- Converted `publication/MEDIUM_COMPARISON_TABLE.md` into an index linking to the three files; it no longer contains the merged tables.
+- Updated `publication/REPOSITORY_EVIDENCE_MAP.md` and README links.
+- The article draft remains in the conversation only; no article draft was added to GitHub.
+

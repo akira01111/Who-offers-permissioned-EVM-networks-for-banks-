@@ -32,6 +32,17 @@ Unresolved questions are not findings. Close them only with evidence.
 - Pente's pinned source says its current endorsement threshold is 100%. What transaction timeout, outage recovery, member replacement and continuity process applies when one group member cannot endorse?
 - Does any newer Paladin release or non-Pente domain offer M-of-N endorsement, and how does that differ from the Pente implementation inspected at the Dec 15, 2026 main commit?
 
+
+### Additional Kaleido evidence questions (18 Dec 2026)
+- Which purchased plan does each named bank use? The current pricing matrix gates Decentralized Consortium Networks to Business/Enterprise and organization-governance policies plus validator customization to Enterprise.
+- What are the exact current admission-vote quorum, veto/appeal rights and validator-change rules? Does a current deployment still use the 2018 announcement's private-chain voting policy and Ethereum anchoring, or is that historical only?
+- Is BAF deployed for a named bank tenant? Is it the same component as EVM Gateway, a separate service or an adjacent layer? Obtain a redacted configuration for OIDC/IAM, JWT claims, RPC endpoint/namespace rules, privileged management APIs and per-connection signing-key policies.
+- For the BI PoC, how were event subscriptions permissioned or filtered after BI observed that encrypted transaction details could still be seen through event subscriptions? Do not assume the PDM transport itself resolved this exposure.
+- Is the historical Tether Monitor Node/Notary/Sentry design still supported or deployed? Can a current product release/architecture map these components to a named customer?
+- What data can a Monitor Node actually inspect in a selected Paladin domain? The Tether paper documents state-integrity observation, not a transaction-level regulator decryption key.
+- If a current regulator/auditor role exists, who appoints it, what keys/data scope does it hold, how are disclosures authorized, and can access be revoked?
+- Archive the original BI PDF and secondary-Codespace HTML captures into this canonical repository with SHA-256 values. The current source review records URLs and page references but does not claim those raw bytes are present here.
+
 ## AvaCloud
 - For Oumla, which entity holds the L1 Operator control keys and Validator Manager owner wallet? Are these roles held by Oumla, AvaCloud or another custodian?
 - Which validators are AvaCloud-managed versus third-party, and what customer approval/support process applies to changing the original validator set?
@@ -139,3 +150,47 @@ Unresolved questions are not findings. Close them only with evidence.
 - Does production regulator visibility scope by pairwise bank channel, individual user/account, time period, or transaction? The public demo verifies a bank-pair channel only; it does not demonstrate time-window or individual-transaction key scope.
 - Which production code/build implements the real ML-KEM-768 delegation and production Poseidon/BN254/Groth16 path? The browser demo explicitly substitutes these components and has no network access.
 - Can a named production customer provide a non-secret release identifier, key-disclosure lifecycle diagram, deployed contract/verifier addresses and evidence of key rotation/revocation? Distinguish key revocation from a regulator already having recovered a full view key.
+
+## Additional networks and operators — 18 Dec 2026
+
+### RL1 / SWIAT
+- What exact execution client, Besu version, consensus configuration and chain release are running on the current RL1 network after its July 2026 cooperative launch?
+- Does the RL1 production network preserve the exact SWIAT Besu/PoA configuration described in the ECB's 2025 exploratory-work annex, or has it been upgraded/reconfigured?
+- Which organizations operate the eight validators currently listed on RL1's public site, and how are validator admission, removal, upgrades and emergency powers governed?
+- Which of the 11 listed members have production node access, and which participate only through applications or other access points? Do not infer validator operation from cooperative membership.
+- What transaction privacy, regulator/auditor access, identity, key custody and data-retention controls are implemented in the current RL1 network?
+
+### Swift Shared Ledger
+- What is the exact Besu version, consensus engine, validator topology, node operator allocation and production deployment architecture?
+- What are the formal admission, participant eligibility, suspension and removal rules for institutions joining the ledger?
+- Do participating banks run ledger nodes/validators, or do they connect through bank environments, gateways or APIs? The initial cohort is not proof of validator roles.
+- What transaction-level data can Swift, participants, node operators and regulators see? Is there any independent auditor view or scoped disclosure?
+- Which exact funding/settlement rail completes the cash leg for each live use case, and what is recorded on the ledger versus on existing systems?
+
+### Fnality
+- What execution client, EVM compatibility level, consensus engine and client version are used by the current Sterling FnPS after the 2021 Besu/Adhara statement?
+- Does the current production stack still use Hyperledger Besu, or has the execution/consensus architecture changed?
+- What are the participant node responsibilities, key custody boundaries, regulator access model and operational limits currently in force?
+
+### Partior
+- Which execution client, smart-contract runtime and consensus engine does the current production Partior platform use?
+- Has the platform retained Quorum/EVM since the 2022 Project Dunbar prototype, or moved to another architecture?
+- Which banks operate validators/full nodes, and which participate through API/gateway connections?
+- What are the current network privacy, auditor/regulator visibility and key-custody arrangements?
+
+### Kinexys Digital Payments
+- Does the current 2026 Kinexys Digital Payments platform still use Quorum, or has its execution stack changed?
+- Has the 2024 plan to externalize nodes been implemented, and can any non-J.P. Morgan bank operate a consensus node on the core network?
+- What are the current node operator, governance, participant admission and transaction-audit boundaries?
+- Keep the product classified as a bank-operated platform unless primary evidence shows it is offered to third-party banks as reusable infrastructure.
+
+## RL1 — validator migration and operating model (18 Dec 2026)
+- RL1's current website lists eight validators but footnotes that they are still on the SWIAT Network and that migration to RL1 Network is intended. What is the actual migration schedule and has any validator migrated since the page was last updated?
+- Which legal entities operate each of the eight listed validator nodes, and which are technical operators acting for members rather than member-owned validators?
+- What is the exact execution-client version, consensus implementation and chain configuration after migration to RL1 Network?
+- Which of the 11 cooperative members operate validators, use application/API access only, or participate through another institution? Do not infer validator roles from membership.
+
+## Rayls — named-customer architecture mapping (18 Dec 2026)
+- Rayls' current reference architecture separates institution-run Sovereign chains (Axyl node, Reth execution), the operator-run Private Network Hub (Besu PoA), and the permissionless Public Chain. Which exact Hub/Sovereign clients and release versions are used on Núclea Chain?
+- Can Núclea confirm the product topology, chain IDs, validators, operator responsibilities, and whether it operates a full multi-institution Private Network or a customer-specific Sovereign environment?
+

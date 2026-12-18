@@ -30,15 +30,55 @@ There is a product-scope issue to preserve: Enygma Institutional marketing says 
 
 ## Kaleido
 
-Kaleido combines managed Besu infrastructure with consortium membership and platform governance tools. Its product page says existing members can vote on new participants. The API describes decentralized governance, org-scoped resources and delegated permissions such as environment management, inviting organizations and creating signers. The public sources reviewed do not specify voting quorum, veto rights or whether the votes are executed on-chain.
+Kaleido combines managed Besu infrastructure, consortium membership/governance tools and the Paladin programmable EVM privacy stack. The evidence must be separated by layer and deployment status.
 
-There is a current status distinction for Project Garuda. Bank Indonesia independently confirms the 2024 immediate-state PoC tested Corda and Kaleido-supported Besu, and its current Project Garuda page explicitly says the tested technologies do not commit BI to reuse either platform in later phases. Kaleido's current customer story separately claims BI is running an industry sandbox with a dozen commercial banks built on cash-ledger flows. The BI source reviewed does not independently confirm that newer sandbox or its underlying technology. Keep it as a Kaleido claim until BI confirms the sandbox and whether it reuses Besu/Kaleido.
+### Consortium membership and plan eligibility
 
-Kaleido also describes an EVM Gateway that authenticates applications and enforces permissions on RPC calls, while the platform manages node provisioning and lifecycle. These are platform/API and operations controls; they are not evidence by themselves of protocol-level transaction-sender allowlists or transaction-data confidentiality.
+Kaleido's Permissioned Chains product says existing consortium members can vote on new participants. The Platform API documents organization-scoped resources and delegated permissions such as `manage_envs`, `invite_orgs` and `create_signers`. The current public pricing matrix adds a material plan restriction:
 
-A material additional capability is Paladin. Paladin is an open-source LF Decentralized Trust project; Kaleido says it was an original creator and is a lead maintainer, and that Paladin is integrated with the Kaleido platform. Pinned Paladin documentation describes three layers: a base EVM ledger, off-chain private state/transaction management, and privacy-group/private-EVM execution. It supports ZKP verification and trusted notary/endorsement models. In Pente, members of a privacy group endorse transitions, while the base ledger records commitments and enforces finalization. The pinned Pente implementation source at commit `67b3c0cf35193a4baa56995d4d843f531d35beb9` explicitly states its current endorsement threshold is 100% and includes all group members in the required endorser set. This is a Pente-specific source observation, not a universal statement about every Paladin domain. It creates a potential liveness dependency on every member, with recovery behavior still unknown.
+| Feature | Starter | Developer | Business | Enterprise |
+|---|---:|---:|---:|---:|
+| Decentralized Consortium Networks | No | No | Yes | Yes |
+| Manage Governance Policies by Org | No | No | No | Yes |
+| Customize the Network Validators | No | No | No | Yes |
 
-**Interpretation:** Kaleido should not be assessed only as a Besu hosting platform. Its differentiated offering includes consortium management and a programmable EVM privacy stack. However, a Paladin privacy-group participant or notary is not automatically an independent regulator/auditor. The exact privacy group, notary trust, private-state operators, 100% endorsement liveness/recovery behavior and audit model need deployment evidence.
+The feature matrix is vendor-published plan eligibility, not proof of which plan a named bank bought or what is activated in its tenant. The public sources still do not specify the current voting quorum, veto rights, appeal process or exact implementation of the vote.
+
+Kaleido's May 15, 2018 launch announcement historically described new-member onboarding through a voting policy enforced on the private chain, with decision signatures and timestamps anchored to Ethereum mainnet. It does not state a numeric threshold or prove that this exact design is the current implementation.
+
+### Project Garuda: independent PoC and its technical limits
+
+Bank Indonesia's December 2024 Project Garuda report independently confirms testing of Kaleido-supported Hyperledger Besu. The report provides concrete detail:
+- On printed page 16, BI says the Besu bootnode is under BI's authority and describes new-node onboarding using a genesis file owned by the bootnode.
+- On printed page 17 and page 33, BI describes QBFT as PoA with trusted validators predetermined by the central bank; more than two-thirds of trusted validators not assigned to block creation must sign before a block is added.
+- On printed page 35, BI distinguishes node-based permissioning from account-based permissioning. Node connection is controlled through local node whitelists; account roles are governed by on-chain smart contracts. The Private Data Manager connects to the private-transaction network using mutual TLS.
+- On printed pages 36–37, BI says event subscriptions could still expose details of encrypted transactions, causing the tested encrypted-data/PDM model to fail its first privacy criterion.
+
+The report also describes Confidential UTXO with a Notary as implemented/explored within the PoC and ZKP as a further-exploration approach. None of this is evidence of a production BI network. BI independently documents the 2024 PoC but does not thereby confirm Kaleido's separate later industry-sandbox claim or a commitment to reuse the PoC stack.
+
+### Application and RPC authorization: EVM Gateway and BAF
+
+Kaleido's infrastructure article describes an EVM Gateway that authenticates applications and enforces permissions on RPC calls. A separate Blockchain Application Firewall (BAF) product page describes OIDC/IAM integration, OAuth-based authentication, JWT-backed permissions, per-JSON-RPC endpoint or namespace rules, restrictions on privileged management APIs, and static or JWT-derived signing-key authorization.
+
+Both descriptions concern application/RPC access boundaries. The reviewed public evidence does not establish whether BAF and EVM Gateway are the same component, separate services or adjacent product layers. Neither description by itself proves an on-chain transaction-sender allowlist or confidential transaction payloads. No named bank BAF configuration or signing-key policy was inspected.
+
+### Paladin privacy and oversight models
+
+Paladin remains an open-source LF Decentralized Trust project with Kaleido's claimed creator/lead-maintainer role and native platform integration. Its domains have different trust/visibility models:
+- **Noto:** a designated notary validates and submits transactions and has full visibility into token balances/transfers; this is a transaction-path trust role, not automatically an independent read-only regulator.
+- **Pente:** private EVM state is visible to privacy-group members. At the pinned implementation commit, all privacy-group members are in the endorsement set and the source comment states a 100% endorsement threshold. This is a Pente-specific source observation, not universal across Paladin domains.
+- **Zeto:** standard ZK patterns do not require a trusted co-signer, while a specific non-repudiation variant encrypts an ownership/transfer envelope to an owner-selected arbiter key. This is variant-specific and does not prove a regulator controls the key.
+
+### Historical Tether monitor/notary/sentry design
+
+A Kaleido-hosted historical paper by Azeem Ahmed and Jim Zhang describes a **read-only Monitor Node** within a permissioned network, operated by an auditor or platform provider, and an Ethereum-mainnet Arbitrator contract that stores chain-state commitments. An optional **Notary** checks state agreement, emits signed discrepancy announcements and exposes block/hash-proof verification APIs. The paper says an auditor may subscribe to Notary announcements.
+
+The paper describes **Sentry** separately as a real-time analytics and network-policy enforcement service that can take actions such as pausing an environment or notifying administrators, with actions recorded on mainnet. Sentry is not the auditor.
+
+This is a historical state-integrity oversight design. It is not evidence that the Monitor Node decrypts private transaction payloads, provides a scoped regulatory view key, remains a current Kaleido feature, or was deployed for a named bank.
+
+**Interpretation:** Kaleido's evidenced offering is broader than managed Besu hosting: it includes tiered consortium governance, application/RPC controls and a programmable EVM privacy stack. But the BI case is a PoC, BAF/Gateway evidence is product-level, and Tether is historical design material. A bank-grade conclusion still needs a named deployment's purchased plan, voting policy, gateway/BAF configuration, selected Paladin domain, key custody and any actual auditor/regulator disclosure model.
+
 
 ## Ava Labs / AvaCloud
 
