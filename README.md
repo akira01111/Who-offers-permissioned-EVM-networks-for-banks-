@@ -200,13 +200,12 @@ The complete Medium article draft is intentionally maintained outside this repos
 
 ## Current project status — 18 December 2026
 
-- Primary provider research and initial cross-provider comparison are documented.
-- Additional institutional network/operator review and follow-up source rechecks are recorded in the research branch.
+- Primary provider research, cross-provider comparison, and additional institutional network/operator reviews are documented in the repository.
+- Findings, source records, and evidence reviews remain traceable through their registers and commit history.
 - Three separate Medium companion tables and a repository evidence map are prepared.
 - Research findings remain traceable through provider, source, and findings registers.
-- The article draft is being finalized separately from the evidence repository.
+- The full article draft is maintained separately from the evidence repository; it is not presented as a committed or published artifact.
 - Discord Self-check has not yet been completed on the final article draft.
-- The research branch has not yet been merged into `main`.
 
 ## Integrity rules
 
