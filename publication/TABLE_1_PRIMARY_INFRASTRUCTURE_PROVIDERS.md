@@ -14,18 +14,18 @@ This table compares the three primary infrastructure providers. Product capabili
 ## Evidence links
 
 **Rayls**
-- [Architecture finding — RAYLS-F022](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/research/FINDINGS_REGISTER.csv#L79)
-- [Núclea attribution — RAYLS-F013](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/research/FINDINGS_REGISTER.csv#L45)
-- [Enygma Institutional evidence boundary — RAYLS-F020](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/research/FINDINGS_REGISTER.csv#L61)
-- [Núclea source review](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/evidence/rayls/raw/20261217T-nuclea-chain-attribution-review/source-extracts.md)
-- [Enygma implementation review](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/evidence/rayls/raw/20261217T-enygma-audit-implementation-review/source-extracts.md)
+- [Architecture finding — RAYLS-F022](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/research/FINDINGS_REGISTER.csv#L79)
+- [Núclea attribution — RAYLS-F013](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/research/FINDINGS_REGISTER.csv#L45)
+- [Enygma Institutional evidence boundary — RAYLS-F020](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/research/FINDINGS_REGISTER.csv#L61)
+- [Núclea source review](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/evidence/rayls/raw/20261217T-nuclea-chain-attribution-review/source-extracts.md)
+- [Enygma implementation review](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/evidence/rayls/raw/20261217T-enygma-audit-implementation-review/source-extracts.md)
 
 **Kaleido**
-- [BI PoC findings — KAL-F016 onwards](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/research/FINDINGS_REGISTER.csv#L63)
-- [Canonical Kaleido source review](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/evidence/kaleido/derived/20261218T-canonical-source-review/source-review.md)
+- [BI PoC findings — KAL-F016 onwards](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/research/FINDINGS_REGISTER.csv#L63)
+- [Canonical Kaleido source review](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/evidence/kaleido/derived/20261218T-canonical-source-review/source-review.md)
 
 **AvaCloud**
-- [Oumla and ICMA findings — AVA-F014 onwards](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/research/FINDINGS_REGISTER.csv#L42)
-- [EncryptedERC source review](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/research/kaleido-evidence-integration-2026-12-18/evidence/avacloud/raw/20261217T-encrypted-erc-auditor-and-verifier-review/source-extracts.md)
+- [Oumla and ICMA findings — AVA-F014 onwards](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/research/FINDINGS_REGISTER.csv#L42)
+- [EncryptedERC source review](https://github.com/akira01111/Who-offers-permissioned-EVM-networks-for-banks-/blob/main/evidence/avacloud/raw/20261217T-encrypted-erc-auditor-and-verifier-review/source-extracts.md)
 
 **Archive note:** Links to source-register entries or derived reviews do not imply that every referenced HTML/PDF binary is archived. Source records marked `SCREENED` have been reviewed but may not have a raw artifact in the repository.
