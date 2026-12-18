@@ -102,7 +102,10 @@ Every material finding must trace to original source or artifact. Preserve raw J
 
 ## Medium companion materials — 2026-12-18
 
-- [Evidence comparison table for Medium](publication/MEDIUM_COMPARISON_TABLE.md) — primary providers and secondary network operators separated by role, architecture, institutional evidence and remaining unknowns.
+- [Table 1 — Third-party infrastructure providers](publication/TABLE_1_PRIMARY_INFRASTRUCTURE_PROVIDERS.md).
+- [Table 2 — Institutional networks and operators](publication/TABLE_2_INSTITUTIONAL_NETWORKS_AND_OPERATORS.md).
+- [Table 3 — Evidence status key](publication/TABLE_3_EVIDENCE_STATUS_KEY.md).
+- [Index to the three Medium companion tables](publication/MEDIUM_COMPARISON_TABLE.md).
 - [Repository evidence map](publication/REPOSITORY_EVIDENCE_MAP.md) — direct links from article discussions to finding IDs, source records, provider reviews and code inspections.
 - The complete article draft is intentionally kept in the ChatGPT conversation, not committed to this repository.
 - Follow-up source recheck: `evidence/derived/20261218T-followup-source-recheck/recheck.md`; added findings `RAYLS-F022` and `RL1-F002`.
