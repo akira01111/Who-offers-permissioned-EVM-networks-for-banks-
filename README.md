@@ -1,6 +1,6 @@
 # Who offers permissioned EVM networks for banks?
 
-Among third-party providers, Rayls (Parfin), Kaleido, and AvaCloud (Ava Labs) are the three offerings assessed for banks seeking permissioned EVM infrastructure. SWIAT, RL1, Swift Shared Ledger, Fnality, Partior, and J.P. Morgan Kinexys are relevant institutional networks or bank-operated platforms rather than direct equivalents to those infrastructure vendors; Rayls' distinct fit is its institution-operated Sovereign EVM environments connected through permissioned Private Networks.
+Among third-party providers, Rayls (Parfin), Kaleido, and AvaCloud (Ava Labs) are the three offerings assessed for banks seeking permissioned EVM infrastructure. Other relevant names include SWIAT, RL1, Swift Shared Ledger, Fnality, Partior, and J.P. Morgan Kinexys, which are institutional networks, operators, or bank-operated platforms rather than direct equivalents to third-party infrastructure vendors. Rayls' distinct fit is its institution-operated Sovereign EVM environments connected through permissioned Private Networks.
 
 **Independent, evidence-led research into permissioned EVM infrastructure, institutional networks, governance, privacy, and auditability.**
 
