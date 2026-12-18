@@ -23,6 +23,18 @@ This review keeps three categories separate:
 | **Partior** | BIS verifies Quorum/EVM in the 2022 Project Dunbar prototype. No public source reviewed here identifies the production platform's current execution client in 2026. | Deutsche Bank announced its first euro cross-border payment over Partior with DBS on 25 September 2025. | Bank-consortium payments network/operator. | Mention as a live institutional network with historical EVM lineage; current EVM status remains UNKNOWN. |
 | **Kinexys Digital Payments** | J.P. Morgan's 2024 whitepaper says its blockchain components were built on Quorum, an EVM-compatible platform. | The same whitepaper says the platform was then deployed as a single-bank system, with all blockchain nodes controlled and hosted by J.P. Morgan; external node hosting was a future design direction. | Bank-operated deposit/payment platform. | Do not present as a third-party infrastructure vendor or multi-bank validator consortium. Treat Quorum as a 2024 architecture snapshot, not a verified 2026 deployment fact. |
 
+
+### Finding-register cross-references
+
+| Entity | Finding IDs |
+|---|---|
+| SWIAT | `SWIAT-F001` |
+| RL1 | `RL1-F001` |
+| Swift Shared Ledger | `SWIFT-F001` |
+| Fnality | `FNL-F001`, `FNL-F002` |
+| Partior | `PARTIOR-F001`, `PARTIOR-F002` |
+| Kinexys | `KIN-F001` |
+
 ## Source-by-source review
 
 ### SWIAT and RL1
