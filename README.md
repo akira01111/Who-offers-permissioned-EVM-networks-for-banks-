@@ -99,3 +99,11 @@ Every material finding must trace to original source or artifact. Preserve raw J
 - Enygma audit model nuance: the public account-based package marks audit design-only/not implemented, but the separate no-network Institutional browser demo models bank-to-regulator pairwise channel-key disclosure with cryptographic substitutions. It demonstrates a pair-level selective-disclosure concept, not production time-window or single-transaction scope. Retail UTXO per-user escrow remains a separate demo-only variant.
 
 - Screened additional institutional EVM network/operator comparators in `evidence/derived/20261218T-additional-networks-review/review.md`; added source, provider, finding and open-question records. These additional sources remain SCREENED rather than raw-archived CAPTURED evidence.
+
+## Medium companion materials — 2026-12-18
+
+- [Evidence comparison table for Medium](publication/MEDIUM_COMPARISON_TABLE.md) — primary providers and secondary network operators separated by role, architecture, institutional evidence and remaining unknowns.
+- [Repository evidence map](publication/REPOSITORY_EVIDENCE_MAP.md) — direct links from article discussions to finding IDs, source records, provider reviews and code inspections.
+- The complete article draft is intentionally kept in the ChatGPT conversation, not committed to this repository.
+- Follow-up source recheck: `evidence/derived/20261218T-followup-source-recheck/recheck.md`; added findings `RAYLS-F022` and `RL1-F002`.
+
