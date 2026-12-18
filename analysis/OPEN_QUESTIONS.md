@@ -150,3 +150,37 @@ Unresolved questions are not findings. Close them only with evidence.
 - Does production regulator visibility scope by pairwise bank channel, individual user/account, time period, or transaction? The public demo verifies a bank-pair channel only; it does not demonstrate time-window or individual-transaction key scope.
 - Which production code/build implements the real ML-KEM-768 delegation and production Poseidon/BN254/Groth16 path? The browser demo explicitly substitutes these components and has no network access.
 - Can a named production customer provide a non-secret release identifier, key-disclosure lifecycle diagram, deployed contract/verifier addresses and evidence of key rotation/revocation? Distinguish key revocation from a regulator already having recovered a full view key.
+
+## Additional networks and operators — 18 Dec 2026
+
+### RL1 / SWIAT
+- What exact execution client, Besu version, consensus configuration and chain release are running on the current RL1 network after its July 2026 cooperative launch?
+- Does the RL1 production network preserve the exact SWIAT Besu/PoA configuration described in the ECB's 2025 exploratory-work annex, or has it been upgraded/reconfigured?
+- Which organizations operate the eight validators currently listed on RL1's public site, and how are validator admission, removal, upgrades and emergency powers governed?
+- Which of the 11 listed members have production node access, and which participate only through applications or other access points? Do not infer validator operation from cooperative membership.
+- What transaction privacy, regulator/auditor access, identity, key custody and data-retention controls are implemented in the current RL1 network?
+
+### Swift Shared Ledger
+- What is the exact Besu version, consensus engine, validator topology, node operator allocation and production deployment architecture?
+- What are the formal admission, participant eligibility, suspension and removal rules for institutions joining the ledger?
+- Do participating banks run ledger nodes/validators, or do they connect through bank environments, gateways or APIs? The initial cohort is not proof of validator roles.
+- What transaction-level data can Swift, participants, node operators and regulators see? Is there any independent auditor view or scoped disclosure?
+- Which exact funding/settlement rail completes the cash leg for each live use case, and what is recorded on the ledger versus on existing systems?
+
+### Fnality
+- What execution client, EVM compatibility level, consensus engine and client version are used by the current Sterling FnPS after the 2021 Besu/Adhara statement?
+- Does the current production stack still use Hyperledger Besu, or has the execution/consensus architecture changed?
+- What are the participant node responsibilities, key custody boundaries, regulator access model and operational limits currently in force?
+
+### Partior
+- Which execution client, smart-contract runtime and consensus engine does the current production Partior platform use?
+- Has the platform retained Quorum/EVM since the 2022 Project Dunbar prototype, or moved to another architecture?
+- Which banks operate validators/full nodes, and which participate through API/gateway connections?
+- What are the current network privacy, auditor/regulator visibility and key-custody arrangements?
+
+### Kinexys Digital Payments
+- Does the current 2026 Kinexys Digital Payments platform still use Quorum, or has its execution stack changed?
+- Has the 2024 plan to externalize nodes been implemented, and can any non-J.P. Morgan bank operate a consensus node on the core network?
+- What are the current node operator, governance, participant admission and transaction-audit boundaries?
+- Keep the product classified as a bank-operated platform unless primary evidence shows it is offered to third-party banks as reusable infrastructure.
+
