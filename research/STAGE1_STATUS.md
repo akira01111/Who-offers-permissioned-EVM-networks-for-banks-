@@ -91,3 +91,13 @@
 - The article draft remains in the conversation and was not committed. Existing `ARTICLE_OUTLINE.md` and `SELF_CHECK.md` were retained.
 - Original sources marked SCREENED remain screened unless raw HTML/PDF binaries have separately been archived and checksummed.
 
+## Medium companion tables split — 18 Dec 2026
+
+- Split the former combined comparison document into three independent files:
+  - `publication/TABLE_1_PRIMARY_INFRASTRUCTURE_PROVIDERS.md`
+  - `publication/TABLE_2_INSTITUTIONAL_NETWORKS_AND_OPERATORS.md`
+  - `publication/TABLE_3_EVIDENCE_STATUS_KEY.md`
+- Converted `publication/MEDIUM_COMPARISON_TABLE.md` into an index linking to the three files; it no longer contains the merged tables.
+- Updated `publication/REPOSITORY_EVIDENCE_MAP.md` and README links.
+- The article draft remains in the conversation only; no article draft was added to GitHub.
+
