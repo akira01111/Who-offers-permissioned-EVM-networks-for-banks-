@@ -184,3 +184,13 @@ Unresolved questions are not findings. Close them only with evidence.
 - What are the current node operator, governance, participant admission and transaction-audit boundaries?
 - Keep the product classified as a bank-operated platform unless primary evidence shows it is offered to third-party banks as reusable infrastructure.
 
+## RL1 — validator migration and operating model (18 Dec 2026)
+- RL1's current website lists eight validators but footnotes that they are still on the SWIAT Network and that migration to RL1 Network is intended. What is the actual migration schedule and has any validator migrated since the page was last updated?
+- Which legal entities operate each of the eight listed validator nodes, and which are technical operators acting for members rather than member-owned validators?
+- What is the exact execution-client version, consensus implementation and chain configuration after migration to RL1 Network?
+- Which of the 11 cooperative members operate validators, use application/API access only, or participate through another institution? Do not infer validator roles from membership.
+
+## Rayls — named-customer architecture mapping (18 Dec 2026)
+- Rayls' current reference architecture separates institution-run Sovereign chains (Axyl node, Reth execution), the operator-run Private Network Hub (Besu PoA), and the permissionless Public Chain. Which exact Hub/Sovereign clients and release versions are used on Núclea Chain?
+- Can Núclea confirm the product topology, chain IDs, validators, operator responsibilities, and whether it operates a full multi-institution Private Network or a customer-specific Sovereign environment?
+
