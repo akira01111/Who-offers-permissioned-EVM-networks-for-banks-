@@ -18,6 +18,9 @@ Research cut-off: 18 December 2026
 14. Corrected Project Garuda page references and explicitly retained the source-archive limitation: the official BI PDF was reviewed, but its original PDF binary is not archived in this repository.
 15. The six individual research/package files were pushed to the canonical GitHub repository and verified on `main`; no ZIP archive was uploaded because the individual files are the canonical deliverables.
 
+16. Added an independent-review adjudication note covering Rayls auditor scope, AvaCloud EncryptedERC auditor assignment and Kaleido Project Garuda. Confirmed that the English BI report's event-subscription conclusion is printed p.37, while the Indonesian edition's conclusion is printed p.36; the differing page numbers are language-edition pagination, not conflicting findings. AvaCloud's pinned source evidence supports owner-controlled auditor assignment and registered public-key update per EncryptedERC instance; Oumla deployment settings remain unverified.
+17. Added Source Register record KAL-024 for the Indonesian Project Garuda report edition and its page-number cross-reference. Added `publication/INDEPENDENT_REVIEW_ADJUDICATION_20261219.md` with evidence boundaries and publication-ready wording. The complete article draft remains outside the repository and was not modified in this commit.
+
 ## Outstanding limits
 
 - Bank-specific configuration for Rayls, Kaleido and Oumla is not independently verified unless explicitly stated.
@@ -26,6 +29,3 @@ Research cut-off: 18 December 2026
 - The exact current execution clients for Fnality, Partior and Kinexys are not established by the historical EVM sources cited here.
 - The original Bank Indonesia Project Garuda PDF binary is not archived in this repository; the official source URL and page-specific references are retained in the source register.
 - The six individual package files are present on the canonical repository `main` branch; no ZIP archive is included.
-
-16. Added an independent-review adjudication note covering Rayls auditor scope, AvaCloud EncryptedERC auditor assignment and Kaleido Project Garuda. Confirmed that the English BI report's event-subscription conclusion is printed p.37, while the Indonesian edition's conclusion is printed p.36; the differing page numbers are language-edition pagination, not conflicting findings. AvaCloud's pinned source evidence supports owner-controlled auditor assignment and registered public-key update per EncryptedERC instance; Oumla deployment settings remain unverified.
-17. Added Source Register record KAL-024 for the Indonesian Project Garuda report edition and its page-number cross-reference. Added `publication/INDEPENDENT_REVIEW_ADJUDICATION_20261219.md` with evidence boundaries and publication-ready wording. The complete article draft remains outside the repository and was not modified in this commit.
